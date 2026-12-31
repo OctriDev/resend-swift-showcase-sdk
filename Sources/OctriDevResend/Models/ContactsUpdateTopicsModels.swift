@@ -33,12 +33,12 @@ public struct UpdateContactTopicsResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension UpdateContactTopicsResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension UpdateContactTopicsResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.contactId = try container.sdkDecodeIfPresent(.contactId)
-        self.topics = try container.sdkDecodeIfPresent(.topics)
+        object = try container.sdkDecodeIfPresent(.object)
+        contactId = try container.sdkDecodeIfPresent(.contactId)
+        topics = try container.sdkDecodeIfPresent(.topics)
     }
 }
 
@@ -60,11 +60,11 @@ public struct UpdateContactTopicsResponseSuccessTopicsItem: Codable {
     }
 }
 
-extension UpdateContactTopicsResponseSuccessTopicsItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateContactTopicsResponseSuccessTopicsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.subscription = try container.sdkDecodeIfPresent(.subscription)
+        id = try container.sdkDecodeIfPresent(.id)
+        subscription = try container.sdkDecodeIfPresent(.subscription)
     }
 }
 
@@ -86,11 +86,11 @@ public struct UpdateContactTopicsOptionsTopicsItem: Codable {
     }
 }
 
-extension UpdateContactTopicsOptionsTopicsItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateContactTopicsOptionsTopicsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.subscription = try container.sdkDecodeIfPresent(.subscription)
+        id = try container.sdkDecodeIfPresent(.id)
+        subscription = try container.sdkDecodeIfPresent(.subscription)
     }
 }
 
@@ -108,10 +108,10 @@ public struct UpdateContactTopicsOptions: Codable {
     }
 }
 
-extension UpdateContactTopicsOptions {
-    public init(from decoder: Decoder) throws {
+public extension UpdateContactTopicsOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.topics = try container.sdkDecodeRequired(.topics)
+        topics = try container.sdkDecodeRequired(.topics)
     }
 }
 

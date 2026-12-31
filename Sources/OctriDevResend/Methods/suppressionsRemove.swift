@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SuppressionsMethods {
+public extension SuppressionsMethods {
     /// Deletes a single suppression by its identifier or email address. Use `suppression` to select the suppression to
     /// remove.
     ///
     /// - Parameters:
     ///   - suppression: The Suppression ID or email address.
-    public static func suppressionsRemove(
+    static func suppressionsRemove(
         config: ClientConfig,
         suppression: String,
         requestOptions: RequestOptions? = nil

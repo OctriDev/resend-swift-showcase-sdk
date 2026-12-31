@@ -30,11 +30,11 @@ public struct DeleteAutomationResponse: Codable, SdkResource {
     }
 }
 
-extension DeleteAutomationResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteAutomationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
     }
 }

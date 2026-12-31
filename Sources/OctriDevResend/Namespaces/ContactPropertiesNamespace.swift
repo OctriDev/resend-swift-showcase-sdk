@@ -13,15 +13,16 @@ public class ContactPropertiesNamespace {
         self.config = config
     }
 
-/// Creates a custom property that you can use to store contact data. Supply `key` and `type`; use `fallback_value` to
-/// provide a default that matches the selected type.
+    /// Creates a custom property that you can use to store contact data. Supply `key` and `type`; use `fallback_value`
+    /// to
+    /// provide a default that matches the selected type.
     public func create(
         key: String,
         type: CreateContactPropertyOptionsType,
         fallbackValue: CreateContactPropertyOptionsFallbackValue? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateContactPropertyResponseSuccess {
-        return try await ContactPropertiesMethods.contactPropertiesCreate(
+        try await ContactPropertiesMethods.contactPropertiesCreate(
             config: config,
             key: key,
             type: type,
@@ -30,15 +31,16 @@ public class ContactPropertiesNamespace {
         )
     }
 
-/// Lists contact properties with cursor-based pagination. Use `after` or `before` to navigate results and `limit` to
-/// control the number of properties returned.
+    /// Lists contact properties with cursor-based pagination. Use `after` or `before` to navigate results and `limit`
+    /// to
+    /// control the number of properties returned.
     public func list(
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListContactPropertiesResponseSuccess {
-        return try await ContactPropertiesMethods.contactPropertiesList(
+        try await ContactPropertiesMethods.contactPropertiesList(
             config: config,
             limit: limit,
             after: after,
@@ -47,27 +49,29 @@ public class ContactPropertiesNamespace {
         )
     }
 
-/// Retrieves a contact property by its identifier. Use the property ID to inspect its key, type, fallback value, and
-/// creation timestamp.
+    /// Retrieves a contact property by its identifier. Use the property ID to inspect its key, type, fallback value,
+    /// and
+    /// creation timestamp.
     public func get(
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetContactPropertyResponseSuccess {
-        return try await ContactPropertiesMethods.contactPropertiesGet(
+        try await ContactPropertiesMethods.contactPropertiesGet(
             config: config,
             id: id,
             requestOptions: requestOptions
         )
     }
 
-/// Updates the fallback value for an existing contact property. Supply a `fallback_value` that matches the property’s
-/// type to change the default used when the property is unset for a contact.
+    /// Updates the fallback value for an existing contact property. Supply a `fallback_value` that matches the
+    /// property’s
+    /// type to change the default used when the property is unset for a contact.
     public func update(
         id: String,
         fallbackValue: UpdateContactPropertyOptionsFallbackValue? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateContactPropertyResponseSuccess {
-        return try await ContactPropertiesMethods.contactPropertiesUpdate(
+        try await ContactPropertiesMethods.contactPropertiesUpdate(
             config: config,
             id: id,
             fallbackValue: fallbackValue,
@@ -75,12 +79,12 @@ public class ContactPropertiesNamespace {
         )
     }
 
-/// Deletes an existing contact property. Use the property ID to select the property you want to remove.
+    /// Deletes an existing contact property. Use the property ID to select the property you want to remove.
     public func remove(
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RemoveContactPropertyResponseSuccess {
-        return try await ContactPropertiesMethods.contactPropertiesRemove(
+        try await ContactPropertiesMethods.contactPropertiesRemove(
             config: config,
             id: id,
             requestOptions: requestOptions

@@ -9,8 +9,8 @@ import Foundation
 
 public enum ContactsMethods {}
 
-extension ContactsMethods {
-    public struct ContactsCreateOptions: Codable {
+public extension ContactsMethods {
+    struct ContactsCreateOptions: Codable {
         public var email: String
         public var firstName: String?
         public var lastName: String?
@@ -55,7 +55,7 @@ extension ContactsMethods {
     ///   - topics: Array of topic subscriptions for the contact.
     ///   - audienceId: Unique identifier of the audience to which the contact
     ///     belongs.
-    public static func contactsCreate(
+    static func contactsCreate(
         config: ClientConfig,
         options: ContactsCreateOptions,
         requestOptions: RequestOptions? = nil
@@ -87,24 +87,24 @@ struct ContactsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.email, forKey: SdkCodingKey("email"))
-        try keyedContainer.encodeIfPresent(self.firstName, forKey: SdkCodingKey("first_name"))
-        try keyedContainer.encodeIfPresent(self.lastName, forKey: SdkCodingKey("last_name"))
-        try keyedContainer.encodeIfPresent(self.unsubscribed, forKey: SdkCodingKey("unsubscribed"))
-        try keyedContainer.encodeIfPresent(self.properties, forKey: SdkCodingKey("properties"))
-        try keyedContainer.encodeIfPresent(self.segments, forKey: SdkCodingKey("segments"))
-        try keyedContainer.encodeIfPresent(self.topics, forKey: SdkCodingKey("topics"))
-        try keyedContainer.encodeIfPresent(self.audienceId, forKey: SdkCodingKey("audience_id"))
+        try keyedContainer.encode(email, forKey: SdkCodingKey("email"))
+        try keyedContainer.encodeIfPresent(firstName, forKey: SdkCodingKey("first_name"))
+        try keyedContainer.encodeIfPresent(lastName, forKey: SdkCodingKey("last_name"))
+        try keyedContainer.encodeIfPresent(unsubscribed, forKey: SdkCodingKey("unsubscribed"))
+        try keyedContainer.encodeIfPresent(properties, forKey: SdkCodingKey("properties"))
+        try keyedContainer.encodeIfPresent(segments, forKey: SdkCodingKey("segments"))
+        try keyedContainer.encodeIfPresent(topics, forKey: SdkCodingKey("topics"))
+        try keyedContainer.encodeIfPresent(audienceId, forKey: SdkCodingKey("audience_id"))
     }
 
     init(options: ContactsMethods.ContactsCreateOptions) {
-        self.email = options.email
-        self.firstName = options.firstName
-        self.lastName = options.lastName
-        self.unsubscribed = options.unsubscribed
-        self.properties = options.properties
-        self.segments = options.segments
-        self.topics = options.topics
-        self.audienceId = options.audienceId
+        email = options.email
+        firstName = options.firstName
+        lastName = options.lastName
+        unsubscribed = options.unsubscribed
+        properties = options.properties
+        segments = options.segments
+        topics = options.topics
+        audienceId = options.audienceId
     }
 }

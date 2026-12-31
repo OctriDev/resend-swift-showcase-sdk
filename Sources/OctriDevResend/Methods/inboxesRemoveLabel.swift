@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesMethods {
+public extension InboxesMethods {
     /// Deletes a label from an inbox and removes it from every thread that carries it. Use this endpoint when you want
     /// to remove the label itself as well as its associations with threads.
     ///
@@ -16,7 +16,7 @@ extension InboxesMethods {
     /// - Parameters:
     ///   - inboxId: The Inbox ID. An email address is not accepted.
     ///   - labelId: The Label ID.
-    public static func inboxesRemoveLabel(
+    static func inboxesRemoveLabel(
         config: ClientConfig,
         inboxId: String,
         labelId: String,
@@ -32,7 +32,7 @@ extension InboxesMethods {
                 "/inboxes/",
                 sdkPathParameter("inbox_id", inboxId),
                 "/labels/",
-                sdkPathParameter("label_id", labelId)
+                sdkPathParameter("label_id", labelId),
             ].joined(),
             config: config,
             decoder: .json,

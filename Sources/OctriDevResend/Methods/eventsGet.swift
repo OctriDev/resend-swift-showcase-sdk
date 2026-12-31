@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EventsMethods {
+public extension EventsMethods {
     /// Retrieves an event by its UUID or event name. Use the `identifier` path parameter to select the event whose
     /// name, payload schema, and timestamps you need.
     ///
     /// - Parameters:
     ///   - identifier: The event ID (UUID) or event name.
-    public static func eventsGet(
+    static func eventsGet(
         config: ClientConfig,
         identifier: String,
         requestOptions: RequestOptions? = nil
@@ -37,7 +37,7 @@ extension EventsMethods {
     ///   - schema: A flat key/type map defining the event payload schema. Set to
     ///     `null` to clear the schema. Supported types are `string`, `number`,
     ///     `boolean`, and `date`.
-    public static func eventsUpdate(
+    static func eventsUpdate(
         config: ClientConfig,
         identifier: String,
         schema: [String: JSONValue]?,
@@ -62,7 +62,7 @@ extension EventsMethods {
     ///
     /// - Parameters:
     ///   - identifier: The event ID (UUID) or event name.
-    public static func eventsRemove(
+    static func eventsRemove(
         config: ClientConfig,
         identifier: String,
         requestOptions: RequestOptions? = nil
@@ -84,6 +84,6 @@ struct EventsUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.schema, forKey: SdkCodingKey("schema"))
+        try keyedContainer.encode(schema, forKey: SdkCodingKey("schema"))
     }
 }

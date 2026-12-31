@@ -48,15 +48,15 @@ public struct CreateDomainClaimRequest: Codable {
     }
 }
 
-extension CreateDomainClaimRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateDomainClaimRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.customReturnPath = try container.sdkDecodeIfPresent(.customReturnPath)
-        self.openTracking = try container.sdkDecodeIfPresent(.openTracking)
-        self.clickTracking = try container.sdkDecodeIfPresent(.clickTracking)
-        self.trackingSubdomain = try container.sdkDecodeIfPresent(.trackingSubdomain)
+        name = try container.sdkDecodeRequired(.name)
+        region = try container.sdkDecodeIfPresent(.region)
+        customReturnPath = try container.sdkDecodeIfPresent(.customReturnPath)
+        openTracking = try container.sdkDecodeIfPresent(.openTracking)
+        clickTracking = try container.sdkDecodeIfPresent(.clickTracking)
+        trackingSubdomain = try container.sdkDecodeIfPresent(.trackingSubdomain)
     }
 }
 

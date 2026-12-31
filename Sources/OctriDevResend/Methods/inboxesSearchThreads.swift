@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesMethods {
-    public struct InboxesSearchThreadsOptions: Codable {
+public extension InboxesMethods {
+    struct InboxesSearchThreadsOptions: Codable {
         public var inboxId: String
         public var query: String?
         public var from: [String]?
@@ -113,7 +113,7 @@ extension InboxesMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func inboxesSearchThreads(
+    static func inboxesSearchThreads(
         config: ClientConfig,
         options: InboxesSearchThreadsOptions,
         requestOptions: RequestOptions? = nil
@@ -167,7 +167,8 @@ extension InboxesMethods {
                 SdkQueryParameter("limit", value: options.limit),
                 SdkQueryParameter("after", value: options.after),
                 SdkQueryParameter("before", value: options.before),
-            ], decoder: .json, operationId: "inboxesSearchThreads", options: requestOptions)
+            ], decoder: .json, operationId: "inboxesSearchThreads", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

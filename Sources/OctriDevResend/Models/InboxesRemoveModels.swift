@@ -28,17 +28,17 @@ public struct RemoveInboxThreadResponseSuccess: Codable, SdkResource {
         self.object = object
         self.id = id
         self.deleted = deleted
-            try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("id", self.id)
     }
 }
 
-extension RemoveInboxThreadResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension RemoveInboxThreadResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-            try sdkValidateUuid("id", self.id)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        try sdkValidateUuid("id", id)
     }
 }
 
@@ -65,17 +65,17 @@ public struct RemoveInboxLabelResponseSuccess: Codable, SdkResource {
         self.object = object
         self.id = id
         self.deleted = deleted
-            try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("id", self.id)
     }
 }
 
-extension RemoveInboxLabelResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension RemoveInboxLabelResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-            try sdkValidateUuid("id", self.id)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        try sdkValidateUuid("id", id)
     }
 }
 
@@ -102,17 +102,17 @@ public struct RemoveInboxResponseSuccess: Codable, SdkResource {
         self.object = object
         self.id = id
         self.deleted = deleted
-            try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("id", self.id)
     }
 }
 
-extension RemoveInboxResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension RemoveInboxResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-            try sdkValidateUuid("id", self.id)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        try sdkValidateUuid("id", id)
     }
 }
 
@@ -139,16 +139,16 @@ public struct RemoveInboxDraftResponseSuccess: Codable, SdkResource {
         self.object = object
         self.id = id
         self.deleted = deleted
-            try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("id", self.id)
     }
 }
 
-extension RemoveInboxDraftResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension RemoveInboxDraftResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-            try sdkValidateUuid("id", self.id)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        try sdkValidateUuid("id", id)
     }
 }

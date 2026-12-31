@@ -56,16 +56,16 @@ public struct AutomationRun: Codable, SdkResource {
     }
 }
 
-extension AutomationRun {
-    public init(from decoder: Decoder) throws {
+public extension AutomationRun {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.steps = try container.sdkDecodeIfPresent(.steps)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        steps = try container.sdkDecodeIfPresent(.steps)
     }
 }
 
@@ -123,17 +123,17 @@ public struct AutomationRunStep: Codable {
     }
 }
 
-extension AutomationRunStep {
-    public init(from decoder: Decoder) throws {
+public extension AutomationRunStep {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        key = try container.sdkDecodeIfPresent(.key)
+        type = try container.sdkDecodeIfPresent(.type)
+        status = try container.sdkDecodeIfPresent(.status)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        output = try container.sdkDecodeIfPresent(.output)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 

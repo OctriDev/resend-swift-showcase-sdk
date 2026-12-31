@@ -54,16 +54,16 @@ public struct ContactImport: Codable {
     }
 }
 
-extension ContactImport {
-    public init(from decoder: Decoder) throws {
+public extension ContactImport {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.counts = try container.sdkDecodeIfPresent(.counts)
-        if let value = self.id {
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        counts = try container.sdkDecodeIfPresent(.counts)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }
@@ -104,14 +104,14 @@ public struct ContactImportCounts: Codable {
     }
 }
 
-extension ContactImportCounts {
-    public init(from decoder: Decoder) throws {
+public extension ContactImportCounts {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.total = try container.sdkDecodeIfPresent(.total)
-        self.created = try container.sdkDecodeIfPresent(.created)
-        self.updated = try container.sdkDecodeIfPresent(.updated)
-        self.skipped = try container.sdkDecodeIfPresent(.skipped)
-        self.failed = try container.sdkDecodeIfPresent(.failed)
+        total = try container.sdkDecodeIfPresent(.total)
+        created = try container.sdkDecodeIfPresent(.created)
+        updated = try container.sdkDecodeIfPresent(.updated)
+        skipped = try container.sdkDecodeIfPresent(.skipped)
+        failed = try container.sdkDecodeIfPresent(.failed)
     }
 }
 

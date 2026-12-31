@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SuppressionsMethods {
+public extension SuppressionsMethods {
     /// Adds multiple email addresses to the suppression list in one request. Supply an `emails` array containing
     /// between 1 and 100 addresses.
     ///
     /// - Parameters:
     ///   - emails: Email addresses to suppress.
-    public static func suppressionsBatchAdd(
+    static func suppressionsBatchAdd(
         config: ClientConfig,
         emails: [String],
         requestOptions: RequestOptions? = nil
@@ -40,17 +40,17 @@ extension SuppressionsMethods {
     /// - Parameters:
     ///   - emails: Email addresses to remove from the suppression list.
     ///   - ids: Suppression IDs to remove from the suppression list.
-    public static func suppressionsBatchRemove(
+    static func suppressionsBatchRemove(
         config: ClientConfig,
         emails: [String]? = nil,
         ids: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BatchRemoveSuppressionsResponseSuccess {
-        if let emails = emails {
+        if let emails {
             try validateItems("emails", emails, min: 1, max: 100)
         }
 
-        if let ids = ids {
+        if let ids {
             try validateItems("ids", ids, min: 1, max: 100)
         }
 
@@ -74,7 +74,7 @@ struct SuppressionsBatchAddRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.emails, forKey: SdkCodingKey("emails"))
+        try keyedContainer.encode(emails, forKey: SdkCodingKey("emails"))
     }
 }
 
@@ -84,7 +84,7 @@ struct SuppressionsBatchRemoveRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.emails, forKey: SdkCodingKey("emails"))
-        try keyedContainer.encodeIfPresent(self.ids, forKey: SdkCodingKey("ids"))
+        try keyedContainer.encodeIfPresent(emails, forKey: SdkCodingKey("emails"))
+        try keyedContainer.encodeIfPresent(ids, forKey: SdkCodingKey("ids"))
     }
 }

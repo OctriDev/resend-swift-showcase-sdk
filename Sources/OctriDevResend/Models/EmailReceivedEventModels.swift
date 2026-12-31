@@ -25,19 +25,19 @@ public struct EmailReceivedEvent: Codable {
         self.type = type
         self.createdAt = createdAt
         self.data = data
-            try sdkValidateRawEnum("type", self.type, EmailReceivedEventType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, EmailReceivedEventType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension EmailReceivedEvent {
-    public init(from decoder: Decoder) throws {
+public extension EmailReceivedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum("type", self.type, EmailReceivedEventType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum("type", type, EmailReceivedEventType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -102,24 +102,24 @@ public struct EmailReceivedEventData: Codable {
         self.cc = cc
         self.attachments = attachments
         self.receivedFor = receivedFor
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension EmailReceivedEventData {
-    public init(from decoder: Decoder) throws {
+public extension EmailReceivedEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.emailId = try container.sdkDecodeRequired(.emailId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.to = try container.sdkDecodeRequired(.to)
-        self.subject = try container.sdkDecodeRequired(.subject)
-        self.messageId = try container.sdkDecodeRequired(.messageId)
-        self.bcc = try container.sdkDecodeRequired(.bcc)
-        self.cc = try container.sdkDecodeRequired(.cc)
-        self.attachments = try container.sdkDecodeRequired(.attachments)
-        self.receivedFor = try container.sdkDecodeIfPresent(.receivedFor)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        emailId = try container.sdkDecodeRequired(.emailId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        from = try container.sdkDecodeRequired(.from)
+        to = try container.sdkDecodeRequired(.to)
+        subject = try container.sdkDecodeRequired(.subject)
+        messageId = try container.sdkDecodeRequired(.messageId)
+        bcc = try container.sdkDecodeRequired(.bcc)
+        cc = try container.sdkDecodeRequired(.cc)
+        attachments = try container.sdkDecodeRequired(.attachments)
+        receivedFor = try container.sdkDecodeIfPresent(.receivedFor)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 

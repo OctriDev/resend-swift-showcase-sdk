@@ -13,15 +13,15 @@ public class ReceivingEmailsNamespace {
         self.config = config
     }
 
-/// Lists received emails with cursor-based pagination. Use `limit` to control the number of results and `after` or
-/// `before` to select a pagination cursor; the cursor parameters cannot be used together.
+    /// Lists received emails with cursor-based pagination. Use `limit` to control the number of results and `after` or
+    /// `before` to select a pagination cursor; the cursor parameters cannot be used together.
     public func list(
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListReceivedEmailsResponse {
-        return try await ReceivingEmailsMethods.list(
+        try await ReceivingEmailsMethods.list(
             config: config,
             limit: limit,
             after: after,
@@ -30,14 +30,15 @@ public class ReceivingEmailsNamespace {
         )
     }
 
-/// Retrieves a received email by its identifier. Use `email_id` to select the email; the response includes its message
-/// content, headers, recipients, receipt time, and attachments.
+    /// Retrieves a received email by its identifier. Use `email_id` to select the email; the response includes its
+    /// message
+    /// content, headers, recipients, receipt time, and attachments.
     public func get(emailId: String, requestOptions: RequestOptions? = nil) async throws -> GetReceivedEmailResponse {
-        return try await ReceivingEmailsMethods.get(config: config, emailId: emailId, requestOptions: requestOptions)
+        try await ReceivingEmailsMethods.get(config: config, emailId: emailId, requestOptions: requestOptions)
     }
 
-/// Lists attachments for a received email. Use `email_id` to select the email and `after` or `before` to navigate
-/// through attachment results.
+    /// Lists attachments for a received email. Use `email_id` to select the email and `after` or `before` to navigate
+    /// through attachment results.
     public func listAttachments(
         emailId: String,
         limit: Int? = nil,
@@ -45,7 +46,7 @@ public class ReceivingEmailsNamespace {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAttachmentsResponse {
-        return try await ReceivingEmailsMethods.listAttachments(
+        try await ReceivingEmailsMethods.listAttachments(
             config: config,
             emailId: emailId,
             limit: limit,
@@ -55,14 +56,15 @@ public class ReceivingEmailsNamespace {
         )
     }
 
-/// Retrieves an attachment belonging to a received email. Use `email_id` to identify the email and `attachment_id` to
-/// select its attachment; the response includes a signed download URL and its expiration time.
+    /// Retrieves an attachment belonging to a received email. Use `email_id` to identify the email and `attachment_id`
+    /// to
+    /// select its attachment; the response includes a signed download URL and its expiration time.
     public func getAttachment(
         emailId: String,
         attachmentId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RetrievedAttachment {
-        return try await ReceivingEmailsMethods.getAttachment(
+        try await ReceivingEmailsMethods.getAttachment(
             config: config,
             emailId: emailId,
             attachmentId: attachmentId,

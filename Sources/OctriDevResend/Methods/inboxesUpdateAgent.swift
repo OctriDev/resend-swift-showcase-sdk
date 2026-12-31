@@ -33,7 +33,7 @@ extension InboxesMethods {
     ) async throws -> UpdateInboxAgentResponseSuccess {
         try sdkValidateUuid("inbox_id", inboxId)
 
-        if let instructions = instructions {
+        if let instructions {
             try validateLength("instructions", instructions, min: 1, max: 4000)
         }
 
@@ -67,9 +67,9 @@ extension InboxesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.instructions, forKey: SdkCodingKey("instructions"))
-            try keyedContainer.encodeIfPresent(self.tone, forKey: SdkCodingKey("tone"))
-            try keyedContainer.encodeIfPresent(self.enabledActions, forKey: SdkCodingKey("enabled_actions"))
+            try keyedContainer.encodeIfPresent(instructions, forKey: SdkCodingKey("instructions"))
+            try keyedContainer.encodeIfPresent(tone, forKey: SdkCodingKey("tone"))
+            try keyedContainer.encodeIfPresent(enabledActions, forKey: SdkCodingKey("enabled_actions"))
         }
     }
 }

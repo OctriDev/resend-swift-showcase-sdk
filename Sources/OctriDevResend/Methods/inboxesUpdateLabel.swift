@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesMethods {
+public extension InboxesMethods {
     /// Updates the name or color of an inbox label. Supply only the fields you want to change; omitted fields keep
     /// their current values, and a new name must remain unique on the inbox without regard to case.
     ///
@@ -22,7 +22,7 @@ extension InboxesMethods {
     ///     without case.
     ///   - color: A new color for the label, as a `#RRGGBB` hex color. It is stored
     ///     in uppercase.
-    public static func inboxesUpdateLabel(
+    static func inboxesUpdateLabel(
         config: ClientConfig,
         inboxId: String,
         labelId: String,
@@ -34,11 +34,11 @@ extension InboxesMethods {
 
         try sdkValidateUuid("label_id", labelId)
 
-        if let name = name {
+        if let name {
             try validateLength("name", name, min: 1, max: 64)
         }
 
-        if let color = color {
+        if let color {
             try sdkValidatePattern("color", color, #"^#[0-9A-Fa-f]{6}$"#)
         }
 
@@ -50,7 +50,7 @@ extension InboxesMethods {
                 "/inboxes/",
                 sdkPathParameter("inbox_id", inboxId),
                 "/labels/",
-                sdkPathParameter("label_id", labelId)
+                sdkPathParameter("label_id", labelId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -68,7 +68,7 @@ struct InboxesUpdateLabelRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.color, forKey: SdkCodingKey("color"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(color, forKey: SdkCodingKey("color"))
     }
 }

@@ -41,13 +41,13 @@ public struct WebhookEventAttachment: Codable {
     }
 }
 
-extension WebhookEventAttachment {
-    public init(from decoder: Decoder) throws {
+public extension WebhookEventAttachment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.filename = try container.sdkDecodeIfPresent(.filename)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
-        self.contentDisposition = try container.sdkDecodeIfPresent(.contentDisposition)
-        self.contentId = try container.sdkDecodeIfPresent(.contentId)
+        id = try container.sdkDecodeRequired(.id)
+        filename = try container.sdkDecodeIfPresent(.filename)
+        contentType = try container.sdkDecodeIfPresent(.contentType)
+        contentDisposition = try container.sdkDecodeIfPresent(.contentDisposition)
+        contentId = try container.sdkDecodeIfPresent(.contentId)
     }
 }

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AutomationsMethods {
+public extension AutomationsMethods {
     /// Retrieves a single automation and its active workflow version. Use the automation details to inspect its status,
     /// timestamps, steps, and connections.
     ///
     /// - Parameters:
     ///   - automationId: The ID of the automation.
-    public static func automationsGet(
+    static func automationsGet(
         config: ClientConfig,
         automationId: String,
         requestOptions: RequestOptions? = nil
@@ -43,7 +43,7 @@ extension AutomationsMethods {
     ///     together with `connections`.
     ///   - connections: The connections between steps in the automation graph. Must
     ///     be provided together with `steps`.
-    public static func automationsUpdate(
+    static func automationsUpdate(
         config: ClientConfig,
         automationId: String,
         name: String? = nil,
@@ -54,11 +54,11 @@ extension AutomationsMethods {
     ) async throws -> PatchAutomationResponse {
         try sdkValidateUuid("automation_id", automationId)
 
-        if let name = name {
+        if let name {
             try validateLength("name", name, min: 1)
         }
 
-        if let steps = steps {
+        if let steps {
             try validateItems("steps", steps, min: 1, max: 150)
         }
 
@@ -90,9 +90,9 @@ struct AutomationsUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.status, forKey: SdkCodingKey("status"))
-        try keyedContainer.encodeIfPresent(self.steps, forKey: SdkCodingKey("steps"))
-        try keyedContainer.encodeIfPresent(self.connections, forKey: SdkCodingKey("connections"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(status, forKey: SdkCodingKey("status"))
+        try keyedContainer.encodeIfPresent(steps, forKey: SdkCodingKey("steps"))
+        try keyedContainer.encodeIfPresent(connections, forKey: SdkCodingKey("connections"))
     }
 }

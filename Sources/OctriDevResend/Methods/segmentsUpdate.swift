@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SegmentsMethods {
+public extension SegmentsMethods {
     /// Updates the name of an existing segment. Supply `name` in the request body to set the segment's name.
     ///
     /// - Parameters:
     ///   - id: The Segment ID.
     ///   - name: The name of the segment.
-    public static func segmentsUpdate(
+    static func segmentsUpdate(
         config: ClientConfig,
         id: String,
         name: String,
@@ -37,7 +37,7 @@ extension SegmentsMethods {
     ///
     /// - Parameters:
     ///   - id: The Segment ID.
-    public static func segmentsRemove(
+    static func segmentsRemove(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -59,6 +59,6 @@ struct SegmentsUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
     }
 }

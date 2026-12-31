@@ -41,13 +41,13 @@ public struct InboxAgent: Codable, SdkResource {
     }
 }
 
-extension InboxAgent {
-    public init(from decoder: Decoder) throws {
+public extension InboxAgent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.tone = try container.sdkDecodeIfPresent(.tone)
-        self.enabledActions = try container.sdkDecodeRequired(.enabledActions)
+        object = try container.sdkDecodeRequired(.object)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        tone = try container.sdkDecodeIfPresent(.tone)
+        enabledActions = try container.sdkDecodeRequired(.enabledActions)
     }
 }
 

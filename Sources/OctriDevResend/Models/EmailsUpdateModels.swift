@@ -20,9 +20,9 @@ public struct UpdateEmailOptions: Codable, SdkResource {
     }
 }
 
-extension UpdateEmailOptions {
-    public init(from decoder: Decoder) throws {
+public extension UpdateEmailOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scheduledAt = try container.sdkDecodeIfPresent(.scheduledAt)
+        scheduledAt = try container.sdkDecodeIfPresent(.scheduledAt)
     }
 }

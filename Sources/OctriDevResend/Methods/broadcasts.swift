@@ -9,8 +9,8 @@ import Foundation
 
 public enum BroadcastsMethods {}
 
-extension BroadcastsMethods {
-    public struct BroadcastsCreateOptions: Codable {
+public extension BroadcastsMethods {
+    struct BroadcastsCreateOptions: Codable {
         public var segmentId: String
         public var from: String
         public var subject: String
@@ -72,7 +72,7 @@ extension BroadcastsMethods {
     ///   - send: Whether to send the broadcast immediately or keep it as a draft.
     ///   - scheduledAt: Schedule time to send the broadcast. Can only be used if
     ///     `send` is true.
-    public static func broadcastsCreate(
+    static func broadcastsCreate(
         config: ClientConfig,
         options: BroadcastsCreateOptions,
         requestOptions: RequestOptions? = nil
@@ -108,32 +108,32 @@ struct BroadcastsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.segmentId, forKey: SdkCodingKey("segment_id"))
-        try keyedContainer.encode(self.from, forKey: SdkCodingKey("from"))
-        try keyedContainer.encode(self.subject, forKey: SdkCodingKey("subject"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.audienceId, forKey: SdkCodingKey("audience_id"))
-        try keyedContainer.encodeIfPresent(self.replyTo, forKey: SdkCodingKey("reply_to"))
-        try keyedContainer.encodeIfPresent(self.previewText, forKey: SdkCodingKey("preview_text"))
-        try keyedContainer.encodeIfPresent(self.html, forKey: SdkCodingKey("html"))
-        try keyedContainer.encodeIfPresent(self.text, forKey: SdkCodingKey("text"))
-        try keyedContainer.encodeIfPresent(self.topicId, forKey: SdkCodingKey("topic_id"))
-        try keyedContainer.encodeIfPresent(self.send, forKey: SdkCodingKey("send"))
-        try keyedContainer.encodeIfPresent(self.scheduledAt, forKey: SdkCodingKey("scheduled_at"))
+        try keyedContainer.encode(segmentId, forKey: SdkCodingKey("segment_id"))
+        try keyedContainer.encode(from, forKey: SdkCodingKey("from"))
+        try keyedContainer.encode(subject, forKey: SdkCodingKey("subject"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(audienceId, forKey: SdkCodingKey("audience_id"))
+        try keyedContainer.encodeIfPresent(replyTo, forKey: SdkCodingKey("reply_to"))
+        try keyedContainer.encodeIfPresent(previewText, forKey: SdkCodingKey("preview_text"))
+        try keyedContainer.encodeIfPresent(html, forKey: SdkCodingKey("html"))
+        try keyedContainer.encodeIfPresent(text, forKey: SdkCodingKey("text"))
+        try keyedContainer.encodeIfPresent(topicId, forKey: SdkCodingKey("topic_id"))
+        try keyedContainer.encodeIfPresent(send, forKey: SdkCodingKey("send"))
+        try keyedContainer.encodeIfPresent(scheduledAt, forKey: SdkCodingKey("scheduled_at"))
     }
 
     init(options: BroadcastsMethods.BroadcastsCreateOptions) {
-        self.segmentId = options.segmentId
-        self.from = options.from
-        self.subject = options.subject
-        self.name = options.name
-        self.audienceId = options.audienceId
-        self.replyTo = options.replyTo
-        self.previewText = options.previewText
-        self.html = options.html
-        self.text = options.text
-        self.topicId = options.topicId
-        self.send = options.send
-        self.scheduledAt = options.scheduledAt
+        segmentId = options.segmentId
+        from = options.from
+        subject = options.subject
+        name = options.name
+        audienceId = options.audienceId
+        replyTo = options.replyTo
+        previewText = options.previewText
+        html = options.html
+        text = options.text
+        topicId = options.topicId
+        send = options.send
+        scheduledAt = options.scheduledAt
     }
 }

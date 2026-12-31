@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TemplatesMethods {
+public extension TemplatesMethods {
     /// Lists templates available to the authenticated user. Use `after` or `before` to navigate the results with a
     /// cursor, and `limit` to control the number of templates returned.
     ///
@@ -15,14 +15,14 @@ extension TemplatesMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func templatesList(
+    static func templatesList(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListTemplatesResponseSuccess {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -34,7 +34,8 @@ extension TemplatesMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "templatesList", options: requestOptions)
+            ], decoder: .json, operationId: "templatesList", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -43,7 +44,7 @@ extension TemplatesMethods {
     ///
     /// - Parameters:
     ///   - id: The Template ID or alias.
-    public static func templatesGet(
+    static func templatesGet(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil

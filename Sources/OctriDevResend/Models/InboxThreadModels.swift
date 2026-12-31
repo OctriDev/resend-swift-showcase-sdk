@@ -42,21 +42,21 @@ public struct InboxThreadUnassignedEventData: Codable {
         self.inboxId = inboxId
         self.threadId = threadId
         self.thread = thread
-            try sdkValidateUuid("inbox_id", self.inboxId)
-            try sdkValidateUuid("thread_id", self.threadId)
+        try sdkValidateUuid("inbox_id", self.inboxId)
+        try sdkValidateUuid("thread_id", self.threadId)
     }
 }
 
-extension InboxThreadUnassignedEventData {
-    public init(from decoder: Decoder) throws {
+public extension InboxThreadUnassignedEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.previousAssigneeEmail = try container.sdkDecodeIfPresent(.previousAssigneeEmail)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.inboxId = try container.sdkDecodeRequired(.inboxId)
-        self.threadId = try container.sdkDecodeRequired(.threadId)
-        self.thread = try container.sdkDecodeIfPresent(.thread)
-            try sdkValidateUuid("inbox_id", self.inboxId)
-            try sdkValidateUuid("thread_id", self.threadId)
+        previousAssigneeEmail = try container.sdkDecodeIfPresent(.previousAssigneeEmail)
+        source = try container.sdkDecodeRequired(.source)
+        inboxId = try container.sdkDecodeRequired(.inboxId)
+        threadId = try container.sdkDecodeRequired(.threadId)
+        thread = try container.sdkDecodeIfPresent(.thread)
+        try sdkValidateUuid("inbox_id", inboxId)
+        try sdkValidateUuid("thread_id", threadId)
     }
 }
 
@@ -80,19 +80,19 @@ public struct InboxThreadCreatedEvent: Codable {
         self.type = type
         self.createdAt = createdAt
         self.data = data
-            try sdkValidateRawEnum("type", self.type, InboxThreadCreatedEventType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, InboxThreadCreatedEventType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension InboxThreadCreatedEvent {
-    public init(from decoder: Decoder) throws {
+public extension InboxThreadCreatedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum("type", self.type, InboxThreadCreatedEventType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum("type", type, InboxThreadCreatedEventType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -139,24 +139,24 @@ public struct InboxThreadEmailEventData: Codable {
         self.emailId = emailId
         self.thread = thread
         self.email = email
-            try sdkValidateUuid("inbox_id", self.inboxId)
-            try sdkValidateUuid("thread_id", self.threadId)
-            try sdkValidateUuid("email_id", self.emailId)
+        try sdkValidateUuid("inbox_id", self.inboxId)
+        try sdkValidateUuid("thread_id", self.threadId)
+        try sdkValidateUuid("email_id", self.emailId)
     }
 }
 
-extension InboxThreadEmailEventData {
-    public init(from decoder: Decoder) throws {
+public extension InboxThreadEmailEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.inboxId = try container.sdkDecodeRequired(.inboxId)
-        self.threadId = try container.sdkDecodeRequired(.threadId)
-        self.emailId = try container.sdkDecodeRequired(.emailId)
-        self.thread = try container.sdkDecodeIfPresent(.thread)
-        self.email = try container.sdkDecodeIfPresent(.email)
-            try sdkValidateUuid("inbox_id", self.inboxId)
-            try sdkValidateUuid("thread_id", self.threadId)
-            try sdkValidateUuid("email_id", self.emailId)
+        source = try container.sdkDecodeRequired(.source)
+        inboxId = try container.sdkDecodeRequired(.inboxId)
+        threadId = try container.sdkDecodeRequired(.threadId)
+        emailId = try container.sdkDecodeRequired(.emailId)
+        thread = try container.sdkDecodeIfPresent(.thread)
+        email = try container.sdkDecodeIfPresent(.email)
+        try sdkValidateUuid("inbox_id", inboxId)
+        try sdkValidateUuid("thread_id", threadId)
+        try sdkValidateUuid("email_id", emailId)
     }
 }
 
@@ -208,23 +208,23 @@ public struct InboxThreadAssignedEventData: Codable {
         self.inboxId = inboxId
         self.threadId = threadId
         self.thread = thread
-            try sdkValidateUuid("inbox_id", self.inboxId)
-            try sdkValidateUuid("thread_id", self.threadId)
+        try sdkValidateUuid("inbox_id", self.inboxId)
+        try sdkValidateUuid("thread_id", self.threadId)
     }
 }
 
-extension InboxThreadAssignedEventData {
-    public init(from decoder: Decoder) throws {
+public extension InboxThreadAssignedEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.assigneeEmail = try container.sdkDecodeIfPresent(.assigneeEmail)
-        self.assignedByEmail = try container.sdkDecodeIfPresent(.assignedByEmail)
-        self.previousAssigneeEmail = try container.sdkDecodeIfPresent(.previousAssigneeEmail)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.inboxId = try container.sdkDecodeRequired(.inboxId)
-        self.threadId = try container.sdkDecodeRequired(.threadId)
-        self.thread = try container.sdkDecodeIfPresent(.thread)
-            try sdkValidateUuid("inbox_id", self.inboxId)
-            try sdkValidateUuid("thread_id", self.threadId)
+        assigneeEmail = try container.sdkDecodeIfPresent(.assigneeEmail)
+        assignedByEmail = try container.sdkDecodeIfPresent(.assignedByEmail)
+        previousAssigneeEmail = try container.sdkDecodeIfPresent(.previousAssigneeEmail)
+        source = try container.sdkDecodeRequired(.source)
+        inboxId = try container.sdkDecodeRequired(.inboxId)
+        threadId = try container.sdkDecodeRequired(.threadId)
+        thread = try container.sdkDecodeIfPresent(.thread)
+        try sdkValidateUuid("inbox_id", inboxId)
+        try sdkValidateUuid("thread_id", threadId)
     }
 }
 
@@ -271,22 +271,22 @@ public struct InboxThreadFolderUpdatedEventData: Codable {
         self.inboxId = inboxId
         self.threadId = threadId
         self.thread = thread
-            try sdkValidateUuid("inbox_id", self.inboxId)
-            try sdkValidateUuid("thread_id", self.threadId)
+        try sdkValidateUuid("inbox_id", self.inboxId)
+        try sdkValidateUuid("thread_id", self.threadId)
     }
 }
 
-extension InboxThreadFolderUpdatedEventData {
-    public init(from decoder: Decoder) throws {
+public extension InboxThreadFolderUpdatedEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.to = try container.sdkDecodeRequired(.to)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.inboxId = try container.sdkDecodeRequired(.inboxId)
-        self.threadId = try container.sdkDecodeRequired(.threadId)
-        self.thread = try container.sdkDecodeIfPresent(.thread)
-            try sdkValidateUuid("inbox_id", self.inboxId)
-            try sdkValidateUuid("thread_id", self.threadId)
+        from = try container.sdkDecodeRequired(.from)
+        to = try container.sdkDecodeRequired(.to)
+        source = try container.sdkDecodeRequired(.source)
+        inboxId = try container.sdkDecodeRequired(.inboxId)
+        threadId = try container.sdkDecodeRequired(.threadId)
+        thread = try container.sdkDecodeIfPresent(.thread)
+        try sdkValidateUuid("inbox_id", inboxId)
+        try sdkValidateUuid("thread_id", threadId)
     }
 }
 
@@ -331,22 +331,22 @@ public struct InboxThreadLabelsUpdatedEventData: Codable {
         self.inboxId = inboxId
         self.threadId = threadId
         self.thread = thread
-            try sdkValidateUuid("inbox_id", self.inboxId)
-            try sdkValidateUuid("thread_id", self.threadId)
+        try sdkValidateUuid("inbox_id", self.inboxId)
+        try sdkValidateUuid("thread_id", self.threadId)
     }
 }
 
-extension InboxThreadLabelsUpdatedEventData {
-    public init(from decoder: Decoder) throws {
+public extension InboxThreadLabelsUpdatedEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.added = try container.sdkDecodeRequired(.added)
-        self.removed = try container.sdkDecodeRequired(.removed)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.inboxId = try container.sdkDecodeRequired(.inboxId)
-        self.threadId = try container.sdkDecodeRequired(.threadId)
-        self.thread = try container.sdkDecodeIfPresent(.thread)
-            try sdkValidateUuid("inbox_id", self.inboxId)
-            try sdkValidateUuid("thread_id", self.threadId)
+        added = try container.sdkDecodeRequired(.added)
+        removed = try container.sdkDecodeRequired(.removed)
+        source = try container.sdkDecodeRequired(.source)
+        inboxId = try container.sdkDecodeRequired(.inboxId)
+        threadId = try container.sdkDecodeRequired(.threadId)
+        thread = try container.sdkDecodeIfPresent(.thread)
+        try sdkValidateUuid("inbox_id", inboxId)
+        try sdkValidateUuid("thread_id", threadId)
     }
 }
 
@@ -375,19 +375,19 @@ public struct InboxThreadLabelsUpdatedEvent: Codable {
         self.type = type
         self.createdAt = createdAt
         self.data = data
-            try sdkValidateRawEnum("type", self.type, InboxThreadLabelsUpdatedEventType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, InboxThreadLabelsUpdatedEventType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension InboxThreadLabelsUpdatedEvent {
-    public init(from decoder: Decoder) throws {
+public extension InboxThreadLabelsUpdatedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum("type", self.type, InboxThreadLabelsUpdatedEventType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum("type", type, InboxThreadLabelsUpdatedEventType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -415,19 +415,19 @@ public struct InboxThreadFolderUpdatedEvent: Codable {
         self.type = type
         self.createdAt = createdAt
         self.data = data
-            try sdkValidateRawEnum("type", self.type, InboxThreadFolderUpdatedEventType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, InboxThreadFolderUpdatedEventType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension InboxThreadFolderUpdatedEvent {
-    public init(from decoder: Decoder) throws {
+public extension InboxThreadFolderUpdatedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum("type", self.type, InboxThreadFolderUpdatedEventType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum("type", type, InboxThreadFolderUpdatedEventType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -451,19 +451,19 @@ public struct InboxThreadAssignedEvent: Codable {
         self.type = type
         self.createdAt = createdAt
         self.data = data
-            try sdkValidateRawEnum("type", self.type, InboxThreadAssignedEventType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, InboxThreadAssignedEventType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension InboxThreadAssignedEvent {
-    public init(from decoder: Decoder) throws {
+public extension InboxThreadAssignedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum("type", self.type, InboxThreadAssignedEventType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum("type", type, InboxThreadAssignedEventType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -487,19 +487,19 @@ public struct InboxThreadUnassignedEvent: Codable {
         self.type = type
         self.createdAt = createdAt
         self.data = data
-            try sdkValidateRawEnum("type", self.type, InboxThreadUnassignedEventType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, InboxThreadUnassignedEventType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension InboxThreadUnassignedEvent {
-    public init(from decoder: Decoder) throws {
+public extension InboxThreadUnassignedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum("type", self.type, InboxThreadUnassignedEventType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum("type", type, InboxThreadUnassignedEventType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 

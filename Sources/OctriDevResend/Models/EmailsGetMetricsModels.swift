@@ -60,17 +60,17 @@ public struct GetEmailsMetricsResponse: Codable, SdkResource {
     }
 }
 
-extension GetEmailsMetricsResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetEmailsMetricsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.startDate = try container.sdkDecodeIfPresent(.startDate)
-        self.endDate = try container.sdkDecodeIfPresent(.endDate)
-        self.metrics = try container.sdkDecodeIfPresent(.metrics)
-        self.dimensions = try container.sdkDecodeIfPresent(.dimensions)
-        self.granularity = try container.sdkDecodeIfPresent(.granularity)
-        self.totals = try container.sdkDecodeIfPresent(.totals)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        object = try container.sdkDecodeIfPresent(.object)
+        startDate = try container.sdkDecodeIfPresent(.startDate)
+        endDate = try container.sdkDecodeIfPresent(.endDate)
+        metrics = try container.sdkDecodeIfPresent(.metrics)
+        dimensions = try container.sdkDecodeIfPresent(.dimensions)
+        granularity = try container.sdkDecodeIfPresent(.granularity)
+        totals = try container.sdkDecodeIfPresent(.totals)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -127,30 +127,30 @@ public struct EmailMetricsDataRow: Codable {
     }
 }
 
-extension EmailMetricsDataRow {
-    public init(from decoder: Decoder) throws {
+public extension EmailMetricsDataRow {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.period = try container.sdkDecodeIfPresent(.period)
-        self.domainId = try container.sdkDecodeIfPresent(.domainId)
-        self.domainName = try container.sdkDecodeIfPresent(.domainName)
-        self.emailId = try container.sdkDecodeIfPresent(.emailId)
-        self.broadcastId = try container.sdkDecodeIfPresent(.broadcastId)
-        self.broadcastName = try container.sdkDecodeIfPresent(.broadcastName)
+        period = try container.sdkDecodeIfPresent(.period)
+        domainId = try container.sdkDecodeIfPresent(.domainId)
+        domainName = try container.sdkDecodeIfPresent(.domainName)
+        emailId = try container.sdkDecodeIfPresent(.emailId)
+        broadcastId = try container.sdkDecodeIfPresent(.broadcastId)
+        broadcastName = try container.sdkDecodeIfPresent(.broadcastName)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
-        if let value = self.domainId {
+        if let value = domainId {
             try sdkValidateUuid("domain_id", value)
         }
-        if let value = self.emailId {
+        if let value = emailId {
             try sdkValidateUuid("email_id", value)
         }
-        if let value = self.broadcastId {
+        if let value = broadcastId {
             try sdkValidateUuid("broadcast_id", value)
         }
     }
 }
 
-extension EmailMetricsDataRow {
-    public func encode(to encoder: Encoder) throws {
+public extension EmailMetricsDataRow {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(period, forKey: .period)

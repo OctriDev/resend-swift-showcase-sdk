@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactPropertiesMethods {
+public extension ContactPropertiesMethods {
     /// Updates the fallback value for an existing contact property. Supply a `fallback_value` that matches the
     /// property’s type to change the default used when the property is unset for a contact.
     ///
@@ -15,7 +15,7 @@ extension ContactPropertiesMethods {
     ///   - id: The Contact Property ID.
     ///   - fallbackValue: The default value to use when the property is not set for a
     ///     contact. Must match the type of the property.
-    public static func contactPropertiesUpdate(
+    static func contactPropertiesUpdate(
         config: ClientConfig,
         id: String,
         fallbackValue: UpdateContactPropertyOptionsFallbackValue? = nil,
@@ -39,7 +39,7 @@ extension ContactPropertiesMethods {
     ///
     /// - Parameters:
     ///   - id: The Contact Property ID.
-    public static func contactPropertiesRemove(
+    static func contactPropertiesRemove(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -61,6 +61,6 @@ struct ContactPropertiesUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.fallbackValue, forKey: SdkCodingKey("fallback_value"))
+        try keyedContainer.encodeIfPresent(fallbackValue, forKey: SdkCodingKey("fallback_value"))
     }
 }

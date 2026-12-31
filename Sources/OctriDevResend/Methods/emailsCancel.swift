@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EmailsMethods {
+public extension EmailsMethods {
     /// Cancels the scheduled send of an email. Use `email_id` to identify the email whose scheduled delivery you want
     /// to cancel; the response includes the email's current details and latest event.
     ///
     /// - Parameters:
     ///   - emailId: The ID of the email.
-    public static func emailsCancel(
+    static func emailsCancel(
         config: ClientConfig,
         emailId: String,
         requestOptions: RequestOptions? = nil

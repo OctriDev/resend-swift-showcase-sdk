@@ -52,16 +52,16 @@ public struct DomainRecord: Codable {
     }
 }
 
-extension DomainRecord {
-    public init(from decoder: Decoder) throws {
+public extension DomainRecord {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.record = try container.sdkDecodeIfPresent(.record)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.priority = try container.sdkDecodeIfPresent(.priority)
+        record = try container.sdkDecodeIfPresent(.record)
+        name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeIfPresent(.type)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        status = try container.sdkDecodeIfPresent(.status)
+        value = try container.sdkDecodeIfPresent(.value)
+        priority = try container.sdkDecodeIfPresent(.priority)
     }
 }
 
@@ -95,13 +95,13 @@ public struct DomainClaimRecord: Codable {
     }
 }
 
-extension DomainClaimRecord {
-    public init(from decoder: Decoder) throws {
+public extension DomainClaimRecord {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
+        type = try container.sdkDecodeIfPresent(.type)
+        name = try container.sdkDecodeIfPresent(.name)
+        value = try container.sdkDecodeIfPresent(.value)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
     }
 }
 
@@ -180,20 +180,20 @@ public struct DomainClaim: Codable, SdkResource {
     }
 }
 
-extension DomainClaim {
-    public init(from decoder: Decoder) throws {
+public extension DomainClaim {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.domainId = try container.sdkDecodeIfPresent(.domainId)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.record = try container.sdkDecodeIfPresent(.record)
-        self.blockedReason = try container.sdkDecodeIfPresent(.blockedReason)
-        self.failureReason = try container.sdkDecodeIfPresent(.failureReason)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        status = try container.sdkDecodeIfPresent(.status)
+        domainId = try container.sdkDecodeIfPresent(.domainId)
+        region = try container.sdkDecodeIfPresent(.region)
+        record = try container.sdkDecodeIfPresent(.record)
+        blockedReason = try container.sdkDecodeIfPresent(.blockedReason)
+        failureReason = try container.sdkDecodeIfPresent(.failureReason)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
     }
 }
 
@@ -215,11 +215,11 @@ public struct DomainCapabilities: Codable {
     }
 }
 
-extension DomainCapabilities {
-    public init(from decoder: Decoder) throws {
+public extension DomainCapabilities {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sending = try container.sdkDecodeIfPresent(.sending)
-        self.receiving = try container.sdkDecodeIfPresent(.receiving)
+        sending = try container.sdkDecodeIfPresent(.sending)
+        receiving = try container.sdkDecodeIfPresent(.receiving)
     }
 }
 

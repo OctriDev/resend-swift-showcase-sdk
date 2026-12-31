@@ -30,12 +30,12 @@ public struct ListInboxThreadsResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension ListInboxThreadsResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension ListInboxThreadsResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.data = try container.sdkDecodeRequired(.data)
+        object = try container.sdkDecodeRequired(.object)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        data = try container.sdkDecodeRequired(.data)
     }
 }
 
@@ -63,12 +63,12 @@ public struct ListInboxesResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension ListInboxesResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension ListInboxesResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.data = try container.sdkDecodeRequired(.data)
+        object = try container.sdkDecodeRequired(.object)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        data = try container.sdkDecodeRequired(.data)
     }
 }
 
@@ -92,11 +92,11 @@ public struct ListInboxLabelsResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension ListInboxLabelsResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension ListInboxLabelsResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
     }
 }
 
@@ -124,12 +124,12 @@ public struct ListInboxThreadEmailsResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension ListInboxThreadEmailsResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension ListInboxThreadEmailsResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.data = try container.sdkDecodeRequired(.data)
+        object = try container.sdkDecodeRequired(.object)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        data = try container.sdkDecodeRequired(.data)
     }
 }
 
@@ -178,24 +178,24 @@ public struct ListInboxesResponseSuccessDataItem: Codable {
         self.fromName = fromName
         self.unread = unread
         self.lastReceived = lastReceived
-            try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("id", self.id)
         if let value = self.lastReceived {
             try sdkValidateDateTime("last_received", sdkWireString(value))
         }
     }
 }
 
-extension ListInboxesResponseSuccessDataItem {
-    public init(from decoder: Decoder) throws {
+public extension ListInboxesResponseSuccessDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.emailAddress = try container.sdkDecodeRequired(.emailAddress)
-        self.fromName = try container.sdkDecodeIfPresent(.fromName)
-        self.unread = try container.sdkDecodeRequired(.unread)
-        self.lastReceived = try container.sdkDecodeIfPresent(.lastReceived)
-            try sdkValidateUuid("id", self.id)
-        if let value = self.lastReceived {
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        emailAddress = try container.sdkDecodeRequired(.emailAddress)
+        fromName = try container.sdkDecodeIfPresent(.fromName)
+        unread = try container.sdkDecodeRequired(.unread)
+        lastReceived = try container.sdkDecodeIfPresent(.lastReceived)
+        try sdkValidateUuid("id", id)
+        if let value = lastReceived {
             try sdkValidateDateTime("last_received", sdkWireString(value))
         }
     }
@@ -225,11 +225,11 @@ public struct ListInboxDraftsResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension ListInboxDraftsResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension ListInboxDraftsResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.data = try container.sdkDecodeRequired(.data)
+        object = try container.sdkDecodeRequired(.object)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        data = try container.sdkDecodeRequired(.data)
     }
 }

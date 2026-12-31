@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ApiKeysMethods {
+public extension ApiKeysMethods {
     /// Updates the name of an existing API key. Supply the new `name` in the request body and the key's ID in the path.
     /// The response identifies the updated API key.
     ///
     /// - Parameters:
     ///   - apiKeyId: The API key ID.
     ///   - name: The API key name.
-    public static func apiKeysUpdate(
+    static func apiKeysUpdate(
         config: ClientConfig,
         apiKeyId: String,
         name: String,
@@ -39,7 +39,7 @@ extension ApiKeysMethods {
     ///
     /// - Parameters:
     ///   - apiKeyId: The API key ID.
-    public static func apiKeysRemove(
+    static func apiKeysRemove(
         config: ClientConfig,
         apiKeyId: String,
         requestOptions: RequestOptions? = nil
@@ -61,6 +61,6 @@ struct ApiKeysUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
     }
 }

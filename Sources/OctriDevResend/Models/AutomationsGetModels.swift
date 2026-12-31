@@ -60,17 +60,17 @@ public struct Automation: Codable, SdkResource {
     }
 }
 
-extension Automation {
-    public init(from decoder: Decoder) throws {
+public extension Automation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.steps = try container.sdkDecodeIfPresent(.steps)
-        self.connections = try container.sdkDecodeIfPresent(.connections)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        steps = try container.sdkDecodeIfPresent(.steps)
+        connections = try container.sdkDecodeIfPresent(.connections)
     }
 }
 
@@ -98,12 +98,12 @@ public struct AutomationStepResponse: Codable {
     }
 }
 
-extension AutomationStepResponse {
-    public init(from decoder: Decoder) throws {
+public extension AutomationStepResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.config = try container.sdkDecodeIfPresent(.config)
+        key = try container.sdkDecodeIfPresent(.key)
+        type = try container.sdkDecodeIfPresent(.type)
+        config = try container.sdkDecodeIfPresent(.config)
     }
 }
 

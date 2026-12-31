@@ -29,12 +29,12 @@ public struct ListWebhookEventAttemptsResponse: Codable, SdkResource {
     }
 }
 
-extension ListWebhookEventAttemptsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListWebhookEventAttemptsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        object = try container.sdkDecodeIfPresent(.object)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -71,14 +71,14 @@ public struct ListWebhookEventAttemptsResponseDataItem: Codable {
     }
 }
 
-extension ListWebhookEventAttemptsResponseDataItem {
-    public init(from decoder: Decoder) throws {
+public extension ListWebhookEventAttemptsResponseDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.httpStatusCode = try container.sdkDecodeIfPresent(.httpStatusCode)
-        self.response = try container.sdkDecodeIfPresent(.response)
-        self.sentAt = try container.sdkDecodeIfPresent(.sentAt)
-        if let value = self.sentAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        httpStatusCode = try container.sdkDecodeIfPresent(.httpStatusCode)
+        response = try container.sdkDecodeIfPresent(.response)
+        sentAt = try container.sdkDecodeIfPresent(.sentAt)
+        if let value = sentAt {
             try sdkValidateDateTime("sent_at", sdkWireString(value))
         }
     }

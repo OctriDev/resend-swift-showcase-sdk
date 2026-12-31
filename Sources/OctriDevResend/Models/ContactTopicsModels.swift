@@ -23,11 +23,11 @@ public struct ContactTopicsEventData: Codable {
     }
 }
 
-extension ContactTopicsEventData {
-    public init(from decoder: Decoder) throws {
+public extension ContactTopicsEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.topics = try container.sdkDecodeRequired(.topics)
+        email = try container.sdkDecodeRequired(.email)
+        topics = try container.sdkDecodeRequired(.topics)
     }
 }
 
@@ -51,19 +51,19 @@ public struct ContactTopicsUpdatedEvent: Codable {
         self.type = type
         self.createdAt = createdAt
         self.data = data
-            try sdkValidateRawEnum("type", self.type, ContactTopicsUpdatedEventType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, ContactTopicsUpdatedEventType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension ContactTopicsUpdatedEvent {
-    public init(from decoder: Decoder) throws {
+public extension ContactTopicsUpdatedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum("type", self.type, ContactTopicsUpdatedEventType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum("type", type, ContactTopicsUpdatedEventType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -85,11 +85,11 @@ public struct ContactTopicsEventDataTopicsItem: Codable {
     }
 }
 
-extension ContactTopicsEventDataTopicsItem {
-    public init(from decoder: Decoder) throws {
+public extension ContactTopicsEventDataTopicsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.subscription = try container.sdkDecodeRequired(.subscription)
+        id = try container.sdkDecodeRequired(.id)
+        subscription = try container.sdkDecodeRequired(.subscription)
     }
 }
 

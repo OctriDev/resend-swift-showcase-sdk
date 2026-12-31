@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("webhooksCreate")
         let actual = try await client.webhooks.create(
-                    endpoint: "https://webhook.example.com/handler",
-                    events: ["email.sent", "email.delivered", "email.bounced", "email.suppressed"]
-                )
+            endpoint: "https://webhook.example.com/handler",
+            events: ["email.sent", "email.delivered", "email.bounced", "email.suppressed"]
+        )
         try example.expect(actual)
     }
 
@@ -20,8 +20,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("webhooksGet")
         let actual = try await client.webhooks.get(
-                    webhookId: "00000000-0000-4000-8000-000000000000"
-                )
+            webhookId: "00000000-0000-4000-8000-000000000000"
+        )
         try example.expect(actual)
     }
 
@@ -29,9 +29,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("webhooksGetEvent")
         let actual = try await client.webhooks.getEvent(
-                    webhookId: "00000000-0000-4000-8000-000000000000",
-                    eventId: "event-1"
-                )
+            webhookId: "00000000-0000-4000-8000-000000000000",
+            eventId: "event-1"
+        )
         try example.expect(actual)
     }
 
@@ -39,10 +39,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("webhooksList")
         let actual = try await client.webhooks.list(
-                    limit: 1,
-                    after: "00000000-0000-4000-8000-000000000000",
-                    before: "00000000-0000-4000-8000-000000000000"
-                )
+            limit: 1,
+            after: "00000000-0000-4000-8000-000000000000",
+            before: "00000000-0000-4000-8000-000000000000"
+        )
         try example.expect(actual)
     }
 
@@ -50,11 +50,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("webhooksListEventAttempts")
         let actual = try await client.webhooks.listEventAttempts(
-                    webhookId: "00000000-0000-4000-8000-000000000000",
-                    eventId: "event-1",
-                    limit: 1,
-                    after: "after"
-                )
+            webhookId: "00000000-0000-4000-8000-000000000000",
+            eventId: "event-1",
+            limit: 1,
+            after: "after"
+        )
         try example.expect(actual)
     }
 
@@ -62,10 +62,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("webhooksListEvents")
         let actual = try await client.webhooks.listEvents(
-                    webhookId: "00000000-0000-4000-8000-000000000000",
-                    limit: 1,
-                    after: "after"
-                )
+            webhookId: "00000000-0000-4000-8000-000000000000",
+            limit: 1,
+            after: "after"
+        )
         try example.expect(actual)
     }
 
@@ -73,8 +73,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("webhooksRemove")
         let actual = try await client.webhooks.remove(
-                    webhookId: "00000000-0000-4000-8000-000000000000"
-                )
+            webhookId: "00000000-0000-4000-8000-000000000000"
+        )
         try example.expect(actual)
     }
 
@@ -82,9 +82,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("webhooksReplayEvent")
         let actual = try await client.webhooks.replayEvent(
-                    webhookId: "00000000-0000-4000-8000-000000000000",
-                    eventId: "event-1"
-                )
+            webhookId: "00000000-0000-4000-8000-000000000000",
+            eventId: "event-1"
+        )
         try example.expect(actual)
     }
 
@@ -92,8 +92,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("webhooksRotateSigningSecret")
         let actual = try await client.webhooks.rotateSigningSecret(
-                    webhookId: "00000000-0000-4000-8000-000000000000"
-                )
+            webhookId: "00000000-0000-4000-8000-000000000000"
+        )
         try example.expect(actual)
     }
 
@@ -101,11 +101,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("webhooksUpdate")
         let actual = try await client.webhooks.update(
-                    webhookId: "00000000-0000-4000-8000-000000000000",
-                    endpoint: "https://webhook.example.com/new-handler",
-                    events: ["email.sent", "email.delivered"],
-                    status: example.argument("status")
-                )
+            webhookId: "00000000-0000-4000-8000-000000000000",
+            endpoint: "https://webhook.example.com/new-handler",
+            events: ["email.sent", "email.delivered"],
+            status: example.argument("status")
+        )
         try example.expect(actual)
     }
 }

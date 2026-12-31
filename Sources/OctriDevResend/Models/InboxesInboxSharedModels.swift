@@ -99,30 +99,30 @@ public struct InboxThreadEmail: Codable, SdkResource {
         self.attachments = attachments
         self.read = read
         self.receivedAt = receivedAt
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateDateTime("received_at", sdkWireString(self.receivedAt))
+        try sdkValidateUuid("id", self.id)
+        try sdkValidateDateTime("received_at", sdkWireString(self.receivedAt))
     }
 }
 
-extension InboxThreadEmail {
-    public init(from decoder: Decoder) throws {
+public extension InboxThreadEmail {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.direction = try container.sdkDecodeRequired(.direction)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.to = try container.sdkDecodeRequired(.to)
-        self.cc = try container.sdkDecodeRequired(.cc)
-        self.bcc = try container.sdkDecodeRequired(.bcc)
-        self.replyTo = try container.sdkDecodeRequired(.replyTo)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.messageId = try container.sdkDecodeIfPresent(.messageId)
-        self.html = try container.sdkDecodeIfPresent(.html)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.attachments = try container.sdkDecodeRequired(.attachments)
-        self.read = try container.sdkDecodeRequired(.read)
-        self.receivedAt = try container.sdkDecodeRequired(.receivedAt)
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateDateTime("received_at", sdkWireString(self.receivedAt))
+        id = try container.sdkDecodeRequired(.id)
+        direction = try container.sdkDecodeRequired(.direction)
+        from = try container.sdkDecodeRequired(.from)
+        to = try container.sdkDecodeRequired(.to)
+        cc = try container.sdkDecodeRequired(.cc)
+        bcc = try container.sdkDecodeRequired(.bcc)
+        replyTo = try container.sdkDecodeRequired(.replyTo)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        messageId = try container.sdkDecodeIfPresent(.messageId)
+        html = try container.sdkDecodeIfPresent(.html)
+        text = try container.sdkDecodeIfPresent(.text)
+        attachments = try container.sdkDecodeRequired(.attachments)
+        read = try container.sdkDecodeRequired(.read)
+        receivedAt = try container.sdkDecodeRequired(.receivedAt)
+        try sdkValidateUuid("id", id)
+        try sdkValidateDateTime("received_at", sdkWireString(receivedAt))
     }
 }
 
@@ -150,19 +150,19 @@ public struct InboxDraftAttachmentInput: Codable {
         self.content = content
         self.filename = filename
         self.contentType = contentType
-            try validateLength("filename", self.filename, min: 1, max: nil)
-            try validateLength("content_type", self.contentType, min: 1, max: nil)
+        try validateLength("filename", self.filename, min: 1, max: nil)
+        try validateLength("content_type", self.contentType, min: 1, max: nil)
     }
 }
 
-extension InboxDraftAttachmentInput {
-    public init(from decoder: Decoder) throws {
+public extension InboxDraftAttachmentInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.filename = try container.sdkDecodeRequired(.filename)
-        self.contentType = try container.sdkDecodeRequired(.contentType)
-            try validateLength("filename", self.filename, min: 1, max: nil)
-            try validateLength("content_type", self.contentType, min: 1, max: nil)
+        content = try container.sdkDecodeRequired(.content)
+        filename = try container.sdkDecodeRequired(.filename)
+        contentType = try container.sdkDecodeRequired(.contentType)
+        try validateLength("filename", filename, min: 1, max: nil)
+        try validateLength("content_type", contentType, min: 1, max: nil)
     }
 }
 
@@ -193,18 +193,18 @@ public struct InboxDraftAttachment: Codable {
         self.filename = filename
         self.contentType = contentType
         self.size = size
-            try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("id", self.id)
     }
 }
 
-extension InboxDraftAttachment {
-    public init(from decoder: Decoder) throws {
+public extension InboxDraftAttachment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.filename = try container.sdkDecodeRequired(.filename)
-        self.contentType = try container.sdkDecodeRequired(.contentType)
-        self.size = try container.sdkDecodeRequired(.size)
-            try sdkValidateUuid("id", self.id)
+        id = try container.sdkDecodeRequired(.id)
+        filename = try container.sdkDecodeRequired(.filename)
+        contentType = try container.sdkDecodeRequired(.contentType)
+        size = try container.sdkDecodeRequired(.size)
+        try sdkValidateUuid("id", id)
     }
 }
 
@@ -304,7 +304,7 @@ public struct InboxDraft: Codable, SdkResource {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.attachments = attachments
-            try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("id", self.id)
         if let value = self.threadId {
             try sdkValidateUuid("thread_id", value)
         }
@@ -314,41 +314,41 @@ public struct InboxDraft: Codable, SdkResource {
         if let value = self.emailId {
             try sdkValidateUuid("email_id", value)
         }
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension InboxDraft {
-    public init(from decoder: Decoder) throws {
+public extension InboxDraft {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.to = try container.sdkDecodeIfPresent(.to)
-        self.cc = try container.sdkDecodeRequired(.cc)
-        self.bcc = try container.sdkDecodeRequired(.bcc)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.html = try container.sdkDecodeIfPresent(.html)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.threadId = try container.sdkDecodeIfPresent(.threadId)
-        self.replyToEmailId = try container.sdkDecodeIfPresent(.replyToEmailId)
-        self.emailId = try container.sdkDecodeIfPresent(.emailId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.attachments = try container.sdkDecodeRequired(.attachments)
-            try sdkValidateUuid("id", self.id)
-        if let value = self.threadId {
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        to = try container.sdkDecodeIfPresent(.to)
+        cc = try container.sdkDecodeRequired(.cc)
+        bcc = try container.sdkDecodeRequired(.bcc)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        html = try container.sdkDecodeIfPresent(.html)
+        text = try container.sdkDecodeIfPresent(.text)
+        threadId = try container.sdkDecodeIfPresent(.threadId)
+        replyToEmailId = try container.sdkDecodeIfPresent(.replyToEmailId)
+        emailId = try container.sdkDecodeIfPresent(.emailId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        attachments = try container.sdkDecodeRequired(.attachments)
+        try sdkValidateUuid("id", id)
+        if let value = threadId {
             try sdkValidateUuid("thread_id", value)
         }
-        if let value = self.replyToEmailId {
+        if let value = replyToEmailId {
             try sdkValidateUuid("reply_to_email_id", value)
         }
-        if let value = self.emailId {
+        if let value = emailId {
             try sdkValidateUuid("email_id", value)
         }
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -395,20 +395,20 @@ public struct InboxThreadSummary: Codable, SdkResource {
         self.folder = folder
         self.labels = labels
         self.read = read
-            try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("id", self.id)
     }
 }
 
-extension InboxThreadSummary {
-    public init(from decoder: Decoder) throws {
+public extension InboxThreadSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.folder = try container.sdkDecodeRequired(.folder)
-        self.labels = try container.sdkDecodeRequired(.labels)
-        self.read = try container.sdkDecodeRequired(.read)
-            try sdkValidateUuid("id", self.id)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        folder = try container.sdkDecodeRequired(.folder)
+        labels = try container.sdkDecodeRequired(.labels)
+        read = try container.sdkDecodeRequired(.read)
+        try sdkValidateUuid("id", id)
     }
 }
 
@@ -437,12 +437,12 @@ public struct InboxThreadEmailAttachment: Codable {
     }
 }
 
-extension InboxThreadEmailAttachment {
-    public init(from decoder: Decoder) throws {
+public extension InboxThreadEmailAttachment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.filename = try container.sdkDecodeIfPresent(.filename)
-        self.size = try container.sdkDecodeIfPresent(.size)
+        id = try container.sdkDecodeRequired(.id)
+        filename = try container.sdkDecodeIfPresent(.filename)
+        size = try container.sdkDecodeIfPresent(.size)
     }
 }
 
@@ -532,29 +532,29 @@ public struct InboxThread: Codable {
         self.read = read
         self.receivedAt = receivedAt
         self.folder = folder
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateDateTime("received_at", sdkWireString(self.receivedAt))
+        try sdkValidateUuid("id", self.id)
+        try sdkValidateDateTime("received_at", sdkWireString(self.receivedAt))
     }
 }
 
-extension InboxThread {
-    public init(from decoder: Decoder) throws {
+public extension InboxThread {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.to = try container.sdkDecodeRequired(.to)
-        self.cc = try container.sdkDecodeRequired(.cc)
-        self.bcc = try container.sdkDecodeRequired(.bcc)
-        self.labels = try container.sdkDecodeRequired(.labels)
-        self.emailCount = try container.sdkDecodeRequired(.emailCount)
-        self.hasAttachment = try container.sdkDecodeRequired(.hasAttachment)
-        self.hasDraft = try container.sdkDecodeRequired(.hasDraft)
-        self.read = try container.sdkDecodeRequired(.read)
-        self.receivedAt = try container.sdkDecodeRequired(.receivedAt)
-        self.folder = try container.sdkDecodeRequired(.folder)
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateDateTime("received_at", sdkWireString(self.receivedAt))
+        id = try container.sdkDecodeRequired(.id)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        from = try container.sdkDecodeIfPresent(.from)
+        to = try container.sdkDecodeRequired(.to)
+        cc = try container.sdkDecodeRequired(.cc)
+        bcc = try container.sdkDecodeRequired(.bcc)
+        labels = try container.sdkDecodeRequired(.labels)
+        emailCount = try container.sdkDecodeRequired(.emailCount)
+        hasAttachment = try container.sdkDecodeRequired(.hasAttachment)
+        hasDraft = try container.sdkDecodeRequired(.hasDraft)
+        read = try container.sdkDecodeRequired(.read)
+        receivedAt = try container.sdkDecodeRequired(.receivedAt)
+        folder = try container.sdkDecodeRequired(.folder)
+        try sdkValidateUuid("id", id)
+        try sdkValidateDateTime("received_at", sdkWireString(receivedAt))
     }
 }
 
@@ -580,19 +580,19 @@ public struct InboxThreadLabel: Codable {
         self.id = id
         self.name = name
         self.color = color
-            try sdkValidateUuid("id", self.id)
-            try sdkValidatePattern("color", self.color, #"^#[0-9A-Fa-f]{6}$"#)
+        try sdkValidateUuid("id", self.id)
+        try sdkValidatePattern("color", self.color, #"^#[0-9A-Fa-f]{6}$"#)
     }
 }
 
-extension InboxThreadLabel {
-    public init(from decoder: Decoder) throws {
+public extension InboxThreadLabel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.color = try container.sdkDecodeRequired(.color)
-            try sdkValidateUuid("id", self.id)
-            try sdkValidatePattern("color", self.color, #"^#[0-9A-Fa-f]{6}$"#)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        color = try container.sdkDecodeRequired(.color)
+        try sdkValidateUuid("id", id)
+        try sdkValidatePattern("color", color, #"^#[0-9A-Fa-f]{6}$"#)
     }
 }
 

@@ -32,21 +32,21 @@ public struct InboxLabel: Codable {
         self.name = name
         self.color = color
         self.createdAt = createdAt
-            try sdkValidateUuid("id", self.id)
-            try sdkValidatePattern("color", self.color, #"^#[0-9A-Fa-f]{6}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateUuid("id", self.id)
+        try sdkValidatePattern("color", self.color, #"^#[0-9A-Fa-f]{6}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension InboxLabel {
-    public init(from decoder: Decoder) throws {
+public extension InboxLabel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.color = try container.sdkDecodeRequired(.color)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-            try sdkValidateUuid("id", self.id)
-            try sdkValidatePattern("color", self.color, #"^#[0-9A-Fa-f]{6}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        color = try container.sdkDecodeRequired(.color)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        try sdkValidateUuid("id", id)
+        try sdkValidatePattern("color", color, #"^#[0-9A-Fa-f]{6}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }

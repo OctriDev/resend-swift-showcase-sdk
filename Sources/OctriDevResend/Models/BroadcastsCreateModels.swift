@@ -77,21 +77,21 @@ public struct CreateBroadcastOptions: Codable {
     }
 }
 
-extension CreateBroadcastOptions {
-    public init(from decoder: Decoder) throws {
+public extension CreateBroadcastOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.segmentId = try container.sdkDecodeRequired(.segmentId)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.subject = try container.sdkDecodeRequired(.subject)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.audienceId = try container.sdkDecodeIfPresent(.audienceId)
-        self.replyTo = try container.sdkDecodeIfPresent(.replyTo)
-        self.previewText = try container.sdkDecodeIfPresent(.previewText)
-        self.html = try container.sdkDecodeIfPresent(.html)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.topicId = try container.sdkDecodeIfPresent(.topicId)
-        self.send = try container.sdkDecodeIfPresent(.send)
-        self.scheduledAt = try container.sdkDecodeIfPresent(.scheduledAt)
+        segmentId = try container.sdkDecodeRequired(.segmentId)
+        from = try container.sdkDecodeRequired(.from)
+        subject = try container.sdkDecodeRequired(.subject)
+        name = try container.sdkDecodeIfPresent(.name)
+        audienceId = try container.sdkDecodeIfPresent(.audienceId)
+        replyTo = try container.sdkDecodeIfPresent(.replyTo)
+        previewText = try container.sdkDecodeIfPresent(.previewText)
+        html = try container.sdkDecodeIfPresent(.html)
+        text = try container.sdkDecodeIfPresent(.text)
+        topicId = try container.sdkDecodeIfPresent(.topicId)
+        send = try container.sdkDecodeIfPresent(.send)
+        scheduledAt = try container.sdkDecodeIfPresent(.scheduledAt)
     }
 }
 
@@ -116,10 +116,10 @@ public struct CreateBroadcastResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension CreateBroadcastResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension CreateBroadcastResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
     }
 }

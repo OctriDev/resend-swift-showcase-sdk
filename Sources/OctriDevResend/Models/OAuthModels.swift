@@ -29,12 +29,12 @@ public struct ListOAuthGrantsResponse: Codable, SdkResource {
     }
 }
 
-extension ListOAuthGrantsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListOAuthGrantsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        object = try container.sdkDecodeIfPresent(.object)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -86,16 +86,16 @@ public struct OAuthGrant: Codable {
     }
 }
 
-extension OAuthGrant {
-    public init(from decoder: Decoder) throws {
+public extension OAuthGrant {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.revokedAt = try container.sdkDecodeIfPresent(.revokedAt)
-        self.revokedReason = try container.sdkDecodeIfPresent(.revokedReason)
-        self.client = try container.sdkDecodeIfPresent(.client)
+        id = try container.sdkDecodeIfPresent(.id)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        revokedAt = try container.sdkDecodeIfPresent(.revokedAt)
+        revokedReason = try container.sdkDecodeIfPresent(.revokedReason)
+        client = try container.sdkDecodeIfPresent(.client)
     }
 }
 
@@ -131,14 +131,14 @@ public struct RevokeOAuthGrantResponse: Codable, SdkResource {
     }
 }
 
-extension RevokeOAuthGrantResponse {
-    public init(from decoder: Decoder) throws {
+public extension RevokeOAuthGrantResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.revokedAt = try container.sdkDecodeIfPresent(.revokedAt)
-        self.revokedReason = try container.sdkDecodeIfPresent(.revokedReason)
-        if let value = self.revokedAt {
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        revokedAt = try container.sdkDecodeIfPresent(.revokedAt)
+        revokedReason = try container.sdkDecodeIfPresent(.revokedReason)
+        if let value = revokedAt {
             try sdkValidateDateTime("revoked_at", sdkWireString(value))
         }
     }
@@ -162,10 +162,10 @@ public struct OAuthGrantClient: Codable {
     }
 }
 
-extension OAuthGrantClient {
-    public init(from decoder: Decoder) throws {
+public extension OAuthGrantClient {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.logoUri = try container.sdkDecodeIfPresent(.logoUri)
+        name = try container.sdkDecodeIfPresent(.name)
+        logoUri = try container.sdkDecodeIfPresent(.logoUri)
     }
 }

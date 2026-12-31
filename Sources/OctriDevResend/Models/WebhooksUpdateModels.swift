@@ -29,12 +29,12 @@ public struct UpdateWebhookResponse: Codable, SdkResource {
     }
 }
 
-extension UpdateWebhookResponse {
-    public init(from decoder: Decoder) throws {
+public extension UpdateWebhookResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        if let value = self.id {
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }
@@ -68,13 +68,13 @@ public struct UpdateWebhookRequest: Codable {
     }
 }
 
-extension UpdateWebhookRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateWebhookRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endpoint = try container.sdkDecodeIfPresent(.endpoint)
-        self.events = try container.sdkDecodeIfPresent(.events)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        if let value = self.events {
+        endpoint = try container.sdkDecodeIfPresent(.endpoint)
+        events = try container.sdkDecodeIfPresent(.events)
+        status = try container.sdkDecodeIfPresent(.status)
+        if let value = events {
             try validateItems("events", value, min: 1, max: nil)
         }
     }

@@ -34,13 +34,13 @@ public struct RotateWebhookSigningSecretResponse: Codable, SdkResource {
     }
 }
 
-extension RotateWebhookSigningSecretResponse {
-    public init(from decoder: Decoder) throws {
+public extension RotateWebhookSigningSecretResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.signingSecret = try container.sdkDecodeIfPresent(.signingSecret)
-        if let value = self.id {
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        signingSecret = try container.sdkDecodeIfPresent(.signingSecret)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }

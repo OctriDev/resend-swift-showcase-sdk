@@ -25,10 +25,10 @@ public struct PublishTemplateResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension PublishTemplateResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension PublishTemplateResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
     }
 }

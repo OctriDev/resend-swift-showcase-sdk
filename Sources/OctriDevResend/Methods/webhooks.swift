@@ -9,14 +9,14 @@ import Foundation
 
 public enum WebhooksMethods {}
 
-extension WebhooksMethods {
+public extension WebhooksMethods {
     /// Creates a webhook subscription that delivers selected event types to a specified endpoint. Provide an `endpoint`
     /// URL and at least one event type in `events` to configure the subscription.
     ///
     /// - Parameters:
     ///   - endpoint: The URL where webhook events will be sent.
     ///   - events: Array of event types to subscribe to.
-    public static func webhooksCreate(
+    static func webhooksCreate(
         config: ClientConfig,
         endpoint: String,
         events: [String],
@@ -47,18 +47,18 @@ extension WebhooksMethods {
     ///     used with 'before'.
     ///   - before: Pagination cursor to fetch results before this webhook ID. Cannot
     ///     be used with 'after'.
-    public static func webhooksList(
+    static func webhooksList(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListWebhooksResponse {
-        if let after = after {
+        if let after {
             try sdkValidateUuid("after", after)
         }
 
-        if let before = before {
+        if let before {
             try sdkValidateUuid("before", before)
         }
 
@@ -70,7 +70,8 @@ extension WebhooksMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "webhooksList", options: requestOptions)
+            ], decoder: .json, operationId: "webhooksList", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -79,7 +80,7 @@ extension WebhooksMethods {
     ///
     /// - Parameters:
     ///   - webhookId: The Webhook ID.
-    public static func webhooksGet(
+    static func webhooksGet(
         config: ClientConfig,
         webhookId: String,
         requestOptions: RequestOptions? = nil
@@ -104,7 +105,7 @@ struct WebhooksCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.endpoint, forKey: SdkCodingKey("endpoint"))
-        try keyedContainer.encode(self.events, forKey: SdkCodingKey("events"))
+        try keyedContainer.encode(endpoint, forKey: SdkCodingKey("endpoint"))
+        try keyedContainer.encode(events, forKey: SdkCodingKey("events"))
     }
 }

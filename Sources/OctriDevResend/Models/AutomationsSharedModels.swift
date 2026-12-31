@@ -27,12 +27,12 @@ public struct AutomationConnection: Codable {
     }
 }
 
-extension AutomationConnection {
-    public init(from decoder: Decoder) throws {
+public extension AutomationConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.to = try container.sdkDecodeRequired(.to)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        from = try container.sdkDecodeRequired(.from)
+        to = try container.sdkDecodeRequired(.to)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -62,12 +62,12 @@ public struct AutomationStep: Codable {
     }
 }
 
-extension AutomationStep {
-    public init(from decoder: Decoder) throws {
+public extension AutomationStep {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.config = try container.sdkDecodeRequired(.config)
+        key = try container.sdkDecodeRequired(.key)
+        type = try container.sdkDecodeRequired(.type)
+        config = try container.sdkDecodeRequired(.config)
     }
 }
 

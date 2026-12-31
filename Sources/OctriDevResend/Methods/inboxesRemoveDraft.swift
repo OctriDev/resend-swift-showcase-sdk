@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesMethods {
+public extension InboxesMethods {
     /// Deletes an unsent draft from an inbox. Use the inbox and draft identifiers to select the draft to discard;
     /// drafts that have already been sent are not eligible for removal.
     ///
@@ -16,7 +16,7 @@ extension InboxesMethods {
     /// - Parameters:
     ///   - inboxId: The Inbox ID. An email address is not accepted.
     ///   - draftId: The Draft ID.
-    public static func inboxesRemoveDraft(
+    static func inboxesRemoveDraft(
         config: ClientConfig,
         inboxId: String,
         draftId: String,
@@ -32,7 +32,7 @@ extension InboxesMethods {
                 "/inboxes/",
                 sdkPathParameter("inbox_id", inboxId),
                 "/drafts/",
-                sdkPathParameter("draft_id", draftId)
+                sdkPathParameter("draft_id", draftId),
             ].joined(),
             config: config,
             decoder: .json,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension WebhooksMethods {
+public extension WebhooksMethods {
     /// Rotates the signing secret for a webhook and returns the new secret. Payloads delivered after rotation use the
     /// new secret, while the previous secret remains valid for verifying payloads for 24 hours.
     ///
@@ -17,7 +17,7 @@ extension WebhooksMethods {
     ///
     /// - Parameters:
     ///   - webhookId: The Webhook ID.
-    public static func webhooksRotateSigningSecret(
+    static func webhooksRotateSigningSecret(
         config: ClientConfig,
         webhookId: String,
         requestOptions: RequestOptions? = nil

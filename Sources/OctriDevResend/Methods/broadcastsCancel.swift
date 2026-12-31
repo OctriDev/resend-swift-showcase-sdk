@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BroadcastsMethods {
+public extension BroadcastsMethods {
     /// Cancels a queued or scheduled broadcast. Cancelling a queued broadcast stops further delivery, but does not
     /// affect emails that have already been sent.
     ///
@@ -16,7 +16,7 @@ extension BroadcastsMethods {
     ///
     /// - Parameters:
     ///   - id: The Broadcast ID.
-    public static func broadcastsCancel(
+    static func broadcastsCancel(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil

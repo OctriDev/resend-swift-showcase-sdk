@@ -22,7 +22,7 @@ public enum LogsMethods {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListLogsResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -34,9 +34,11 @@ public enum LogsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "logsList", options: requestOptions)
+            ], decoder: .json, operationId: "logsList", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
+
     /// Retrieves a single log record by its identifier. Use the log details to inspect the API endpoint, method,
     /// response status, and request or response bodies recorded for the request.
     ///

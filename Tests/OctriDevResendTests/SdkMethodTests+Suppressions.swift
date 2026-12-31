@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("suppressionsAdd")
         let actual = try await client.suppressions.add(
-                    email: "steve.wozniak@gmail.com"
-                )
+            email: "steve.wozniak@gmail.com"
+        )
         try example.expect(actual)
     }
 
@@ -19,8 +19,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("suppressionsBatchAdd")
         let actual = try await client.suppressions.batchAdd(
-                    emails: ["steve.wozniak@gmail.com"]
-                )
+            emails: ["steve.wozniak@gmail.com"]
+        )
         try example.expect(actual)
     }
 
@@ -28,9 +28,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("suppressionsBatchRemove")
         let actual = try await client.suppressions.batchRemove(
-                    emails: ["steve.wozniak@gmail.com"],
-                    ids: ["e169aa45-1ecf-4183-9955-b1499d5701d3"]
-                )
+            emails: ["steve.wozniak@gmail.com"],
+            ids: ["e169aa45-1ecf-4183-9955-b1499d5701d3"]
+        )
         try example.expect(actual)
     }
 
@@ -38,8 +38,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("suppressionsGet")
         let actual = try await client.suppressions.get(
-                    suppression: "suppression"
-                )
+            suppression: "suppression"
+        )
         try example.expect(actual)
     }
 
@@ -47,11 +47,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("suppressionsList")
         let actual = try await client.suppressions.list(
-                    origin: example.argument("origin"),
-                    limit: 1,
-                    after: "after",
-                    before: "before"
-                )
+            origin: example.argument("origin"),
+            limit: 1,
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -59,8 +59,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("suppressionsRemove")
         let actual = try await client.suppressions.remove(
-                    suppression: "suppression"
-                )
+            suppression: "suppression"
+        )
         try example.expect(actual)
     }
 }

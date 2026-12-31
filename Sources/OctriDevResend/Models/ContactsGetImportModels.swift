@@ -55,16 +55,16 @@ public struct GetContactImportResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension GetContactImportResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension GetContactImportResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.counts = try container.sdkDecodeIfPresent(.counts)
-        if let value = self.id {
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        counts = try container.sdkDecodeIfPresent(.counts)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }

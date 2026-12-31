@@ -23,11 +23,11 @@ public struct GetUsageResponseSuccessSegments: Codable {
     }
 }
 
-extension GetUsageResponseSuccessSegments {
-    public init(from decoder: Decoder) throws {
+public extension GetUsageResponseSuccessSegments {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.used = try container.sdkDecodeIfPresent(.used)
-        self.limit = try container.sdkDecodeIfPresent(.limit)
+        used = try container.sdkDecodeIfPresent(.used)
+        limit = try container.sdkDecodeIfPresent(.limit)
     }
 }
 
@@ -52,11 +52,11 @@ public struct GetUsageResponseSuccessEmails: Codable {
     }
 }
 
-extension GetUsageResponseSuccessEmails {
-    public init(from decoder: Decoder) throws {
+public extension GetUsageResponseSuccessEmails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.daily = try container.sdkDecodeIfPresent(.daily)
-        self.monthly = try container.sdkDecodeIfPresent(.monthly)
+        daily = try container.sdkDecodeIfPresent(.daily)
+        monthly = try container.sdkDecodeIfPresent(.monthly)
     }
 }
 
@@ -90,14 +90,14 @@ public struct GetUsageResponseSuccessEmailsDaily: Codable {
     }
 }
 
-extension GetUsageResponseSuccessEmailsDaily {
-    public init(from decoder: Decoder) throws {
+public extension GetUsageResponseSuccessEmailsDaily {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.used = try container.sdkDecodeIfPresent(.used)
-        self.limit = try container.sdkDecodeIfPresent(.limit)
-        self.sent = try container.sdkDecodeIfPresent(.sent)
-        self.received = try container.sdkDecodeIfPresent(.received)
-        self.resetsAt = try container.sdkDecodeIfPresent(.resetsAt)
+        used = try container.sdkDecodeIfPresent(.used)
+        limit = try container.sdkDecodeIfPresent(.limit)
+        sent = try container.sdkDecodeIfPresent(.sent)
+        received = try container.sdkDecodeIfPresent(.received)
+        resetsAt = try container.sdkDecodeIfPresent(.resetsAt)
     }
 }
 
@@ -123,12 +123,12 @@ public struct GetUsageResponseSuccessAutomationRuns: Codable {
     }
 }
 
-extension GetUsageResponseSuccessAutomationRuns {
-    public init(from decoder: Decoder) throws {
+public extension GetUsageResponseSuccessAutomationRuns {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.used = try container.sdkDecodeIfPresent(.used)
-        self.limit = try container.sdkDecodeIfPresent(.limit)
-        self.resetsAt = try container.sdkDecodeIfPresent(.resetsAt)
+        used = try container.sdkDecodeIfPresent(.used)
+        limit = try container.sdkDecodeIfPresent(.limit)
+        resetsAt = try container.sdkDecodeIfPresent(.resetsAt)
     }
 }
 
@@ -150,11 +150,11 @@ public struct GetUsageResponseSuccessBroadcasts: Codable {
     }
 }
 
-extension GetUsageResponseSuccessBroadcasts {
-    public init(from decoder: Decoder) throws {
+public extension GetUsageResponseSuccessBroadcasts {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.used = try container.sdkDecodeIfPresent(.used)
-        self.limit = try container.sdkDecodeIfPresent(.limit)
+        used = try container.sdkDecodeIfPresent(.used)
+        limit = try container.sdkDecodeIfPresent(.limit)
     }
 }
 
@@ -176,11 +176,11 @@ public struct GetUsageResponseSuccessDomains: Codable {
     }
 }
 
-extension GetUsageResponseSuccessDomains {
-    public init(from decoder: Decoder) throws {
+public extension GetUsageResponseSuccessDomains {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.used = try container.sdkDecodeIfPresent(.used)
-        self.limit = try container.sdkDecodeIfPresent(.limit)
+        used = try container.sdkDecodeIfPresent(.used)
+        limit = try container.sdkDecodeIfPresent(.limit)
     }
 }
 
@@ -242,18 +242,18 @@ public struct GetUsageResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension GetUsageResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension GetUsageResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.emails = try container.sdkDecodeIfPresent(.emails)
-        self.contacts = try container.sdkDecodeIfPresent(.contacts)
-        self.segments = try container.sdkDecodeIfPresent(.segments)
-        self.broadcasts = try container.sdkDecodeIfPresent(.broadcasts)
-        self.aiCredits = try container.sdkDecodeIfPresent(.aiCredits)
-        self.automationRuns = try container.sdkDecodeIfPresent(.automationRuns)
-        self.domains = try container.sdkDecodeIfPresent(.domains)
-        self.rateLimit = try container.sdkDecodeIfPresent(.rateLimit)
+        object = try container.sdkDecodeIfPresent(.object)
+        emails = try container.sdkDecodeIfPresent(.emails)
+        contacts = try container.sdkDecodeIfPresent(.contacts)
+        segments = try container.sdkDecodeIfPresent(.segments)
+        broadcasts = try container.sdkDecodeIfPresent(.broadcasts)
+        aiCredits = try container.sdkDecodeIfPresent(.aiCredits)
+        automationRuns = try container.sdkDecodeIfPresent(.automationRuns)
+        domains = try container.sdkDecodeIfPresent(.domains)
+        rateLimit = try container.sdkDecodeIfPresent(.rateLimit)
     }
 }
 
@@ -287,14 +287,14 @@ public struct GetUsageResponseSuccessEmailsMonthly: Codable {
     }
 }
 
-extension GetUsageResponseSuccessEmailsMonthly {
-    public init(from decoder: Decoder) throws {
+public extension GetUsageResponseSuccessEmailsMonthly {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.used = try container.sdkDecodeIfPresent(.used)
-        self.limit = try container.sdkDecodeIfPresent(.limit)
-        self.sent = try container.sdkDecodeIfPresent(.sent)
-        self.received = try container.sdkDecodeIfPresent(.received)
-        self.resetsAt = try container.sdkDecodeIfPresent(.resetsAt)
+        used = try container.sdkDecodeIfPresent(.used)
+        limit = try container.sdkDecodeIfPresent(.limit)
+        sent = try container.sdkDecodeIfPresent(.sent)
+        received = try container.sdkDecodeIfPresent(.received)
+        resetsAt = try container.sdkDecodeIfPresent(.resetsAt)
     }
 }
 
@@ -320,12 +320,12 @@ public struct GetUsageResponseSuccessAiCredits: Codable {
     }
 }
 
-extension GetUsageResponseSuccessAiCredits {
-    public init(from decoder: Decoder) throws {
+public extension GetUsageResponseSuccessAiCredits {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.used = try container.sdkDecodeIfPresent(.used)
-        self.limit = try container.sdkDecodeIfPresent(.limit)
-        self.nextIncreaseAt = try container.sdkDecodeIfPresent(.nextIncreaseAt)
+        used = try container.sdkDecodeIfPresent(.used)
+        limit = try container.sdkDecodeIfPresent(.limit)
+        nextIncreaseAt = try container.sdkDecodeIfPresent(.nextIncreaseAt)
     }
 }
 
@@ -347,11 +347,11 @@ public struct GetUsageResponseSuccessRateLimit: Codable {
     }
 }
 
-extension GetUsageResponseSuccessRateLimit {
-    public init(from decoder: Decoder) throws {
+public extension GetUsageResponseSuccessRateLimit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.limit = try container.sdkDecodeIfPresent(.limit)
-        self.duration = try container.sdkDecodeIfPresent(.duration)
+        limit = try container.sdkDecodeIfPresent(.limit)
+        duration = try container.sdkDecodeIfPresent(.duration)
     }
 }
 
@@ -373,10 +373,10 @@ public struct GetUsageResponseSuccessContacts: Codable {
     }
 }
 
-extension GetUsageResponseSuccessContacts {
-    public init(from decoder: Decoder) throws {
+public extension GetUsageResponseSuccessContacts {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.used = try container.sdkDecodeIfPresent(.used)
-        self.limit = try container.sdkDecodeIfPresent(.limit)
+        used = try container.sdkDecodeIfPresent(.used)
+        limit = try container.sdkDecodeIfPresent(.limit)
     }
 }

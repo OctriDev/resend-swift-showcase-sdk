@@ -13,15 +13,15 @@ public class OauthNamespace {
         self.config = config
     }
 
-/// Lists OAuth grants available to the authenticated user. Use `after` or `before` to navigate the results with a
-/// cursor, and `limit` to control the number of grants returned.
+    /// Lists OAuth grants available to the authenticated user. Use `after` or `before` to navigate the results with a
+    /// cursor, and `limit` to control the number of grants returned.
     public func listGrants(
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListOAuthGrantsResponse {
-        return try await OauthMethods.listGrants(
+        try await OauthMethods.listGrants(
             config: config,
             limit: limit,
             after: after,
@@ -30,13 +30,13 @@ public class OauthNamespace {
         )
     }
 
-/// Revokes an OAuth grant, removing the authorization associated with it. Supply the grant's ID to identify which
-/// authorization to revoke. The response includes the revocation time and reason.
+    /// Revokes an OAuth grant, removing the authorization associated with it. Supply the grant's ID to identify which
+    /// authorization to revoke. The response includes the revocation time and reason.
     public func revokeGrant(
         oauthGrantId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RevokeOAuthGrantResponse {
-        return try await OauthMethods.revokeOauthGrant(
+        try await OauthMethods.revokeOauthGrant(
             config: config,
             oauthGrantId: oauthGrantId,
             requestOptions: requestOptions

@@ -7,33 +7,34 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesNamespace {
-/// Retrieves the agent settings for an inbox. An inbox without a configured agent has null `instructions` and `tone`
-/// values and an empty `enabled_actions` array.
+public extension InboxesNamespace {
+    /// Retrieves the agent settings for an inbox. An inbox without a configured agent has null `instructions` and
+    /// `tone`
+    /// values and an empty `enabled_actions` array.
     ///
     /// Returns the agent settings of the inbox. An inbox without a configured agent returns empty settings:
     /// `instructions` and `tone` are null and `enabled_actions` is an empty array.
-    public func getAgent(inboxId: String, requestOptions: RequestOptions? = nil) async throws -> InboxAgent {
-        return try await InboxesMethods.inboxesGetAgent(
+    func getAgent(inboxId: String, requestOptions: RequestOptions? = nil) async throws -> InboxAgent {
+        try await InboxesMethods.inboxesGetAgent(
             config: config,
             inboxId: inboxId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates the agent settings for an inbox, creating an agent if one is not configured. Provide at least one of
-/// `instructions`, `tone`, or `enabled_actions`; omitted fields keep their current values.
+    /// Updates the agent settings for an inbox, creating an agent if one is not configured. Provide at least one of
+    /// `instructions`, `tone`, or `enabled_actions`; omitted fields keep their current values.
     ///
     /// Updates the agent settings of the inbox. The agent is created when the inbox has none. Omitted fields keep their
     /// current value.
-    public func updateAgent(
+    func updateAgent(
         inboxId: String,
         instructions: String? = nil,
         tone: UpdateInboxAgentOptionsTone? = nil,
         enabledActions: [UpdateInboxAgentOptionsEnabledActionsItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateInboxAgentResponseSuccess {
-        return try await InboxesMethods.inboxesUpdateAgent(
+        try await InboxesMethods.inboxesUpdateAgent(
             config: config,
             inboxId: inboxId,
             instructions: instructions,

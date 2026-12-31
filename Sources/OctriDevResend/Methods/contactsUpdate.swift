@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Updates a contact identified by its ID or email address. Include only the profile, subscription, or custom
     /// property fields you want to change.
     ///
@@ -19,7 +19,7 @@ extension ContactsMethods {
     ///   - unsubscribed: The Contact's global subscription status. If set to true,
     ///     the contact will be unsubscribed from all Broadcasts.
     ///   - properties: A map of custom property keys and values to update.
-    public static func contactsUpdate(
+    static func contactsUpdate(
         config: ClientConfig,
         id: String,
         email: String? = nil,
@@ -54,7 +54,7 @@ extension ContactsMethods {
     ///
     /// - Parameters:
     ///   - id: The Contact ID or email address.
-    public static func contactsRemove(
+    static func contactsRemove(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -80,10 +80,10 @@ struct ContactsUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.email, forKey: SdkCodingKey("email"))
-        try keyedContainer.encodeIfPresent(self.firstName, forKey: SdkCodingKey("first_name"))
-        try keyedContainer.encodeIfPresent(self.lastName, forKey: SdkCodingKey("last_name"))
-        try keyedContainer.encodeIfPresent(self.unsubscribed, forKey: SdkCodingKey("unsubscribed"))
-        try keyedContainer.encodeIfPresent(self.properties, forKey: SdkCodingKey("properties"))
+        try keyedContainer.encodeIfPresent(email, forKey: SdkCodingKey("email"))
+        try keyedContainer.encodeIfPresent(firstName, forKey: SdkCodingKey("first_name"))
+        try keyedContainer.encodeIfPresent(lastName, forKey: SdkCodingKey("last_name"))
+        try keyedContainer.encodeIfPresent(unsubscribed, forKey: SdkCodingKey("unsubscribed"))
+        try keyedContainer.encodeIfPresent(properties, forKey: SdkCodingKey("properties"))
     }
 }

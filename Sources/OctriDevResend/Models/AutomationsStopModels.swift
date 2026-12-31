@@ -30,11 +30,11 @@ public struct StopAutomationResponse: Codable, SdkResource {
     }
 }
 
-extension StopAutomationResponse {
-    public init(from decoder: Decoder) throws {
+public extension StopAutomationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesMethods {
+public extension InboxesMethods {
     /// Lists threads in an inbox, ordered by most recent activity first. Use `folders`, `labels`, or `read` to filter
     /// the results, and use `after` or `before` to navigate by thread ID; you can pass only one cursor at a time.
     ///
@@ -33,7 +33,7 @@ extension InboxesMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func inboxesListThreads(
+    static func inboxesListThreads(
         config: ClientConfig,
         inboxId: String,
         folders: [InboxesListThreadsFolder]? = nil,
@@ -46,11 +46,11 @@ extension InboxesMethods {
     ) async throws -> ListInboxThreadsResponseSuccess {
         try sdkValidateUuid("inbox_id", inboxId)
 
-        if let labels = labels {
+        if let labels {
             try validateItems("labels", labels, max: 50)
         }
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -65,7 +65,8 @@ extension InboxesMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "inboxesListThreads", options: requestOptions)
+            ], decoder: .json, operationId: "inboxesListThreads", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

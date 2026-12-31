@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension WebhooksMethods {
+public extension WebhooksMethods {
     /// Updates the endpoint URL, subscribed event types, or status of a webhook. Supply only the fields you want to
     /// change; `status` must be enabled or disabled, and `events` must contain at least one event type.
     ///
@@ -16,7 +16,7 @@ extension WebhooksMethods {
     ///   - endpoint: The URL where webhook events will be sent.
     ///   - events: Array of event types to subscribe to.
     ///   - status: The status of the webhook.
-    public static func webhooksUpdate(
+    static func webhooksUpdate(
         config: ClientConfig,
         webhookId: String,
         endpoint: String? = nil,
@@ -26,7 +26,7 @@ extension WebhooksMethods {
     ) async throws -> UpdateWebhookResponse {
         try sdkValidateUuid("webhook_id", webhookId)
 
-        if let events = events {
+        if let events {
             try validateItems("events", events, min: 1)
         }
 
@@ -49,7 +49,7 @@ extension WebhooksMethods {
     ///
     /// - Parameters:
     ///   - webhookId: The Webhook ID.
-    public static func webhooksRemove(
+    static func webhooksRemove(
         config: ClientConfig,
         webhookId: String,
         requestOptions: RequestOptions? = nil
@@ -75,8 +75,8 @@ struct WebhooksUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.endpoint, forKey: SdkCodingKey("endpoint"))
-        try keyedContainer.encodeIfPresent(self.events, forKey: SdkCodingKey("events"))
-        try keyedContainer.encodeIfPresent(self.status, forKey: SdkCodingKey("status"))
+        try keyedContainer.encodeIfPresent(endpoint, forKey: SdkCodingKey("endpoint"))
+        try keyedContainer.encodeIfPresent(events, forKey: SdkCodingKey("events"))
+        try keyedContainer.encodeIfPresent(status, forKey: SdkCodingKey("status"))
     }
 }

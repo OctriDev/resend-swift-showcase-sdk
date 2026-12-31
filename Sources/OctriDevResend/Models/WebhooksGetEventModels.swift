@@ -69,20 +69,20 @@ public struct GetWebhookEventResponse: Codable, SdkResource {
     }
 }
 
-extension GetWebhookEventResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetWebhookEventResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.nextAttemptAt = try container.sdkDecodeIfPresent(.nextAttemptAt)
-        self.payload = try container.sdkDecodeIfPresent(.payload)
-        if let value = self.createdAt {
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        type = try container.sdkDecodeIfPresent(.type)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        status = try container.sdkDecodeIfPresent(.status)
+        nextAttemptAt = try container.sdkDecodeIfPresent(.nextAttemptAt)
+        payload = try container.sdkDecodeIfPresent(.payload)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.nextAttemptAt {
+        if let value = nextAttemptAt {
             try sdkValidateDateTime("next_attempt_at", sdkWireString(value))
         }
     }

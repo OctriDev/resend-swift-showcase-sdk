@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listGrants")
         let actual = try await client.oauth.listGrants(
-                    limit: 1,
-                    after: "after",
-                    before: "before"
-                )
+            limit: 1,
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -21,8 +21,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("revokeOauthGrant")
         let actual = try await client.oauth.revokeGrant(
-                    oauthGrantId: "oauth_grant-1"
-                )
+            oauthGrantId: "oauth_grant-1"
+        )
         try example.expect(actual)
     }
 }

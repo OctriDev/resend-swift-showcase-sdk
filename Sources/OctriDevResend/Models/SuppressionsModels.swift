@@ -31,15 +31,15 @@ public struct BatchRemoveSuppressionsOptions: Codable {
     }
 }
 
-extension BatchRemoveSuppressionsOptions {
-    public init(from decoder: Decoder) throws {
+public extension BatchRemoveSuppressionsOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.emails = try container.sdkDecodeIfPresent(.emails)
-        self.ids = try container.sdkDecodeIfPresent(.ids)
-        if let value = self.emails {
+        emails = try container.sdkDecodeIfPresent(.emails)
+        ids = try container.sdkDecodeIfPresent(.ids)
+        if let value = emails {
             try validateItems("emails", value, min: 1, max: 100)
         }
-        if let value = self.ids {
+        if let value = ids {
             try validateItems("ids", value, min: 1, max: 100)
         }
     }
@@ -60,10 +60,10 @@ public struct BatchAddSuppressionsResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension BatchAddSuppressionsResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension BatchAddSuppressionsResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -93,12 +93,12 @@ public struct RemoveSuppressionResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension RemoveSuppressionResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension RemoveSuppressionResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
     }
 }
 
@@ -123,11 +123,11 @@ public struct CreateSuppressionResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension CreateSuppressionResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension CreateSuppressionResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -172,14 +172,14 @@ public struct ListSuppressionsResponseSuccessDataItem: Codable {
     }
 }
 
-extension ListSuppressionsResponseSuccessDataItem {
-    public init(from decoder: Decoder) throws {
+public extension ListSuppressionsResponseSuccessDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.origin = try container.sdkDecodeIfPresent(.origin)
-        self.sourceId = try container.sdkDecodeIfPresent(.sourceId)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeIfPresent(.id)
+        email = try container.sdkDecodeIfPresent(.email)
+        origin = try container.sdkDecodeIfPresent(.origin)
+        sourceId = try container.sdkDecodeIfPresent(.sourceId)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -208,12 +208,12 @@ public struct BatchRemoveSuppressionsResponseSuccessDataItem: Codable {
     }
 }
 
-extension BatchRemoveSuppressionsResponseSuccessDataItem {
-    public init(from decoder: Decoder) throws {
+public extension BatchRemoveSuppressionsResponseSuccessDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
     }
 }
 
@@ -232,10 +232,10 @@ public struct BatchRemoveSuppressionsResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension BatchRemoveSuppressionsResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension BatchRemoveSuppressionsResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -263,12 +263,12 @@ public struct ListSuppressionsResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension ListSuppressionsResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension ListSuppressionsResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        object = try container.sdkDecodeIfPresent(.object)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -287,10 +287,10 @@ public struct CreateSuppressionOptions: Codable {
     }
 }
 
-extension CreateSuppressionOptions {
-    public init(from decoder: Decoder) throws {
+public extension CreateSuppressionOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
+        email = try container.sdkDecodeRequired(.email)
     }
 }
 
@@ -314,11 +314,11 @@ public struct BatchAddSuppressionsResponseSuccessDataItem: Codable {
     }
 }
 
-extension BatchAddSuppressionsResponseSuccessDataItem {
-    public init(from decoder: Decoder) throws {
+public extension BatchAddSuppressionsResponseSuccessDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -370,15 +370,15 @@ public struct GetSuppressionResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension GetSuppressionResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension GetSuppressionResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.origin = try container.sdkDecodeIfPresent(.origin)
-        self.sourceId = try container.sdkDecodeIfPresent(.sourceId)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        email = try container.sdkDecodeIfPresent(.email)
+        origin = try container.sdkDecodeIfPresent(.origin)
+        sourceId = try container.sdkDecodeIfPresent(.sourceId)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -394,15 +394,15 @@ public struct BatchAddSuppressionsOptions: Codable {
 
     public init(emails: [String]) throws {
         self.emails = emails
-            try validateItems("emails", self.emails, min: 1, max: 100)
+        try validateItems("emails", self.emails, min: 1, max: 100)
     }
 }
 
-extension BatchAddSuppressionsOptions {
-    public init(from decoder: Decoder) throws {
+public extension BatchAddSuppressionsOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.emails = try container.sdkDecodeRequired(.emails)
-            try validateItems("emails", self.emails, min: 1, max: 100)
+        emails = try container.sdkDecodeRequired(.emails)
+        try validateItems("emails", emails, min: 1, max: 100)
     }
 }
 

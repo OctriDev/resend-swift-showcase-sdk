@@ -25,11 +25,11 @@ public struct ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem: Co
     }
 }
 
-extension ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem {
-    public init(from decoder: Decoder) throws {
+public extension ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.clicks = try container.sdkDecodeIfPresent(.clicks)
+        url = try container.sdkDecodeIfPresent(.url)
+        clicks = try container.sdkDecodeIfPresent(.clicks)
     }
 }
 
@@ -82,15 +82,15 @@ public struct ListBroadcastRecipientsResponseSuccessDataItem: Codable {
     }
 }
 
-extension ListBroadcastRecipientsResponseSuccessDataItem {
-    public init(from decoder: Decoder) throws {
+public extension ListBroadcastRecipientsResponseSuccessDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.contactId = try container.sdkDecodeIfPresent(.contactId)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.count = try container.sdkDecodeIfPresent(.count)
-        self.bounceType = try container.sdkDecodeIfPresent(.bounceType)
-        self.clickedLinks = try container.sdkDecodeIfPresent(.clickedLinks)
+        id = try container.sdkDecodeIfPresent(.id)
+        contactId = try container.sdkDecodeIfPresent(.contactId)
+        email = try container.sdkDecodeIfPresent(.email)
+        count = try container.sdkDecodeIfPresent(.count)
+        bounceType = try container.sdkDecodeIfPresent(.bounceType)
+        clickedLinks = try container.sdkDecodeIfPresent(.clickedLinks)
     }
 }
 
@@ -122,12 +122,12 @@ public struct ListBroadcastRecipientsResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension ListBroadcastRecipientsResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension ListBroadcastRecipientsResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        object = try container.sdkDecodeIfPresent(.object)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 

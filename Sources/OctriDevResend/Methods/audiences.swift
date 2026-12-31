@@ -9,7 +9,7 @@ import Foundation
 
 public enum AudiencesMethods {}
 
-extension AudiencesMethods {
+public extension AudiencesMethods {
     /// Creates an audience with the name you provide. Use the Segments endpoints instead, because this audience
     /// operation is deprecated. This operation is closing down and will be removed on a date not specified in the API
     /// definition.
@@ -20,7 +20,7 @@ extension AudiencesMethods {
     ///   - name: The name of the audience you want to create.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func audiencesCreate(
+    static func audiencesCreate(
         config: ClientConfig,
         name: String,
         requestOptions: RequestOptions? = nil
@@ -46,7 +46,7 @@ extension AudiencesMethods {
     /// Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func audiencesList(
+    static func audiencesList(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAudiencesResponseSuccess {
@@ -67,6 +67,6 @@ struct AudiencesCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
     }
 }

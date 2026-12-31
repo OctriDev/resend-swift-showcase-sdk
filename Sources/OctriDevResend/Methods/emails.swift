@@ -9,8 +9,8 @@ import Foundation
 
 public enum EmailsMethods {}
 
-extension EmailsMethods {
-    public struct EmailsSendOptions: Codable {
+public extension EmailsMethods {
+    struct EmailsSendOptions: Codable {
         public var from: String
         public var to: SendEmailRequestTo
         public var subject: String
@@ -94,7 +94,7 @@ extension EmailsMethods {
     ///     and opted-in to the topic, the email is sent. If opted-out, the email is not
     ///     sent. If the recipient is not a contact, the email is sent if the topic's
     ///     default subscription is opt_in.
-    public static func emailsSend(
+    static func emailsSend(
         config: ClientConfig,
         options: EmailsSendOptions,
         requestOptions: RequestOptions? = nil
@@ -114,7 +114,8 @@ extension EmailsMethods {
             operationId: "emailsSend",
             extraHeaders: sdkHeaders([
                 ("Idempotency-Key", sdkHeaderValue(options.idempotencyKey)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -137,36 +138,36 @@ struct EmailsSendRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.from, forKey: SdkCodingKey("from"))
-        try keyedContainer.encode(self.to, forKey: SdkCodingKey("to"))
-        try keyedContainer.encode(self.subject, forKey: SdkCodingKey("subject"))
-        try keyedContainer.encodeIfPresent(self.bcc, forKey: SdkCodingKey("bcc"))
-        try keyedContainer.encodeIfPresent(self.cc, forKey: SdkCodingKey("cc"))
-        try keyedContainer.encodeIfPresent(self.replyTo, forKey: SdkCodingKey("reply_to"))
-        try keyedContainer.encodeIfPresent(self.html, forKey: SdkCodingKey("html"))
-        try keyedContainer.encodeIfPresent(self.text, forKey: SdkCodingKey("text"))
-        try keyedContainer.encodeIfPresent(self.template, forKey: SdkCodingKey("template"))
-        try keyedContainer.encodeIfPresent(self.headers, forKey: SdkCodingKey("headers"))
-        try keyedContainer.encodeIfPresent(self.scheduledAt, forKey: SdkCodingKey("scheduled_at"))
-        try keyedContainer.encodeIfPresent(self.attachments, forKey: SdkCodingKey("attachments"))
-        try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
-        try keyedContainer.encodeIfPresent(self.topicId, forKey: SdkCodingKey("topic_id"))
+        try keyedContainer.encode(from, forKey: SdkCodingKey("from"))
+        try keyedContainer.encode(to, forKey: SdkCodingKey("to"))
+        try keyedContainer.encode(subject, forKey: SdkCodingKey("subject"))
+        try keyedContainer.encodeIfPresent(bcc, forKey: SdkCodingKey("bcc"))
+        try keyedContainer.encodeIfPresent(cc, forKey: SdkCodingKey("cc"))
+        try keyedContainer.encodeIfPresent(replyTo, forKey: SdkCodingKey("reply_to"))
+        try keyedContainer.encodeIfPresent(html, forKey: SdkCodingKey("html"))
+        try keyedContainer.encodeIfPresent(text, forKey: SdkCodingKey("text"))
+        try keyedContainer.encodeIfPresent(template, forKey: SdkCodingKey("template"))
+        try keyedContainer.encodeIfPresent(headers, forKey: SdkCodingKey("headers"))
+        try keyedContainer.encodeIfPresent(scheduledAt, forKey: SdkCodingKey("scheduled_at"))
+        try keyedContainer.encodeIfPresent(attachments, forKey: SdkCodingKey("attachments"))
+        try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encodeIfPresent(topicId, forKey: SdkCodingKey("topic_id"))
     }
 
     init(options: EmailsMethods.EmailsSendOptions) {
-        self.from = options.from
-        self.to = options.to
-        self.subject = options.subject
-        self.bcc = options.bcc
-        self.cc = options.cc
-        self.replyTo = options.replyTo
-        self.html = options.html
-        self.text = options.text
-        self.template = options.template
-        self.headers = options.headers
-        self.scheduledAt = options.scheduledAt
-        self.attachments = options.attachments
-        self.tags = options.tags
-        self.topicId = options.topicId
+        from = options.from
+        to = options.to
+        subject = options.subject
+        bcc = options.bcc
+        cc = options.cc
+        replyTo = options.replyTo
+        html = options.html
+        text = options.text
+        template = options.template
+        headers = options.headers
+        scheduledAt = options.scheduledAt
+        attachments = options.attachments
+        tags = options.tags
+        topicId = options.topicId
     }
 }

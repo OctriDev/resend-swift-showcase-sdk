@@ -50,16 +50,16 @@ public struct LogSummary: Codable {
     }
 }
 
-extension LogSummary {
-    public init(from decoder: Decoder) throws {
+public extension LogSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.endpoint = try container.sdkDecodeIfPresent(.endpoint)
-        self.method = try container.sdkDecodeIfPresent(.method)
-        self.responseStatus = try container.sdkDecodeIfPresent(.responseStatus)
-        self.userAgent = try container.sdkDecodeIfPresent(.userAgent)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        endpoint = try container.sdkDecodeIfPresent(.endpoint)
+        method = try container.sdkDecodeIfPresent(.method)
+        responseStatus = try container.sdkDecodeIfPresent(.responseStatus)
+        userAgent = try container.sdkDecodeIfPresent(.userAgent)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }
@@ -127,19 +127,19 @@ public struct Log: Codable, SdkResource {
     }
 }
 
-extension Log {
-    public init(from decoder: Decoder) throws {
+public extension Log {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.endpoint = try container.sdkDecodeIfPresent(.endpoint)
-        self.method = try container.sdkDecodeIfPresent(.method)
-        self.responseStatus = try container.sdkDecodeIfPresent(.responseStatus)
-        self.userAgent = try container.sdkDecodeIfPresent(.userAgent)
-        self.requestBody = try container.sdkDecodeIfPresent(.requestBody)
-        self.responseBody = try container.sdkDecodeIfPresent(.responseBody)
-        if let value = self.id {
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        endpoint = try container.sdkDecodeIfPresent(.endpoint)
+        method = try container.sdkDecodeIfPresent(.method)
+        responseStatus = try container.sdkDecodeIfPresent(.responseStatus)
+        userAgent = try container.sdkDecodeIfPresent(.userAgent)
+        requestBody = try container.sdkDecodeIfPresent(.requestBody)
+        responseBody = try container.sdkDecodeIfPresent(.responseBody)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }
@@ -169,12 +169,12 @@ public struct ListLogsResponse: Codable, SdkResource {
     }
 }
 
-extension ListLogsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListLogsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        object = try container.sdkDecodeIfPresent(.object)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 

@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("domainsCreate")
         let actual = try await client.domains.create(
-                    options: DomainsMethods.DomainsCreateOptions(
-                        name: "Example Name",
-                        region: example.argument("region"),
-                        customReturnPath: "custom_return_path",
-                        openTracking: false,
-                        clickTracking: false,
-                        tls: example.argument("tls"),
-                        capabilities: example.argument("capabilities"),
-                        trackingSubdomain: "tracking_subdomain"
-                    )
-                )
+            options: DomainsMethods.DomainsCreateOptions(
+                name: "Example Name",
+                region: example.argument("region"),
+                customReturnPath: "custom_return_path",
+                openTracking: false,
+                clickTracking: false,
+                tls: example.argument("tls"),
+                capabilities: example.argument("capabilities"),
+                trackingSubdomain: "tracking_subdomain"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -28,13 +28,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("domainsCreateClaim")
         let actual = try await client.domains.createClaim(
-                    name: "Example Name",
-                    region: example.argument("region"),
-                    customReturnPath: "send",
-                    openTracking: false,
-                    clickTracking: false,
-                    trackingSubdomain: "tracking_subdomain"
-                )
+            name: "Example Name",
+            region: example.argument("region"),
+            customReturnPath: "send",
+            openTracking: false,
+            clickTracking: false,
+            trackingSubdomain: "tracking_subdomain"
+        )
         try example.expect(actual)
     }
 
@@ -42,8 +42,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("domainsGet")
         let actual = try await client.domains.get(
-                    domainId: "domain-1"
-                )
+            domainId: "domain-1"
+        )
         try example.expect(actual)
     }
 
@@ -51,8 +51,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("domainsGetClaim")
         let actual = try await client.domains.getClaim(
-                    domainId: "domain-1"
-                )
+            domainId: "domain-1"
+        )
         try example.expect(actual)
     }
 
@@ -60,10 +60,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("domainsList")
         let actual = try await client.domains.list(
-                    limit: 1,
-                    after: "after",
-                    before: "before"
-                )
+            limit: 1,
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -71,8 +71,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("domainsRemove")
         let actual = try await client.domains.remove(
-                    domainId: "domain-1"
-                )
+            domainId: "domain-1"
+        )
         try example.expect(actual)
     }
 
@@ -80,13 +80,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("domainsUpdate")
         let actual = try await client.domains.update(
-                    domainId: "domain-1",
-                    openTracking: false,
-                    clickTracking: false,
-                    tls: example.argument("tls"),
-                    capabilities: example.argument("capabilities"),
-                    trackingSubdomain: "tracking_subdomain"
-                )
+            domainId: "domain-1",
+            openTracking: false,
+            clickTracking: false,
+            tls: example.argument("tls"),
+            capabilities: example.argument("capabilities"),
+            trackingSubdomain: "tracking_subdomain"
+        )
         try example.expect(actual)
     }
 
@@ -94,8 +94,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("domainsVerify")
         let actual = try await client.domains.verify(
-                    domainId: "domain-1"
-                )
+            domainId: "domain-1"
+        )
         try example.expect(actual)
     }
 
@@ -103,8 +103,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("domainsVerifyClaim")
         let actual = try await client.domains.verifyClaim(
-                    domainId: "domain-1"
-                )
+            domainId: "domain-1"
+        )
         try example.expect(actual)
     }
 }

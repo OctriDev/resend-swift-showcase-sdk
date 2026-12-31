@@ -13,15 +13,15 @@ public class LogsNamespace {
         self.config = config
     }
 
-/// Lists logs with cursor-based pagination. Use `after` or `before` to position results relative to a cursor, and
-/// `limit` to control the number of items returned.
+    /// Lists logs with cursor-based pagination. Use `after` or `before` to position results relative to a cursor, and
+    /// `limit` to control the number of items returned.
     public func list(
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListLogsResponse {
-        return try await LogsMethods.logsList(
+        try await LogsMethods.logsList(
             config: config,
             limit: limit,
             after: after,
@@ -30,9 +30,10 @@ public class LogsNamespace {
         )
     }
 
-/// Retrieves a single log record by its identifier. Use the log details to inspect the API endpoint, method, response
-/// status, and request or response bodies recorded for the request.
+    /// Retrieves a single log record by its identifier. Use the log details to inspect the API endpoint, method,
+    /// response
+    /// status, and request or response bodies recorded for the request.
     public func get(logId: String, requestOptions: RequestOptions? = nil) async throws -> Log {
-        return try await LogsMethods.logsGet(config: config, logId: logId, requestOptions: requestOptions)
+        try await LogsMethods.logsGet(config: config, logId: logId, requestOptions: requestOptions)
     }
 }

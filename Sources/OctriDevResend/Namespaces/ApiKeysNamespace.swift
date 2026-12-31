@@ -13,16 +13,16 @@ public class ApiKeysNamespace {
         self.config = config
     }
 
-/// Creates a new API key. Supply a `name` and choose whether the key has full access or is restricted to sending
-/// emails; a sending-only key can be limited to a specific domain. The response includes the key token, so store it
-/// securely when you create the key.
+    /// Creates a new API key. Supply a `name` and choose whether the key has full access or is restricted to sending
+    /// emails; a sending-only key can be limited to a specific domain. The response includes the key token, so store it
+    /// securely when you create the key.
     public func create(
         name: String,
         permission: CreateApiKeyRequestPermission? = nil,
         domainId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateApiKeyResponse {
-        return try await ApiKeysMethods.apiKeysCreate(
+        try await ApiKeysMethods.apiKeysCreate(
             config: config,
             name: name,
             permission: permission,
@@ -31,15 +31,16 @@ public class ApiKeysNamespace {
         )
     }
 
-/// Lists API keys available to the authenticated user. Use `after` or `before` to navigate the results with a cursor,
-/// and `limit` to control the number of items returned.
+    /// Lists API keys available to the authenticated user. Use `after` or `before` to navigate the results with a
+    /// cursor,
+    /// and `limit` to control the number of items returned.
     public func list(
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListApiKeysResponse {
-        return try await ApiKeysMethods.apiKeysList(
+        try await ApiKeysMethods.apiKeysList(
             config: config,
             limit: limit,
             after: after,
@@ -48,14 +49,15 @@ public class ApiKeysNamespace {
         )
     }
 
-/// Updates the name of an existing API key. Supply the new `name` in the request body and the key's ID in the path. The
-/// response identifies the updated API key.
+    /// Updates the name of an existing API key. Supply the new `name` in the request body and the key's ID in the path.
+    /// The
+    /// response identifies the updated API key.
     public func update(
         apiKeyId: String,
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateApiKeyResponse {
-        return try await ApiKeysMethods.apiKeysUpdate(
+        try await ApiKeysMethods.apiKeysUpdate(
             config: config,
             apiKeyId: apiKeyId,
             name: name,
@@ -63,10 +65,11 @@ public class ApiKeysNamespace {
         )
     }
 
-/// Deletes an existing API key. Supply the key's ID to identify the API key to remove. The response indicates whether
-/// the key was deleted.
+    /// Deletes an existing API key. Supply the key's ID to identify the API key to remove. The response indicates
+    /// whether
+    /// the key was deleted.
     public func remove(apiKeyId: String, requestOptions: RequestOptions? = nil) async throws -> DeleteApiKeyResponse {
-        return try await ApiKeysMethods.apiKeysRemove(
+        try await ApiKeysMethods.apiKeysRemove(
             config: config,
             apiKeyId: apiKeyId,
             requestOptions: requestOptions

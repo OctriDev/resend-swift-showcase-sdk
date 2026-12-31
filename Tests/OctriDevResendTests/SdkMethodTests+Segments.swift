@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("segmentsCreate")
         let actual = try await client.segments.create(
-                    name: "Example Name",
-                    audienceId: "audience-1",
-                    filter: example.argument("filter")
-                )
+            name: "Example Name",
+            audienceId: "audience-1",
+            filter: example.argument("filter")
+        )
         try example.expect(actual)
     }
 
@@ -21,8 +21,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("segmentsGet")
         let actual = try await client.segments.get(
-                    id: "id-1"
-                )
+            id: "id-1"
+        )
         try example.expect(actual)
     }
 
@@ -30,10 +30,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("segmentsList")
         let actual = try await client.segments.list(
-                    limit: 1,
-                    after: "after",
-                    before: "before"
-                )
+            limit: 1,
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -41,11 +41,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("segmentsListContacts")
         let actual = try await client.segments.listContacts(
-                    id: "00000000-0000-4000-8000-000000000000",
-                    limit: 1,
-                    after: "after",
-                    before: "before"
-                )
+            id: "00000000-0000-4000-8000-000000000000",
+            limit: 1,
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -53,8 +53,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("segmentsRemove")
         let actual = try await client.segments.remove(
-                    id: "id-1"
-                )
+            id: "id-1"
+        )
         try example.expect(actual)
     }
 
@@ -62,9 +62,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("segmentsUpdate")
         let actual = try await client.segments.update(
-                    id: "id-1",
-                    name: "Example Name"
-                )
+            id: "id-1",
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 }

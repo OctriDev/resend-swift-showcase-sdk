@@ -9,26 +9,26 @@ import Foundation
 
 public class Resend {
     var config: ClientConfig
-    public internal(set) lazy var emails: EmailsNamespace = EmailsNamespace(config: config)
-    public internal(set) lazy var receivingEmails: ReceivingEmailsNamespace = ReceivingEmailsNamespace(config: config)
-    public internal(set) lazy var domains: DomainsNamespace = DomainsNamespace(config: config)
-    public internal(set) lazy var apiKeys: ApiKeysNamespace = ApiKeysNamespace(config: config)
-    public internal(set) lazy var oauth: OauthNamespace = OauthNamespace(config: config)
-    public internal(set) lazy var templates: TemplatesNamespace = TemplatesNamespace(config: config)
-    public internal(set) lazy var audiences: AudiencesNamespace = AudiencesNamespace(config: config)
-    public internal(set) lazy var contacts: ContactsNamespace = ContactsNamespace(config: config)
-    public internal(set) lazy var broadcasts: BroadcastsNamespace = BroadcastsNamespace(config: config)
-    public internal(set) lazy var webhooks: WebhooksNamespace = WebhooksNamespace(config: config)
-    public internal(set) lazy var segments: SegmentsNamespace = SegmentsNamespace(config: config)
-    public internal(set) lazy var topics: TopicsNamespace = TopicsNamespace(config: config)
+    public internal(set) lazy var emails: EmailsNamespace = .init(config: config)
+    public internal(set) lazy var receivingEmails: ReceivingEmailsNamespace = .init(config: config)
+    public internal(set) lazy var domains: DomainsNamespace = .init(config: config)
+    public internal(set) lazy var apiKeys: ApiKeysNamespace = .init(config: config)
+    public internal(set) lazy var oauth: OauthNamespace = .init(config: config)
+    public internal(set) lazy var templates: TemplatesNamespace = .init(config: config)
+    public internal(set) lazy var audiences: AudiencesNamespace = .init(config: config)
+    public internal(set) lazy var contacts: ContactsNamespace = .init(config: config)
+    public internal(set) lazy var broadcasts: BroadcastsNamespace = .init(config: config)
+    public internal(set) lazy var webhooks: WebhooksNamespace = .init(config: config)
+    public internal(set) lazy var segments: SegmentsNamespace = .init(config: config)
+    public internal(set) lazy var topics: TopicsNamespace = .init(config: config)
     public internal(set) lazy var contactProperties: ContactPropertiesNamespace =
-        ContactPropertiesNamespace(config: config)
-    public internal(set) lazy var logs: LogsNamespace = LogsNamespace(config: config)
-    public internal(set) lazy var automations: AutomationsNamespace = AutomationsNamespace(config: config)
-    public internal(set) lazy var events: EventsNamespace = EventsNamespace(config: config)
-    public internal(set) lazy var suppressions: SuppressionsNamespace = SuppressionsNamespace(config: config)
-    public internal(set) lazy var usage: UsageNamespace = UsageNamespace(config: config)
-    public internal(set) lazy var inboxes: InboxesNamespace = InboxesNamespace(config: config)
+        .init(config: config)
+    public internal(set) lazy var logs: LogsNamespace = .init(config: config)
+    public internal(set) lazy var automations: AutomationsNamespace = .init(config: config)
+    public internal(set) lazy var events: EventsNamespace = .init(config: config)
+    public internal(set) lazy var suppressions: SuppressionsNamespace = .init(config: config)
+    public internal(set) lazy var usage: UsageNamespace = .init(config: config)
+    public internal(set) lazy var inboxes: InboxesNamespace = .init(config: config)
     public init(config: ClientConfig) {
         self.config = config
         sdkRebuildNamespaces()
@@ -43,12 +43,24 @@ public class Resend {
     public func setLoggingConfig(_ logging: LoggingConfig? = nil) -> LoggingConfig {
         var current = config.logging ?? LoggingConfig()
         if let overrides = logging {
-            if let endpoint = overrides.endpoint { current.endpoint = endpoint }
-            if let apiKey = overrides.apiKey { current.apiKey = apiKey }
-            if let environment = overrides.environment { current.environment = environment }
-            if let release = overrides.release { current.release = release }
-            if let user = overrides.user { current.user = user }
-            if let tags = overrides.tags { current.tags = tags }
+            if let endpoint = overrides.endpoint {
+                current.endpoint = endpoint
+            }
+            if let apiKey = overrides.apiKey {
+                current.apiKey = apiKey
+            }
+            if let environment = overrides.environment {
+                current.environment = environment
+            }
+            if let release = overrides.release {
+                current.release = release
+            }
+            if let user = overrides.user {
+                current.user = user
+            }
+            if let tags = overrides.tags {
+                current.tags = tags
+            }
             current.filterPii = overrides.filterPii
         }
         // Opting in IS the point of this call, so enabled flips to true unless the
@@ -60,24 +72,24 @@ public class Resend {
     }
 
     private func sdkRebuildNamespaces() {
-        self.emails = EmailsNamespace(config: self.config)
-        self.receivingEmails = ReceivingEmailsNamespace(config: self.config)
-        self.domains = DomainsNamespace(config: self.config)
-        self.apiKeys = ApiKeysNamespace(config: self.config)
-        self.oauth = OauthNamespace(config: self.config)
-        self.templates = TemplatesNamespace(config: self.config)
-        self.audiences = AudiencesNamespace(config: self.config)
-        self.contacts = ContactsNamespace(config: self.config)
-        self.broadcasts = BroadcastsNamespace(config: self.config)
-        self.webhooks = WebhooksNamespace(config: self.config)
-        self.segments = SegmentsNamespace(config: self.config)
-        self.topics = TopicsNamespace(config: self.config)
-        self.contactProperties = ContactPropertiesNamespace(config: self.config)
-        self.logs = LogsNamespace(config: self.config)
-        self.automations = AutomationsNamespace(config: self.config)
-        self.events = EventsNamespace(config: self.config)
-        self.suppressions = SuppressionsNamespace(config: self.config)
-        self.usage = UsageNamespace(config: self.config)
-        self.inboxes = InboxesNamespace(config: self.config)
+        emails = EmailsNamespace(config: config)
+        receivingEmails = ReceivingEmailsNamespace(config: config)
+        domains = DomainsNamespace(config: config)
+        apiKeys = ApiKeysNamespace(config: config)
+        oauth = OauthNamespace(config: config)
+        templates = TemplatesNamespace(config: config)
+        audiences = AudiencesNamespace(config: config)
+        contacts = ContactsNamespace(config: config)
+        broadcasts = BroadcastsNamespace(config: config)
+        webhooks = WebhooksNamespace(config: config)
+        segments = SegmentsNamespace(config: config)
+        topics = TopicsNamespace(config: config)
+        contactProperties = ContactPropertiesNamespace(config: config)
+        logs = LogsNamespace(config: config)
+        automations = AutomationsNamespace(config: config)
+        events = EventsNamespace(config: config)
+        suppressions = SuppressionsNamespace(config: config)
+        usage = UsageNamespace(config: config)
+        inboxes = InboxesNamespace(config: config)
     }
 }

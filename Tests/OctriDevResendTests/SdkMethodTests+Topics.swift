@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("topicsCreate")
         let actual = try await client.topics.create(
-                    name: "Example Name",
-                    defaultSubscription: example.argument("defaultSubscription"),
-                    description: "example text",
-                    visibility: example.argument("visibility")
-                )
+            name: "Example Name",
+            defaultSubscription: example.argument("defaultSubscription"),
+            description: "example text",
+            visibility: example.argument("visibility")
+        )
         try example.expect(actual)
     }
 
@@ -22,8 +22,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("topicsGet")
         let actual = try await client.topics.get(
-                    id: "id-1"
-                )
+            id: "id-1"
+        )
         try example.expect(actual)
     }
 
@@ -31,10 +31,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("topicsList")
         let actual = try await client.topics.list(
-                    limit: 1,
-                    after: "after",
-                    before: "before"
-                )
+            limit: 1,
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -42,8 +42,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("topicsRemove")
         let actual = try await client.topics.remove(
-                    id: "id-1"
-                )
+            id: "id-1"
+        )
         try example.expect(actual)
     }
 
@@ -51,11 +51,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("topicsUpdate")
         let actual = try await client.topics.update(
-                    id: "id-1",
-                    name: "Example Name",
-                    description: "example text",
-                    visibility: example.argument("visibility")
-                )
+            id: "id-1",
+            name: "Example Name",
+            description: "example text",
+            visibility: example.argument("visibility")
+        )
         try example.expect(actual)
     }
 }

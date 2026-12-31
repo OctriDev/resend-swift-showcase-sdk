@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EmailsMethods {
+public extension EmailsMethods {
     /// Creates a shareable link for a sent or received email. Use `email_id` to select the email and optionally set
     /// `expires_in` to a duration of up to 48 hours; the default is 48 hours.
     ///
@@ -15,7 +15,7 @@ extension EmailsMethods {
     ///   - emailId: The ID of the email.
     ///   - expiresIn: How long the link stays valid for, as a duration like `10m`, `2
     ///     hours`, or `1 day`. Defaults to `48h` and cannot exceed 48 hours.
-    public static func emailsShare(
+    static func emailsShare(
         config: ClientConfig,
         emailId: String,
         expiresIn: String? = nil,
@@ -41,6 +41,6 @@ struct EmailsShareRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.expiresIn, forKey: SdkCodingKey("expires_in"))
+        try keyedContainer.encodeIfPresent(expiresIn, forKey: SdkCodingKey("expires_in"))
     }
 }

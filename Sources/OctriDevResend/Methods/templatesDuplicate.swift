@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TemplatesMethods {
+public extension TemplatesMethods {
     /// Creates a duplicate of a template selected by its ID or alias. Use this operation when you want a separate
     /// template based on an existing one.
     ///
     /// - Parameters:
     ///   - id: The Template ID or alias.
-    public static func templatesDuplicate(
+    static func templatesDuplicate(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil

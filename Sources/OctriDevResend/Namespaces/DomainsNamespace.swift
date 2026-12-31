@@ -13,24 +13,26 @@ public class DomainsNamespace {
         self.config = config
     }
 
-/// Creates a domain for sending or receiving email. Supply `name` and configure the sending region, tracking options,
-/// TLS mode, and capabilities as needed; at least one domain capability must be enabled.
+    /// Creates a domain for sending or receiving email. Supply `name` and configure the sending region, tracking
+    /// options,
+    /// TLS mode, and capabilities as needed; at least one domain capability must be enabled.
     public func create(
         options: DomainsMethods.DomainsCreateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateDomainResponse {
-        return try await DomainsMethods.domainsCreate(config: config, options: options, requestOptions: requestOptions)
+        try await DomainsMethods.domainsCreate(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Lists domains in the account. Use `limit` to control the number of results and `after` or `before` to navigate the
-/// cursor-based list.
+    /// Lists domains in the account. Use `limit` to control the number of results and `after` or `before` to navigate
+    /// the
+    /// cursor-based list.
     public func list(
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListDomainsResponse {
-        return try await DomainsMethods.domainsList(
+        try await DomainsMethods.domainsList(
             config: config,
             limit: limit,
             after: after,
@@ -39,14 +41,14 @@ public class DomainsNamespace {
         )
     }
 
-/// Retrieves a domain by its identifier. Use `domain_id` to select the domain and view its status, configuration,
-/// capabilities, and DNS records.
+    /// Retrieves a domain by its identifier. Use `domain_id` to select the domain and view its status, configuration,
+    /// capabilities, and DNS records.
     public func get(domainId: String, requestOptions: RequestOptions? = nil) async throws -> Domain {
-        return try await DomainsMethods.domainsGet(config: config, domainId: domainId, requestOptions: requestOptions)
+        try await DomainsMethods.domainsGet(config: config, domainId: domainId, requestOptions: requestOptions)
     }
 
-/// Updates the configuration of an existing domain. Supply only the settings you want to change, such as tracking
-/// options, TLS mode, capabilities, or the tracking subdomain.
+    /// Updates the configuration of an existing domain. Supply only the settings you want to change, such as tracking
+    /// options, TLS mode, capabilities, or the tracking subdomain.
     public func update(
         domainId: String,
         openTracking: Bool? = nil,
@@ -56,7 +58,7 @@ public class DomainsNamespace {
         trackingSubdomain: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateDomainResponseSuccess {
-        return try await DomainsMethods.domainsUpdate(
+        try await DomainsMethods.domainsUpdate(
             config: config,
             domainId: domainId,
             openTracking: openTracking,
@@ -68,33 +70,36 @@ public class DomainsNamespace {
         )
     }
 
-/// Deletes an existing domain. Use `domain_id` to select the domain to remove; the response indicates whether deletion
-/// succeeded.
+    /// Deletes an existing domain. Use `domain_id` to select the domain to remove; the response indicates whether
+    /// deletion
+    /// succeeded.
     public func remove(domainId: String, requestOptions: RequestOptions? = nil) async throws -> DeleteDomainResponse {
-        return try await DomainsMethods.domainsRemove(
+        try await DomainsMethods.domainsRemove(
             config: config,
             domainId: domainId,
             requestOptions: requestOptions
         )
     }
 
-/// Triggers verification of a domain's DNS records, including DKIM, SPF, and the tracking CNAME when a tracking
-/// subdomain is configured. Use this operation after adding the required DNS records to check the domain's verification
-/// status.
+    /// Triggers verification of a domain's DNS records, including DKIM, SPF, and the tracking CNAME when a tracking
+    /// subdomain is configured. Use this operation after adding the required DNS records to check the domain's
+    /// verification
+    /// status.
     ///
     /// Triggers verification of the domain's DNS records including DKIM, SPF, and the tracking CNAME (if a tracking
     /// subdomain is configured).
     public func verify(domainId: String, requestOptions: RequestOptions? = nil) async throws -> VerifyDomainResponse {
-        return try await DomainsMethods.domainsVerify(
+        try await DomainsMethods.domainsVerify(
             config: config,
             domainId: domainId,
             requestOptions: requestOptions
         )
     }
 
-/// Start a claim for a domain that another Resend account has already verified. The domain is recreated under your
-/// account with fresh DKIM keys, so the previous account's DNS records cannot be reused. Returns a TXT record to add to
-/// your DNS to prove ownership. Uses the same request body as creating a domain.
+    /// Start a claim for a domain that another Resend account has already verified. The domain is recreated under your
+    /// account with fresh DKIM keys, so the previous account's DNS records cannot be reused. Returns a TXT record to
+    /// add to
+    /// your DNS to prove ownership. Uses the same request body as creating a domain.
     public func createClaim(
         name: String,
         region: CreateDomainClaimRequestRegion? = nil,
@@ -104,7 +109,7 @@ public class DomainsNamespace {
         trackingSubdomain: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DomainClaim {
-        return try await DomainsMethods.domainsCreateClaim(
+        try await DomainsMethods.domainsCreateClaim(
             config: config,
             name: name,
             region: region,
@@ -116,12 +121,12 @@ public class DomainsNamespace {
         )
     }
 
-/// Retrieves the latest claim for the placeholder domain created by a domain claim. Use the claim status and TXT
-/// `record` details to track verification and prove ownership of the claimed domain.
+    /// Retrieves the latest claim for the placeholder domain created by a domain claim. Use the claim status and TXT
+    /// `record` details to track verification and prove ownership of the claimed domain.
     ///
     /// Retrieve the latest claim for the placeholder domain created by the claim.
     public func getClaim(domainId: String, requestOptions: RequestOptions? = nil) async throws -> DomainClaim {
-        return try await DomainsMethods.domainsGetClaim(
+        try await DomainsMethods.domainsGetClaim(
             config: config,
             domainId: domainId,
             requestOptions: requestOptions
@@ -129,16 +134,17 @@ public class DomainsNamespace {
     }
 }
 
-extension DomainsNamespace {
-/// Triggers asynchronous DNS verification and ownership transfer for a domain claim. The claim remains `pending` while
-/// verification runs, so retrieve the claim to check its status. Once the claim is `completed`, add the transferred
-/// domain's new DKIM records to DNS and verify them with the standard domain verification endpoint.
+public extension DomainsNamespace {
+    /// Triggers asynchronous DNS verification and ownership transfer for a domain claim. The claim remains `pending`
+    /// while
+    /// verification runs, so retrieve the claim to check its status. Once the claim is `completed`, add the transferred
+    /// domain's new DKIM records to DNS and verify them with the standard domain verification endpoint.
     ///
     /// Trigger asynchronous DNS verification and ownership transfer for a domain claim. The claim stays `pending` while
     /// verification runs; poll the retrieve endpoint for status. Once `completed`, the transferred domain has new DKIM
     /// records that must be added to DNS and verified via the standard domain verify endpoint.
-    public func verifyClaim(domainId: String, requestOptions: RequestOptions? = nil) async throws -> DomainClaim {
-        return try await DomainsMethods.domainsVerifyClaim(
+    func verifyClaim(domainId: String, requestOptions: RequestOptions? = nil) async throws -> DomainClaim {
+        try await DomainsMethods.domainsVerifyClaim(
             config: config,
             domainId: domainId,
             requestOptions: requestOptions

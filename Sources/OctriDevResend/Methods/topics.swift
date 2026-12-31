@@ -9,7 +9,7 @@ import Foundation
 
 public enum TopicsMethods {}
 
-extension TopicsMethods {
+public extension TopicsMethods {
     /// Creates a topic for organizing contact subscriptions. Supply `name` and `default_subscription`, and optionally
     /// set a description and visibility; visibility defaults to private when omitted.
     ///
@@ -21,7 +21,7 @@ extension TopicsMethods {
     ///   - visibility: The visibility of the topic. Public topics are visible to all
     ///     contacts on the unsubscribe page. Private topics are only visible to
     ///     opted-in contacts.
-    public static func topicsCreate(
+    static func topicsCreate(
         config: ClientConfig,
         name: String,
         defaultSubscription: CreateTopicOptionsDefaultSubscription,
@@ -31,7 +31,7 @@ extension TopicsMethods {
     ) async throws -> CreateTopicResponseSuccess {
         try validateLength("name", name, max: 50)
 
-        if let description = description {
+        if let description {
             try validateLength("description", description, max: 200)
         }
 
@@ -61,14 +61,14 @@ extension TopicsMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func topicsList(
+    static func topicsList(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListTopicsResponseSuccess {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -80,7 +80,8 @@ extension TopicsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "topicsList", options: requestOptions)
+            ], decoder: .json, operationId: "topicsList", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -93,9 +94,9 @@ struct TopicsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.defaultSubscription, forKey: SdkCodingKey("default_subscription"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.visibility, forKey: SdkCodingKey("visibility"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(defaultSubscription, forKey: SdkCodingKey("default_subscription"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(visibility, forKey: SdkCodingKey("visibility"))
     }
 }

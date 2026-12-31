@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesMethods {
-    public struct InboxesForwardThreadEmailOptions: Codable {
+public extension InboxesMethods {
+    struct InboxesForwardThreadEmailOptions: Codable {
         public var inboxId: String
         public var threadId: String
         public var emailId: String
@@ -104,7 +104,7 @@ extension InboxesMethods {
     ///     here. Sending one of them, in any letter case, returns a 422. Header names
     ///     cannot be empty, and names and values cannot contain line breaks or null
     ///     characters, or the request returns a 422. `null` means no custom headers.
-    public static func inboxesForwardThreadEmail(
+    static func inboxesForwardThreadEmail(
         config: ClientConfig,
         options: InboxesForwardThreadEmailOptions,
         requestOptions: RequestOptions? = nil
@@ -134,7 +134,7 @@ extension InboxesMethods {
                 sdkPathParameter("thread_id", options.threadId),
                 "/emails/",
                 sdkPathParameter("email_id", options.emailId),
-                "/forward"
+                "/forward",
             ].joined(),
             config: config,
             body: requestBody,
@@ -142,7 +142,8 @@ extension InboxesMethods {
             operationId: "inboxesForwardThreadEmail",
             extraHeaders: sdkHeaders([
                 ("Idempotency-Key", sdkHeaderValue(options.idempotencyKey)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -165,25 +166,25 @@ extension InboxesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.to, forKey: SdkCodingKey("to"))
-            try keyedContainer.encodeIfPresent(self.cc, forKey: SdkCodingKey("cc"))
-            try keyedContainer.encodeIfPresent(self.bcc, forKey: SdkCodingKey("bcc"))
-            try keyedContainer.encodeIfPresent(self.html, forKey: SdkCodingKey("html"))
-            try keyedContainer.encodeIfPresent(self.text, forKey: SdkCodingKey("text"))
-            try keyedContainer.encodeIfPresent(self.subject, forKey: SdkCodingKey("subject"))
-            try keyedContainer.encodeIfPresent(self.attachments, forKey: SdkCodingKey("attachments"))
-            try keyedContainer.encodeIfPresent(self.headers, forKey: SdkCodingKey("headers"))
+            try keyedContainer.encode(to, forKey: SdkCodingKey("to"))
+            try keyedContainer.encodeIfPresent(cc, forKey: SdkCodingKey("cc"))
+            try keyedContainer.encodeIfPresent(bcc, forKey: SdkCodingKey("bcc"))
+            try keyedContainer.encodeIfPresent(html, forKey: SdkCodingKey("html"))
+            try keyedContainer.encodeIfPresent(text, forKey: SdkCodingKey("text"))
+            try keyedContainer.encodeIfPresent(subject, forKey: SdkCodingKey("subject"))
+            try keyedContainer.encodeIfPresent(attachments, forKey: SdkCodingKey("attachments"))
+            try keyedContainer.encodeIfPresent(headers, forKey: SdkCodingKey("headers"))
         }
 
         init(options: InboxesForwardThreadEmailOptions) {
-            self.to = options.to
-            self.cc = options.cc
-            self.bcc = options.bcc
-            self.html = options.html
-            self.text = options.text
-            self.subject = options.subject
-            self.attachments = options.attachments
-            self.headers = options.headers
+            to = options.to
+            cc = options.cc
+            bcc = options.bcc
+            html = options.html
+            text = options.text
+            subject = options.subject
+            attachments = options.attachments
+            headers = options.headers
         }
     }
 }

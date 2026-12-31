@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension WebhooksMethods {
+public extension WebhooksMethods {
     /// Triggers one additional delivery of a webhook event. The webhook must be enabled, and a manual replay does not
     /// schedule automatic retries.
     ///
@@ -18,7 +18,7 @@ extension WebhooksMethods {
     /// - Parameters:
     ///   - webhookId: The Webhook ID.
     ///   - eventId: The Webhook Event ID.
-    public static func webhooksReplayEvent(
+    static func webhooksReplayEvent(
         config: ClientConfig,
         webhookId: String,
         eventId: String,
@@ -33,7 +33,7 @@ extension WebhooksMethods {
                 sdkPathParameter("webhook_id", webhookId),
                 "/events/",
                 sdkPathParameter("event_id", eventId),
-                "/replay"
+                "/replay",
             ].joined(),
             config: config,
             decoder: .json,
@@ -51,7 +51,7 @@ extension WebhooksMethods {
     ///   - eventId: The Webhook Event ID.
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
-    public static func webhooksListEventAttempts(
+    static func webhooksListEventAttempts(
         config: ClientConfig,
         webhookId: String,
         eventId: String,
@@ -61,7 +61,7 @@ extension WebhooksMethods {
     ) async throws -> ListWebhookEventAttemptsResponse {
         try sdkValidateUuid("webhook_id", webhookId)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -72,13 +72,14 @@ extension WebhooksMethods {
                 sdkPathParameter("webhook_id", webhookId),
                 "/events/",
                 sdkPathParameter("event_id", eventId),
-                "/attempts"
+                "/attempts",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
-            ], decoder: .json, operationId: "webhooksListEventAttempts", options: requestOptions)
+            ], decoder: .json, operationId: "webhooksListEventAttempts", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

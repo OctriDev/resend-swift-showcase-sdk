@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TopicsMethods {
+public extension TopicsMethods {
     /// Retrieves a topic by its identifier. Use the topic ID to look up its name, subscription default, visibility, and
     /// other details.
     ///
     /// - Parameters:
     ///   - id: The Topic ID.
-    public static func topicsGet(
+    static func topicsGet(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -37,7 +37,7 @@ extension TopicsMethods {
     ///   - name: The name of the topic. Max 50 characters.
     ///   - description: A description of the topic. Max 200 characters.
     ///   - visibility: The visibility of the topic.
-    public static func topicsUpdate(
+    static func topicsUpdate(
         config: ClientConfig,
         id: String,
         name: String? = nil,
@@ -45,11 +45,11 @@ extension TopicsMethods {
         visibility: UpdateTopicOptionsVisibility? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateTopicResponseSuccess {
-        if let name = name {
+        if let name {
             try validateLength("name", name, max: 50)
         }
 
-        if let description = description {
+        if let description {
             try validateLength("description", description, max: 200)
         }
 
@@ -71,7 +71,7 @@ extension TopicsMethods {
     ///
     /// - Parameters:
     ///   - id: The Topic ID.
-    public static func topicsRemove(
+    static func topicsRemove(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -95,8 +95,8 @@ struct TopicsUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.visibility, forKey: SdkCodingKey("visibility"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(visibility, forKey: SdkCodingKey("visibility"))
     }
 }

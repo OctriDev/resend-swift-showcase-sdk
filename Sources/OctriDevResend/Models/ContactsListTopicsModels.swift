@@ -29,12 +29,12 @@ public struct GetContactTopicsResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension GetContactTopicsResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension GetContactTopicsResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        object = try container.sdkDecodeIfPresent(.object)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -69,13 +69,13 @@ public struct GetContactTopicsResponseSuccessDataItem: Codable {
     }
 }
 
-extension GetContactTopicsResponseSuccessDataItem {
-    public init(from decoder: Decoder) throws {
+public extension GetContactTopicsResponseSuccessDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.subscription = try container.sdkDecodeIfPresent(.subscription)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        subscription = try container.sdkDecodeIfPresent(.subscription)
     }
 }
 

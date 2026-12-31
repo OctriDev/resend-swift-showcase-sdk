@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BroadcastsMethods {
+public extension BroadcastsMethods {
     /// Creates a new draft broadcast with the same segment, topic, sender, subject, reply-to, preview text, and content
     /// as the source. The copy is named after the source with " (copy)" appended, truncated to 70 characters.
     ///
     /// - Parameters:
     ///   - id: The Broadcast ID.
-    public static func broadcastsDuplicate(
+    static func broadcastsDuplicate(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil

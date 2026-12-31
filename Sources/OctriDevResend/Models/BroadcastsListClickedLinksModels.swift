@@ -33,12 +33,12 @@ public struct ListBroadcastClickedLinksResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension ListBroadcastClickedLinksResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension ListBroadcastClickedLinksResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        object = try container.sdkDecodeIfPresent(.object)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -72,12 +72,12 @@ public struct ListBroadcastClickedLinksResponseSuccessDataItem: Codable {
     }
 }
 
-extension ListBroadcastClickedLinksResponseSuccessDataItem {
-    public init(from decoder: Decoder) throws {
+public extension ListBroadcastClickedLinksResponseSuccessDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.clicks = try container.sdkDecodeIfPresent(.clicks)
-        self.uniqueClicks = try container.sdkDecodeIfPresent(.uniqueClicks)
+        id = try container.sdkDecodeIfPresent(.id)
+        url = try container.sdkDecodeIfPresent(.url)
+        clicks = try container.sdkDecodeIfPresent(.clicks)
+        uniqueClicks = try container.sdkDecodeIfPresent(.uniqueClicks)
     }
 }

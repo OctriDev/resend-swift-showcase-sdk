@@ -36,13 +36,13 @@ public struct WebhookEventSuppressed: Codable {
     }
 }
 
-extension WebhookEventSuppressed {
-    public init(from decoder: Decoder) throws {
+public extension WebhookEventSuppressed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.diagnosticCode = try container.sdkDecodeRequired(.diagnosticCode)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.type = try container.sdkDecodeRequired(.type)
+        diagnosticCode = try container.sdkDecodeRequired(.diagnosticCode)
+        message = try container.sdkDecodeRequired(.message)
+        reason = try container.sdkDecodeRequired(.reason)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 

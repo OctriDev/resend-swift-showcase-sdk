@@ -56,17 +56,17 @@ public struct CreateTemplateRequest: Codable {
     }
 }
 
-extension CreateTemplateRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateTemplateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.html = try container.sdkDecodeRequired(.html)
-        self.alias = try container.sdkDecodeIfPresent(.alias)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.replyTo = try container.sdkDecodeIfPresent(.replyTo)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.variables = try container.sdkDecodeIfPresent(.variables)
+        name = try container.sdkDecodeRequired(.name)
+        html = try container.sdkDecodeRequired(.html)
+        alias = try container.sdkDecodeIfPresent(.alias)
+        from = try container.sdkDecodeIfPresent(.from)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        replyTo = try container.sdkDecodeIfPresent(.replyTo)
+        text = try container.sdkDecodeIfPresent(.text)
+        variables = try container.sdkDecodeIfPresent(.variables)
     }
 }
 
@@ -90,10 +90,10 @@ public struct CreateTemplateResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension CreateTemplateResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension CreateTemplateResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
     }
 }

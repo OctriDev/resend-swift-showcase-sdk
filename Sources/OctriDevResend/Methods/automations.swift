@@ -9,7 +9,7 @@ import Foundation
 
 public enum AutomationsMethods {}
 
-extension AutomationsMethods {
+public extension AutomationsMethods {
     /// Creates an automation workflow from its name, steps, and connections. Supply at least one step, including a
     /// `trigger` step, and configure each step with its key, type, and configuration. A 201 response returns the new
     /// automation's identifier.
@@ -20,7 +20,7 @@ extension AutomationsMethods {
     ///     least one `trigger` step.
     ///   - connections: The connections between steps in the automation graph.
     ///   - status: The initial status of the automation. Defaults to `disabled`.
-    public static func automationsCreate(
+    static func automationsCreate(
         config: ClientConfig,
         name: String,
         steps: [AutomationStep],
@@ -59,7 +59,7 @@ extension AutomationsMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func automationsList(
+    static func automationsList(
         config: ClientConfig,
         status: AutomationsListStatus? = nil,
         limit: Int? = nil,
@@ -67,7 +67,7 @@ extension AutomationsMethods {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAutomationsResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -80,7 +80,8 @@ extension AutomationsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "automationsList", options: requestOptions)
+            ], decoder: .json, operationId: "automationsList", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -93,9 +94,9 @@ struct AutomationsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.steps, forKey: SdkCodingKey("steps"))
-        try keyedContainer.encode(self.connections, forKey: SdkCodingKey("connections"))
-        try keyedContainer.encodeIfPresent(self.status, forKey: SdkCodingKey("status"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(steps, forKey: SdkCodingKey("steps"))
+        try keyedContainer.encode(connections, forKey: SdkCodingKey("connections"))
+        try keyedContainer.encodeIfPresent(status, forKey: SdkCodingKey("status"))
     }
 }

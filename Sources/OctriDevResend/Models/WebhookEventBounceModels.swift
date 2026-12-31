@@ -37,13 +37,13 @@ public struct WebhookEventBounce: Codable {
     }
 }
 
-extension WebhookEventBounce {
-    public init(from decoder: Decoder) throws {
+public extension WebhookEventBounce {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.diagnosticCode = try container.sdkDecodeRequired(.diagnosticCode)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.subType = try container.sdkDecodeRequired(.subType)
-        self.type = try container.sdkDecodeRequired(.type)
+        diagnosticCode = try container.sdkDecodeRequired(.diagnosticCode)
+        message = try container.sdkDecodeRequired(.message)
+        subType = try container.sdkDecodeRequired(.subType)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 

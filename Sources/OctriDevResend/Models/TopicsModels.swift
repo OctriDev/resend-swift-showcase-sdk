@@ -37,16 +37,16 @@ public struct UpdateTopicOptions: Codable {
     }
 }
 
-extension UpdateTopicOptions {
-    public init(from decoder: Decoder) throws {
+public extension UpdateTopicOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.visibility = try container.sdkDecodeIfPresent(.visibility)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        visibility = try container.sdkDecodeIfPresent(.visibility)
+        if let value = name {
             try validateLength("name", value, min: nil, max: 50)
         }
-        if let value = self.description {
+        if let value = description {
             try validateLength("description", value, min: nil, max: 200)
         }
     }
@@ -73,11 +73,11 @@ public struct UpdateTopicResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension UpdateTopicResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension UpdateTopicResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
     }
 }
 
@@ -105,12 +105,12 @@ public struct ListTopicsResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension ListTopicsResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension ListTopicsResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        object = try container.sdkDecodeIfPresent(.object)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -143,22 +143,22 @@ public struct CreateTopicOptions: Codable {
         self.defaultSubscription = defaultSubscription
         self.description = description
         self.visibility = visibility
-            try validateLength("name", self.name, min: nil, max: 50)
+        try validateLength("name", self.name, min: nil, max: 50)
         if let value = self.description {
             try validateLength("description", value, min: nil, max: 200)
         }
     }
 }
 
-extension CreateTopicOptions {
-    public init(from decoder: Decoder) throws {
+public extension CreateTopicOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.defaultSubscription = try container.sdkDecodeRequired(.defaultSubscription)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.visibility = try container.sdkDecodeIfPresent(.visibility)
-            try validateLength("name", self.name, min: nil, max: 50)
-        if let value = self.description {
+        name = try container.sdkDecodeRequired(.name)
+        defaultSubscription = try container.sdkDecodeRequired(.defaultSubscription)
+        description = try container.sdkDecodeIfPresent(.description)
+        visibility = try container.sdkDecodeIfPresent(.visibility)
+        try validateLength("name", name, min: nil, max: 50)
+        if let value = description {
             try validateLength("description", value, min: nil, max: 200)
         }
     }
@@ -206,15 +206,15 @@ public struct ListTopicsResponseSuccessDataItem: Codable {
     }
 }
 
-extension ListTopicsResponseSuccessDataItem {
-    public init(from decoder: Decoder) throws {
+public extension ListTopicsResponseSuccessDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.defaultSubscription = try container.sdkDecodeIfPresent(.defaultSubscription)
-        self.visibility = try container.sdkDecodeIfPresent(.visibility)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        defaultSubscription = try container.sdkDecodeIfPresent(.defaultSubscription)
+        visibility = try container.sdkDecodeIfPresent(.visibility)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -239,11 +239,11 @@ public struct CreateTopicResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension CreateTopicResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension CreateTopicResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
     }
 }
 
@@ -298,16 +298,16 @@ public struct GetTopicResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension GetTopicResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension GetTopicResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.defaultSubscription = try container.sdkDecodeIfPresent(.defaultSubscription)
-        self.visibility = try container.sdkDecodeIfPresent(.visibility)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        defaultSubscription = try container.sdkDecodeIfPresent(.defaultSubscription)
+        visibility = try container.sdkDecodeIfPresent(.visibility)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -337,12 +337,12 @@ public struct RemoveTopicResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension RemoveTopicResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension RemoveTopicResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
     }
 }
 

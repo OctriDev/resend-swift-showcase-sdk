@@ -25,11 +25,11 @@ public struct PatchAutomationResponse: Codable, SdkResource {
     }
 }
 
-extension PatchAutomationResponse {
-    public init(from decoder: Decoder) throws {
+public extension PatchAutomationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -71,17 +71,17 @@ public struct PatchAutomationRequest: Codable {
     }
 }
 
-extension PatchAutomationRequest {
-    public init(from decoder: Decoder) throws {
+public extension PatchAutomationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.steps = try container.sdkDecodeIfPresent(.steps)
-        self.connections = try container.sdkDecodeIfPresent(.connections)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        status = try container.sdkDecodeIfPresent(.status)
+        steps = try container.sdkDecodeIfPresent(.steps)
+        connections = try container.sdkDecodeIfPresent(.connections)
+        if let value = name {
             try validateLength("name", value, min: 1, max: nil)
         }
-        if let value = self.steps {
+        if let value = steps {
             try validateItems("steps", value, min: 1, max: 150)
         }
     }

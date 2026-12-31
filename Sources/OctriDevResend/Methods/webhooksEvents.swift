@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension WebhooksMethods {
+public extension WebhooksMethods {
     /// Lists events associated with a webhook. Use `after` to continue from a cursor and `limit` to control the number
     /// of results; the response indicates whether more results are available.
     ///
@@ -15,7 +15,7 @@ extension WebhooksMethods {
     ///   - webhookId: The Webhook ID.
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
-    public static func webhooksListEvents(
+    static func webhooksListEvents(
         config: ClientConfig,
         webhookId: String,
         limit: Int? = nil,
@@ -24,7 +24,7 @@ extension WebhooksMethods {
     ) async throws -> ListWebhookEventsResponse {
         try sdkValidateUuid("webhook_id", webhookId)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -35,7 +35,8 @@ extension WebhooksMethods {
             query: [
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
-            ], decoder: .json, operationId: "webhooksListEvents", options: requestOptions)
+            ], decoder: .json, operationId: "webhooksListEvents", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -45,7 +46,7 @@ extension WebhooksMethods {
     /// - Parameters:
     ///   - webhookId: The Webhook ID.
     ///   - eventId: The Webhook Event ID.
-    public static func webhooksGetEvent(
+    static func webhooksGetEvent(
         config: ClientConfig,
         webhookId: String,
         eventId: String,
@@ -59,7 +60,7 @@ extension WebhooksMethods {
                 "/webhooks/",
                 sdkPathParameter("webhook_id", webhookId),
                 "/events/",
-                sdkPathParameter("event_id", eventId)
+                sdkPathParameter("event_id", eventId),
             ].joined(),
             config: config,
             decoder: .json,

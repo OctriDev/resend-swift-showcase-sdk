@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AutomationsMethods {
+public extension AutomationsMethods {
     /// Duplicates an existing automation to create a separate automation. Supply the source automation's identifier to
     /// create the duplicate, then use the returned identifier to access it.
     ///
     /// - Parameters:
     ///   - automationId: The ID of the automation.
-    public static func automationsDuplicate(
+    static func automationsDuplicate(
         config: ClientConfig,
         automationId: String,
         requestOptions: RequestOptions? = nil

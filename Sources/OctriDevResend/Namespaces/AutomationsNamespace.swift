@@ -13,9 +13,9 @@ public class AutomationsNamespace {
         self.config = config
     }
 
-/// Creates an automation workflow from its name, steps, and connections. Supply at least one step, including a
-/// `trigger` step, and configure each step with its key, type, and configuration. A 201 response returns the new
-/// automation's identifier.
+    /// Creates an automation workflow from its name, steps, and connections. Supply at least one step, including a
+    /// `trigger` step, and configure each step with its key, type, and configuration. A 201 response returns the new
+    /// automation's identifier.
     public func create(
         name: String,
         steps: [AutomationStep],
@@ -23,7 +23,7 @@ public class AutomationsNamespace {
         status: CreateAutomationRequestStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateAutomationResponse {
-        return try await AutomationsMethods.automationsCreate(
+        try await AutomationsMethods.automationsCreate(
             config: config,
             name: name,
             steps: steps,
@@ -33,8 +33,9 @@ public class AutomationsNamespace {
         )
     }
 
-/// Lists automations, with optional filtering by status and cursor-based pagination. Use `status` to select enabled or
-/// disabled automations, and use `after` or `before` to navigate results.
+    /// Lists automations, with optional filtering by status and cursor-based pagination. Use `status` to select enabled
+    /// or
+    /// disabled automations, and use `after` or `before` to navigate results.
     public func list(
         status: AutomationsListStatus? = nil,
         limit: Int? = nil,
@@ -42,7 +43,7 @@ public class AutomationsNamespace {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAutomationsResponse {
-        return try await AutomationsMethods.automationsList(
+        try await AutomationsMethods.automationsList(
             config: config,
             status: status,
             limit: limit,
@@ -52,19 +53,20 @@ public class AutomationsNamespace {
         )
     }
 
-/// Retrieves a single automation and its active workflow version. Use the automation details to inspect its status,
-/// timestamps, steps, and connections.
+    /// Retrieves a single automation and its active workflow version. Use the automation details to inspect its status,
+    /// timestamps, steps, and connections.
     public func get(automationId: String, requestOptions: RequestOptions? = nil) async throws -> Automation {
-        return try await AutomationsMethods.automationsGet(
+        try await AutomationsMethods.automationsGet(
             config: config,
             automationId: automationId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates an automation's name, status, or workflow graph. Supply at least one of `name`, `status`, or both `steps`
-/// and `connections`; workflow graph updates require both arrays together. Provide between 1 and 150 steps when
-/// updating the graph.
+    /// Updates an automation's name, status, or workflow graph. Supply at least one of `name`, `status`, or both
+    /// `steps`
+    /// and `connections`; workflow graph updates require both arrays together. Provide between 1 and 150 steps when
+    /// updating the graph.
     public func update(
         automationId: String,
         name: String? = nil,
@@ -73,7 +75,7 @@ public class AutomationsNamespace {
         connections: [AutomationConnection]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PatchAutomationResponse {
-        return try await AutomationsMethods.automationsUpdate(
+        try await AutomationsMethods.automationsUpdate(
             config: config,
             automationId: automationId,
             name: name,
@@ -84,47 +86,49 @@ public class AutomationsNamespace {
         )
     }
 
-/// Deletes an automation by its identifier. Use this operation to remove an automation you no longer need; the response
-/// indicates whether deletion succeeded.
+    /// Deletes an automation by its identifier. Use this operation to remove an automation you no longer need; the
+    /// response
+    /// indicates whether deletion succeeded.
     public func remove(
         automationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteAutomationResponse {
-        return try await AutomationsMethods.automationsRemove(
+        try await AutomationsMethods.automationsRemove(
             config: config,
             automationId: automationId,
             requestOptions: requestOptions
         )
     }
 
-/// Duplicates an existing automation to create a separate automation. Supply the source automation's identifier to
-/// create the duplicate, then use the returned identifier to access it.
+    /// Duplicates an existing automation to create a separate automation. Supply the source automation's identifier to
+    /// create the duplicate, then use the returned identifier to access it.
     public func duplicate(
         automationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DuplicateAutomationResponse {
-        return try await AutomationsMethods.automationsDuplicate(
+        try await AutomationsMethods.automationsDuplicate(
             config: config,
             automationId: automationId,
             requestOptions: requestOptions
         )
     }
 
-/// Stops an automation by its identifier. Use this operation when you want the automation to stop running; the response
-/// includes its status after stopping.
+    /// Stops an automation by its identifier. Use this operation when you want the automation to stop running; the
+    /// response
+    /// includes its status after stopping.
     public func stop(
         automationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> StopAutomationResponse {
-        return try await AutomationsMethods.automationsStop(
+        try await AutomationsMethods.automationsStop(
             config: config,
             automationId: automationId,
             requestOptions: requestOptions
         )
     }
 
-/// Lists runs for a specific automation, with optional filtering by run status and cursor-based pagination. Use
-/// `status` to filter by run state, and use `after` or `before` to navigate the results.
+    /// Lists runs for a specific automation, with optional filtering by run status and cursor-based pagination. Use
+    /// `status` to filter by run state, and use `after` or `before` to navigate the results.
     public func listRuns(
         automationId: String,
         status: String? = nil,
@@ -133,7 +137,7 @@ public class AutomationsNamespace {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAutomationRunsResponse {
-        return try await AutomationsMethods.automationsListRuns(
+        try await AutomationsMethods.automationsListRuns(
             config: config,
             automationId: automationId,
             status: status,
@@ -145,15 +149,16 @@ public class AutomationsNamespace {
     }
 }
 
-extension AutomationsNamespace {
-/// Retrieves a single run for a specific automation. Use the run details to inspect its status, timestamps, and step
-/// executions, which are returned in workflow graph order.
-    public func getRun(
+public extension AutomationsNamespace {
+    /// Retrieves a single run for a specific automation. Use the run details to inspect its status, timestamps, and
+    /// step
+    /// executions, which are returned in workflow graph order.
+    func getRun(
         automationId: String,
         runId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AutomationRun {
-        return try await AutomationsMethods.automationsGetRun(
+        try await AutomationsMethods.automationsGetRun(
             config: config,
             automationId: automationId,
             runId: runId,

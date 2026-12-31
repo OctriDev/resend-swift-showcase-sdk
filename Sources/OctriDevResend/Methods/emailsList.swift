@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EmailsMethods {
+public extension EmailsMethods {
     /// Lists emails with cursor-based pagination. Use `limit` to control the number of results and `after` or `before`
     /// to choose a pagination cursor.
     ///
@@ -15,14 +15,14 @@ extension EmailsMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func emailsList(
+    static func emailsList(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListEmailsResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -34,7 +34,8 @@ extension EmailsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "emailsList", options: requestOptions)
+            ], decoder: .json, operationId: "emailsList", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -43,7 +44,7 @@ extension EmailsMethods {
     ///
     /// - Parameters:
     ///   - emailId: The ID of the email.
-    public static func emailsGet(
+    static func emailsGet(
         config: ClientConfig,
         emailId: String,
         requestOptions: RequestOptions? = nil
@@ -64,7 +65,7 @@ extension EmailsMethods {
     ///
     /// - Parameters:
     ///   - emailId: The ID of the email.
-    public static func emailsUpdate(
+    static func emailsUpdate(
         config: ClientConfig,
         emailId: String,
         requestOptions: RequestOptions? = nil

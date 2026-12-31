@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Lists the topics and subscription statuses associated with a contact. Use `contact_id` to select the contact and
     /// `after` or `before` to position results relative to a cursor.
     ///
@@ -16,7 +16,7 @@ extension ContactsMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func contactsListTopics(
+    static func contactsListTopics(
         config: ClientConfig,
         contactId: String,
         limit: Int? = nil,
@@ -24,7 +24,7 @@ extension ContactsMethods {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetContactTopicsResponseSuccess {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -36,7 +36,8 @@ extension ContactsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "contactsListTopics", options: requestOptions)
+            ], decoder: .json, operationId: "contactsListTopics", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -46,7 +47,7 @@ extension ContactsMethods {
     /// - Parameters:
     ///   - contactId: The Contact ID or email address.
     ///   - topics: Required array value serialized in the `topics` wire field.
-    public static func contactsUpdateTopics(
+    static func contactsUpdateTopics(
         config: ClientConfig,
         contactId: String,
         topics: [UpdateContactTopicsOptionsTopicsItem],
@@ -72,6 +73,6 @@ struct ContactsUpdateTopicsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.topics, forKey: SdkCodingKey("topics"))
+        try keyedContainer.encode(topics, forKey: SdkCodingKey("topics"))
     }
 }

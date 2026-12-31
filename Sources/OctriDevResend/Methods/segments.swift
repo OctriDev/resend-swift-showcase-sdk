@@ -9,14 +9,14 @@ import Foundation
 
 public enum SegmentsMethods {}
 
-extension SegmentsMethods {
+public extension SegmentsMethods {
     /// Creates a segment. Provide a `name` and optionally specify the audience and filter conditions for the segment.
     ///
     /// - Parameters:
     ///   - name: The name of the segment.
     ///   - audienceId: The ID of the audience this segment belongs to.
     ///   - filter: Filter conditions for the segment.
-    public static func segmentsCreate(
+    static func segmentsCreate(
         config: ClientConfig,
         name: String,
         audienceId: String? = nil,
@@ -44,14 +44,14 @@ extension SegmentsMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func segmentsList(
+    static func segmentsList(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSegmentsResponseSuccess {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -63,7 +63,8 @@ extension SegmentsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "segmentsList", options: requestOptions)
+            ], decoder: .json, operationId: "segmentsList", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -72,7 +73,7 @@ extension SegmentsMethods {
     ///
     /// - Parameters:
     ///   - id: The Segment ID.
-    public static func segmentsGet(
+    static func segmentsGet(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -96,8 +97,8 @@ struct SegmentsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.audienceId, forKey: SdkCodingKey("audience_id"))
-        try keyedContainer.encodeIfPresent(self.filter, forKey: SdkCodingKey("filter"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(audienceId, forKey: SdkCodingKey("audience_id"))
+        try keyedContainer.encodeIfPresent(filter, forKey: SdkCodingKey("filter"))
     }
 }

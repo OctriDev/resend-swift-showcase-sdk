@@ -29,12 +29,12 @@ public struct CreateContactImportResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension CreateContactImportResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension CreateContactImportResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        if let value = self.id {
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }
@@ -85,14 +85,14 @@ public struct CreateContactImportOptions: Codable {
     }
 }
 
-extension CreateContactImportOptions {
-    public init(from decoder: Decoder) throws {
+public extension CreateContactImportOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.file = try container.sdkDecodeRequired(.file)
-        self.columnMap = try container.sdkDecodeIfPresent(.columnMap)
-        self.onConflict = try container.sdkDecodeIfPresent(.onConflict)
-        self.segments = try container.sdkDecodeIfPresent(.segments)
-        self.topics = try container.sdkDecodeIfPresent(.topics)
+        file = try container.sdkDecodeRequired(.file)
+        columnMap = try container.sdkDecodeIfPresent(.columnMap)
+        onConflict = try container.sdkDecodeIfPresent(.onConflict)
+        segments = try container.sdkDecodeIfPresent(.segments)
+        topics = try container.sdkDecodeIfPresent(.topics)
     }
 }
 

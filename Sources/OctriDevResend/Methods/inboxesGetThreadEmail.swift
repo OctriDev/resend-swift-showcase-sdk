@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesMethods {
+public extension InboxesMethods {
     /// Retrieves a specific email from an inbox thread. Use the inbox, thread, and email identifiers to select the
     /// message whose details you need.
     ///
@@ -16,7 +16,7 @@ extension InboxesMethods {
     ///   - threadId: The Thread ID.
     ///   - emailId: The Email ID, as returned in `data[].id` by the list thread
     ///     emails endpoint.
-    public static func inboxesGetThreadEmail(
+    static func inboxesGetThreadEmail(
         config: ClientConfig,
         inboxId: String,
         threadId: String,
@@ -37,7 +37,7 @@ extension InboxesMethods {
                 "/threads/",
                 sdkPathParameter("thread_id", threadId),
                 "/emails/",
-                sdkPathParameter("email_id", emailId)
+                sdkPathParameter("email_id", emailId),
             ].joined(),
             config: config,
             decoder: .json,

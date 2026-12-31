@@ -9,7 +9,7 @@ import Foundation
 
 public enum EventsMethods {}
 
-extension EventsMethods {
+public extension EventsMethods {
     /// Creates a new event with a name and an optional payload schema. The `name` cannot start with the reserved
     /// `resend:` prefix, and schema fields support the types `string`, `number`, `boolean`, and `date`.
     ///
@@ -18,7 +18,7 @@ extension EventsMethods {
     ///     prefix.
     ///   - schema: An optional flat key/type map defining the event payload schema.
     ///     Supported types are `string`, `number`, `boolean`, and `date`.
-    public static func eventsCreate(
+    static func eventsCreate(
         config: ClientConfig,
         name: String,
         schema: [String: JSONValue]? = nil,
@@ -48,8 +48,8 @@ extension EventsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.schema, forKey: SdkCodingKey("schema"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(schema, forKey: SdkCodingKey("schema"))
         }
     }
 
@@ -60,14 +60,14 @@ extension EventsMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func eventsList(
+    static func eventsList(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListEventsResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -79,7 +79,8 @@ extension EventsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "eventsList", options: requestOptions)
+            ], decoder: .json, operationId: "eventsList", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

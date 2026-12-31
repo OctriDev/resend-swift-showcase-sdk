@@ -25,11 +25,11 @@ public struct CreateAutomationResponse: Codable, SdkResource {
     }
 }
 
-extension CreateAutomationResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateAutomationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -61,20 +61,20 @@ public struct CreateAutomationRequest: Codable {
         self.steps = steps
         self.connections = connections
         self.status = status
-            try validateLength("name", self.name, min: 1, max: nil)
-            try validateItems("steps", self.steps, min: 1, max: 150)
+        try validateLength("name", self.name, min: 1, max: nil)
+        try validateItems("steps", self.steps, min: 1, max: 150)
     }
 }
 
-extension CreateAutomationRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateAutomationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.steps = try container.sdkDecodeRequired(.steps)
-        self.connections = try container.sdkDecodeRequired(.connections)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try validateLength("name", self.name, min: 1, max: nil)
-            try validateItems("steps", self.steps, min: 1, max: 150)
+        name = try container.sdkDecodeRequired(.name)
+        steps = try container.sdkDecodeRequired(.steps)
+        connections = try container.sdkDecodeRequired(.connections)
+        status = try container.sdkDecodeIfPresent(.status)
+        try validateLength("name", name, min: 1, max: nil)
+        try validateItems("steps", steps, min: 1, max: 150)
     }
 }
 

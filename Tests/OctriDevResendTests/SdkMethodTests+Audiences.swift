@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("audiencesCreate")
         let actual = try await client.audiences.create(
-                    name: "Example Name"
-                )
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -19,8 +19,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("audiencesGet")
         let actual = try await client.audiences.get(
-                    id: "id-1"
-                )
+            id: "id-1"
+        )
         try example.expect(actual)
     }
 
@@ -35,8 +35,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("audiencesRemove")
         let actual = try await client.audiences.remove(
-                    id: "id-1"
-                )
+            id: "id-1"
+        )
         try example.expect(actual)
     }
 }

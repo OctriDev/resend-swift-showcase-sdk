@@ -13,28 +13,29 @@ public class TemplatesNamespace {
         self.config = config
     }
 
-/// Creates a new email template from its name and HTML content. Supply `name` and `html`; you can also set sender
-/// details, reply-to addresses, plain-text content, and template variables.
+    /// Creates a new email template from its name and HTML content. Supply `name` and `html`; you can also set sender
+    /// details, reply-to addresses, plain-text content, and template variables.
     public func create(
         options: TemplatesMethods.TemplatesCreateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateTemplateResponseSuccess {
-        return try await TemplatesMethods.templatesCreate(
+        try await TemplatesMethods.templatesCreate(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Lists templates available to the authenticated user. Use `after` or `before` to navigate the results with a cursor,
-/// and `limit` to control the number of templates returned.
+    /// Lists templates available to the authenticated user. Use `after` or `before` to navigate the results with a
+    /// cursor,
+    /// and `limit` to control the number of templates returned.
     public func list(
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListTemplatesResponseSuccess {
-        return try await TemplatesMethods.templatesList(
+        try await TemplatesMethods.templatesList(
             config: config,
             limit: limit,
             after: after,
@@ -43,49 +44,51 @@ public class TemplatesNamespace {
         )
     }
 
-/// Retrieves a template by its ID or alias. Use the returned details to inspect the template content, variables, and
-/// publication status.
+    /// Retrieves a template by its ID or alias. Use the returned details to inspect the template content, variables,
+    /// and
+    /// publication status.
     public func get(id: String, requestOptions: RequestOptions? = nil) async throws -> Template {
-        return try await TemplatesMethods.templatesGet(config: config, id: id, requestOptions: requestOptions)
+        try await TemplatesMethods.templatesGet(config: config, id: id, requestOptions: requestOptions)
     }
 
-/// Updates an existing template with the fields you provide. Use the `id` path parameter to select the template and
-/// send only the template properties you want to change.
+    /// Updates an existing template with the fields you provide. Use the `id` path parameter to select the template and
+    /// send only the template properties you want to change.
     public func update(
         options: TemplatesMethods.TemplatesUpdateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateTemplateResponseSuccess {
-        return try await TemplatesMethods.templatesUpdate(
+        try await TemplatesMethods.templatesUpdate(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes a template selected by its ID or alias. Use this operation when you want to remove the template; the
-/// response indicates whether it was deleted.
+    /// Deletes a template selected by its ID or alias. Use this operation when you want to remove the template; the
+    /// response indicates whether it was deleted.
     public func remove(
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RemoveTemplateResponseSuccess {
-        return try await TemplatesMethods.templatesRemove(config: config, id: id, requestOptions: requestOptions)
+        try await TemplatesMethods.templatesRemove(config: config, id: id, requestOptions: requestOptions)
     }
 
-/// Publishes a template selected by its ID or alias. Use this operation to make the template's current version
-/// published.
+    /// Publishes a template selected by its ID or alias. Use this operation to make the template's current version
+    /// published.
     public func publish(
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> PublishTemplateResponseSuccess {
-        return try await TemplatesMethods.templatesPublish(config: config, id: id, requestOptions: requestOptions)
+        try await TemplatesMethods.templatesPublish(config: config, id: id, requestOptions: requestOptions)
     }
 
-/// Creates a duplicate of a template selected by its ID or alias. Use this operation when you want a separate template
-/// based on an existing one.
+    /// Creates a duplicate of a template selected by its ID or alias. Use this operation when you want a separate
+    /// template
+    /// based on an existing one.
     public func duplicate(
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DuplicateTemplateResponseSuccess {
-        return try await TemplatesMethods.templatesDuplicate(config: config, id: id, requestOptions: requestOptions)
+        try await TemplatesMethods.templatesDuplicate(config: config, id: id, requestOptions: requestOptions)
     }
 }

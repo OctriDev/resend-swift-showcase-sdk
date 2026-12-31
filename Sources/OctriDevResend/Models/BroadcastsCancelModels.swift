@@ -26,10 +26,10 @@ public struct CancelBroadcastResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension CancelBroadcastResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension CancelBroadcastResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
     }
 }

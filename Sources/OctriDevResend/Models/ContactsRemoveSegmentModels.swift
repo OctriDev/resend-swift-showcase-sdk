@@ -34,12 +34,12 @@ public struct RemoveContactFromSegmentResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension RemoveContactFromSegmentResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension RemoveContactFromSegmentResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.contactId = try container.sdkDecodeIfPresent(.contactId)
-        self.segmentId = try container.sdkDecodeIfPresent(.segmentId)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        object = try container.sdkDecodeIfPresent(.object)
+        contactId = try container.sdkDecodeIfPresent(.contactId)
+        segmentId = try container.sdkDecodeIfPresent(.segmentId)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
     }
 }

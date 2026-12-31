@@ -20,10 +20,10 @@ public struct CreateBatchEmailsResponse: Codable, SdkResource {
     }
 }
 
-extension CreateBatchEmailsResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateBatchEmailsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -41,9 +41,9 @@ public struct CreateBatchEmailsResponseDataItem: Codable {
     }
 }
 
-extension CreateBatchEmailsResponseDataItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateBatchEmailsResponseDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }

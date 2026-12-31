@@ -107,35 +107,35 @@ public struct InboxThreadSearchResult: Codable {
         self.folder = folder
         self.matchedEmailId = matchedEmailId
         self.highlights = highlights
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateDateTime("received_at", sdkWireString(self.receivedAt))
+        try sdkValidateUuid("id", self.id)
+        try sdkValidateDateTime("received_at", sdkWireString(self.receivedAt))
         if let value = self.matchedEmailId {
             try sdkValidateUuid("matched_email_id", value)
         }
     }
 }
 
-extension InboxThreadSearchResult {
-    public init(from decoder: Decoder) throws {
+public extension InboxThreadSearchResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.to = try container.sdkDecodeRequired(.to)
-        self.cc = try container.sdkDecodeRequired(.cc)
-        self.bcc = try container.sdkDecodeRequired(.bcc)
-        self.labels = try container.sdkDecodeRequired(.labels)
-        self.emailCount = try container.sdkDecodeRequired(.emailCount)
-        self.hasAttachment = try container.sdkDecodeRequired(.hasAttachment)
-        self.hasDraft = try container.sdkDecodeRequired(.hasDraft)
-        self.read = try container.sdkDecodeRequired(.read)
-        self.receivedAt = try container.sdkDecodeRequired(.receivedAt)
-        self.folder = try container.sdkDecodeRequired(.folder)
-        self.matchedEmailId = try container.sdkDecodeIfPresent(.matchedEmailId)
-        self.highlights = try container.sdkDecodeRequired(.highlights)
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateDateTime("received_at", sdkWireString(self.receivedAt))
-        if let value = self.matchedEmailId {
+        id = try container.sdkDecodeRequired(.id)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        from = try container.sdkDecodeIfPresent(.from)
+        to = try container.sdkDecodeRequired(.to)
+        cc = try container.sdkDecodeRequired(.cc)
+        bcc = try container.sdkDecodeRequired(.bcc)
+        labels = try container.sdkDecodeRequired(.labels)
+        emailCount = try container.sdkDecodeRequired(.emailCount)
+        hasAttachment = try container.sdkDecodeRequired(.hasAttachment)
+        hasDraft = try container.sdkDecodeRequired(.hasDraft)
+        read = try container.sdkDecodeRequired(.read)
+        receivedAt = try container.sdkDecodeRequired(.receivedAt)
+        folder = try container.sdkDecodeRequired(.folder)
+        matchedEmailId = try container.sdkDecodeIfPresent(.matchedEmailId)
+        highlights = try container.sdkDecodeRequired(.highlights)
+        try sdkValidateUuid("id", id)
+        try sdkValidateDateTime("received_at", sdkWireString(receivedAt))
+        if let value = matchedEmailId {
             try sdkValidateUuid("matched_email_id", value)
         }
     }
@@ -188,15 +188,15 @@ public struct InboxThreadSearchResultHighlights: Codable {
     }
 }
 
-extension InboxThreadSearchResultHighlights {
-    public init(from decoder: Decoder) throws {
+public extension InboxThreadSearchResultHighlights {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.to = try container.sdkDecodeIfPresent(.to)
-        self.cc = try container.sdkDecodeIfPresent(.cc)
-        self.bcc = try container.sdkDecodeIfPresent(.bcc)
-        self.attachments = try container.sdkDecodeIfPresent(.attachments)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        body = try container.sdkDecodeIfPresent(.body)
+        from = try container.sdkDecodeIfPresent(.from)
+        to = try container.sdkDecodeIfPresent(.to)
+        cc = try container.sdkDecodeIfPresent(.cc)
+        bcc = try container.sdkDecodeIfPresent(.bcc)
+        attachments = try container.sdkDecodeIfPresent(.attachments)
     }
 }

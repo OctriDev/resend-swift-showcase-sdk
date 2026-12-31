@@ -13,8 +13,9 @@ public class AudiencesNamespace {
         self.config = config
     }
 
-/// Creates an audience with the name you provide. Use the Segments endpoints instead, because this audience operation
-/// is deprecated. This operation is closing down and will be removed on a date not specified in the API definition.
+    /// Creates an audience with the name you provide. Use the Segments endpoints instead, because this audience
+    /// operation
+    /// is deprecated. This operation is closing down and will be removed on a date not specified in the API definition.
     ///
     /// Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.
     ///
@@ -23,22 +24,24 @@ public class AudiencesNamespace {
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateAudienceResponseSuccess {
-        return try await AudiencesMethods.audiencesCreate(config: config, name: name, requestOptions: requestOptions)
+        try await AudiencesMethods.audiencesCreate(config: config, name: name, requestOptions: requestOptions)
     }
 
-/// Lists audiences with their identifiers, names, and creation timestamps. Use the Segments endpoints instead, because
-/// this audience operation is deprecated. This operation is closing down and will be removed on a date not specified in
-/// the API definition.
+    /// Lists audiences with their identifiers, names, and creation timestamps. Use the Segments endpoints instead,
+    /// because
+    /// this audience operation is deprecated. This operation is closing down and will be removed on a date not
+    /// specified in
+    /// the API definition.
     ///
     /// Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     public func list(requestOptions: RequestOptions? = nil) async throws -> ListAudiencesResponseSuccess {
-        return try await AudiencesMethods.audiencesList(config: config, requestOptions: requestOptions)
+        try await AudiencesMethods.audiencesList(config: config, requestOptions: requestOptions)
     }
 
-/// Deletes an audience selected by its ID. Use the Segments endpoints instead, because this audience operation is
-/// deprecated. This operation is closing down and will be removed on a date not specified in the API definition.
+    /// Deletes an audience selected by its ID. Use the Segments endpoints instead, because this audience operation is
+    /// deprecated. This operation is closing down and will be removed on a date not specified in the API definition.
     ///
     /// Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.
     ///
@@ -47,16 +50,17 @@ public class AudiencesNamespace {
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RemoveAudienceResponseSuccess {
-        return try await AudiencesMethods.audiencesRemove(config: config, id: id, requestOptions: requestOptions)
+        try await AudiencesMethods.audiencesRemove(config: config, id: id, requestOptions: requestOptions)
     }
 
-/// Retrieves an audience by its ID. Use the Segments endpoints instead, because this audience operation is deprecated.
-/// This operation is closing down and will be removed on a date not specified in the API definition.
+    /// Retrieves an audience by its ID. Use the Segments endpoints instead, because this audience operation is
+    /// deprecated.
+    /// This operation is closing down and will be removed on a date not specified in the API definition.
     ///
     /// Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     public func get(id: String, requestOptions: RequestOptions? = nil) async throws -> GetAudienceResponseSuccess {
-        return try await AudiencesMethods.audiencesGet(config: config, id: id, requestOptions: requestOptions)
+        try await AudiencesMethods.audiencesGet(config: config, id: id, requestOptions: requestOptions)
     }
 }

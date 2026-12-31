@@ -19,9 +19,9 @@ public struct WebhookEventFailed: Codable {
     }
 }
 
-extension WebhookEventFailed {
-    public init(from decoder: Decoder) throws {
+public extension WebhookEventFailed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reason = try container.sdkDecodeRequired(.reason)
+        reason = try container.sdkDecodeRequired(.reason)
     }
 }

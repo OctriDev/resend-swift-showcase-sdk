@@ -9,7 +9,7 @@ import Foundation
 
 public enum ApiKeysMethods {}
 
-extension ApiKeysMethods {
+public extension ApiKeysMethods {
     /// Creates a new API key. Supply a `name` and choose whether the key has full access or is restricted to sending
     /// emails; a sending-only key can be limited to a specific domain. The response includes the key token, so store it
     /// securely when you create the key.
@@ -21,7 +21,7 @@ extension ApiKeysMethods {
     ///     update any resource. * sending_access - Can only send emails.
     ///   - domainId: Restrict an API key to send emails only from a specific domain.
     ///     Only used when the permission is sending_access.
-    public static func apiKeysCreate(
+    static func apiKeysCreate(
         config: ClientConfig,
         name: String,
         permission: CreateApiKeyRequestPermission? = nil,
@@ -49,14 +49,14 @@ extension ApiKeysMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func apiKeysList(
+    static func apiKeysList(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListApiKeysResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -68,7 +68,8 @@ extension ApiKeysMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "apiKeysList", options: requestOptions)
+            ], decoder: .json, operationId: "apiKeysList", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -80,8 +81,8 @@ struct ApiKeysCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.permission, forKey: SdkCodingKey("permission"))
-        try keyedContainer.encodeIfPresent(self.domainId, forKey: SdkCodingKey("domain_id"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(permission, forKey: SdkCodingKey("permission"))
+        try keyedContainer.encodeIfPresent(domainId, forKey: SdkCodingKey("domain_id"))
     }
 }

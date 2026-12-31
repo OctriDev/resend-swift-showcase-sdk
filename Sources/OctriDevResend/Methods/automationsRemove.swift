@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AutomationsMethods {
+public extension AutomationsMethods {
     /// Deletes an automation by its identifier. Use this operation to remove an automation you no longer need; the
     /// response indicates whether deletion succeeded.
     ///
     /// - Parameters:
     ///   - automationId: The ID of the automation.
-    public static func automationsRemove(
+    static func automationsRemove(
         config: ClientConfig,
         automationId: String,
         requestOptions: RequestOptions? = nil

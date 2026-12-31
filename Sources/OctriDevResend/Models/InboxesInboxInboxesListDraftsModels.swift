@@ -77,39 +77,39 @@ public struct InboxDraftListItem: Codable {
         self.replyToEmailId = replyToEmailId
         self.updatedAt = updatedAt
         self.attachments = attachments
-            try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("id", self.id)
         if let value = self.threadId {
             try sdkValidateUuid("thread_id", value)
         }
         if let value = self.replyToEmailId {
             try sdkValidateUuid("reply_to_email_id", value)
         }
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension InboxDraftListItem {
-    public init(from decoder: Decoder) throws {
+public extension InboxDraftListItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.to = try container.sdkDecodeIfPresent(.to)
-        self.cc = try container.sdkDecodeRequired(.cc)
-        self.bcc = try container.sdkDecodeRequired(.bcc)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.snippet = try container.sdkDecodeIfPresent(.snippet)
-        self.threadId = try container.sdkDecodeIfPresent(.threadId)
-        self.replyToEmailId = try container.sdkDecodeIfPresent(.replyToEmailId)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.attachments = try container.sdkDecodeRequired(.attachments)
-            try sdkValidateUuid("id", self.id)
-        if let value = self.threadId {
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        to = try container.sdkDecodeIfPresent(.to)
+        cc = try container.sdkDecodeRequired(.cc)
+        bcc = try container.sdkDecodeRequired(.bcc)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        snippet = try container.sdkDecodeIfPresent(.snippet)
+        threadId = try container.sdkDecodeIfPresent(.threadId)
+        replyToEmailId = try container.sdkDecodeIfPresent(.replyToEmailId)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        attachments = try container.sdkDecodeRequired(.attachments)
+        try sdkValidateUuid("id", id)
+        if let value = threadId {
             try sdkValidateUuid("thread_id", value)
         }
-        if let value = self.replyToEmailId {
+        if let value = replyToEmailId {
             try sdkValidateUuid("reply_to_email_id", value)
         }
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 

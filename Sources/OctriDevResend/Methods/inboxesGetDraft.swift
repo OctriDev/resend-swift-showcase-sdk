@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesMethods {
+public extension InboxesMethods {
     /// Retrieves a specific draft from an inbox. Use the inbox and draft identifiers to inspect its recipients,
     /// content, thread association, timestamps, and stored attachments.
     ///
     /// - Parameters:
     ///   - inboxId: The Inbox ID. An email address is not accepted.
     ///   - draftId: The Draft ID.
-    public static func inboxesGetDraft(
+    static func inboxesGetDraft(
         config: ClientConfig,
         inboxId: String,
         draftId: String,
@@ -30,7 +30,7 @@ extension InboxesMethods {
                 "/inboxes/",
                 sdkPathParameter("inbox_id", inboxId),
                 "/drafts/",
-                sdkPathParameter("draft_id", draftId)
+                sdkPathParameter("draft_id", draftId),
             ].joined(),
             config: config,
             decoder: .json,

@@ -11,7 +11,6 @@ public indirect enum ListContactPropertiesResponseSuccessDataItemFallbackValue {
 }
 
 extension ListContactPropertiesResponseSuccessDataItemFallbackValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -95,15 +94,15 @@ public struct GetContactPropertyResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension GetContactPropertyResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension GetContactPropertyResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.fallbackValue = try container.sdkDecodeIfPresent(.fallbackValue)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        key = try container.sdkDecodeIfPresent(.key)
+        type = try container.sdkDecodeIfPresent(.type)
+        fallbackValue = try container.sdkDecodeIfPresent(.fallbackValue)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -113,7 +112,6 @@ public indirect enum UpdateContactPropertyOptionsFallbackValue {
 }
 
 extension UpdateContactPropertyOptionsFallbackValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -186,14 +184,14 @@ public struct ListContactPropertiesResponseSuccessDataItem: Codable {
     }
 }
 
-extension ListContactPropertiesResponseSuccessDataItem {
-    public init(from decoder: Decoder) throws {
+public extension ListContactPropertiesResponseSuccessDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.fallbackValue = try container.sdkDecodeIfPresent(.fallbackValue)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeIfPresent(.id)
+        key = try container.sdkDecodeIfPresent(.key)
+        type = try container.sdkDecodeIfPresent(.type)
+        fallbackValue = try container.sdkDecodeIfPresent(.fallbackValue)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -218,11 +216,11 @@ public struct CreateContactPropertyResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension CreateContactPropertyResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension CreateContactPropertyResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
     }
 }
 
@@ -232,7 +230,6 @@ public indirect enum GetContactPropertyResponseSuccessFallbackValue {
 }
 
 extension GetContactPropertyResponseSuccessFallbackValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -282,10 +279,10 @@ public struct UpdateContactPropertyOptions: Codable {
     }
 }
 
-extension UpdateContactPropertyOptions {
-    public init(from decoder: Decoder) throws {
+public extension UpdateContactPropertyOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fallbackValue = try container.sdkDecodeIfPresent(.fallbackValue)
+        fallbackValue = try container.sdkDecodeIfPresent(.fallbackValue)
     }
 }
 
@@ -315,12 +312,12 @@ public struct RemoveContactPropertyResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension RemoveContactPropertyResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension RemoveContactPropertyResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
     }
 }
 
@@ -330,7 +327,6 @@ public indirect enum CreateContactPropertyOptionsFallbackValue {
 }
 
 extension CreateContactPropertyOptionsFallbackValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -394,12 +390,12 @@ public struct ListContactPropertiesResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension ListContactPropertiesResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension ListContactPropertiesResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        object = try container.sdkDecodeIfPresent(.object)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -424,11 +420,11 @@ public struct UpdateContactPropertyResponseSuccess: Codable, SdkResource {
     }
 }
 
-extension UpdateContactPropertyResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension UpdateContactPropertyResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
     }
 }
 
@@ -459,12 +455,12 @@ public struct CreateContactPropertyOptions: Codable {
     }
 }
 
-extension CreateContactPropertyOptions {
-    public init(from decoder: Decoder) throws {
+public extension CreateContactPropertyOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.fallbackValue = try container.sdkDecodeIfPresent(.fallbackValue)
+        key = try container.sdkDecodeRequired(.key)
+        type = try container.sdkDecodeRequired(.type)
+        fallbackValue = try container.sdkDecodeIfPresent(.fallbackValue)
     }
 }
 

@@ -9,7 +9,7 @@ import Foundation
 
 public enum ReceivingEmailsMethods {}
 
-extension ReceivingEmailsMethods {
+public extension ReceivingEmailsMethods {
     /// Lists received emails with cursor-based pagination. Use `limit` to control the number of results and `after` or
     /// `before` to select a pagination cursor; the cursor parameters cannot be used together.
     ///
@@ -19,18 +19,18 @@ extension ReceivingEmailsMethods {
     ///     used with 'before'.
     ///   - before: Pagination cursor to fetch results before this email ID. Cannot be
     ///     used with 'after'.
-    public static func list(
+    static func list(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListReceivedEmailsResponse {
-        if let after = after {
+        if let after {
             try sdkValidateUuid("after", after)
         }
 
-        if let before = before {
+        if let before {
             try sdkValidateUuid("before", before)
         }
 
@@ -42,7 +42,8 @@ extension ReceivingEmailsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "list", options: requestOptions)
+            ], decoder: .json, operationId: "list", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -51,7 +52,7 @@ extension ReceivingEmailsMethods {
     ///
     /// - Parameters:
     ///   - emailId: The ID of the received email.
-    public static func get(
+    static func get(
         config: ClientConfig,
         emailId: String,
         requestOptions: RequestOptions? = nil

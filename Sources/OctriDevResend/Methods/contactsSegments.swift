@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Lists the segments associated with a contact. Use `contact_id` to select the contact and `after` or `before` to
     /// position results relative to a cursor.
     ///
@@ -16,7 +16,7 @@ extension ContactsMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func contactsListSegments(
+    static func contactsListSegments(
         config: ClientConfig,
         contactId: String,
         limit: Int? = nil,
@@ -24,7 +24,7 @@ extension ContactsMethods {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListContactSegmentsResponseSuccess {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -36,7 +36,8 @@ extension ContactsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "contactsListSegments", options: requestOptions)
+            ], decoder: .json, operationId: "contactsListSegments", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -46,7 +47,7 @@ extension ContactsMethods {
     /// - Parameters:
     ///   - contactId: The Contact ID or email address.
     ///   - segmentId: The Segment ID.
-    public static func contactsAddSegment(
+    static func contactsAddSegment(
         config: ClientConfig,
         contactId: String,
         segmentId: String,
@@ -58,7 +59,7 @@ extension ContactsMethods {
                 "/contacts/",
                 sdkPathParameter("contact_id", contactId),
                 "/segments/",
-                sdkPathParameter("segment_id", segmentId)
+                sdkPathParameter("segment_id", segmentId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -74,7 +75,7 @@ extension ContactsMethods {
     /// - Parameters:
     ///   - contactId: The Contact ID or email address.
     ///   - segmentId: The Segment ID.
-    public static func contactsRemoveSegment(
+    static func contactsRemoveSegment(
         config: ClientConfig,
         contactId: String,
         segmentId: String,
@@ -86,7 +87,7 @@ extension ContactsMethods {
                 "/contacts/",
                 sdkPathParameter("contact_id", contactId),
                 "/segments/",
-                sdkPathParameter("segment_id", segmentId)
+                sdkPathParameter("segment_id", segmentId),
             ].joined(),
             config: config,
             decoder: .json,

@@ -29,17 +29,17 @@ public struct WebhookEventClick: Codable {
         self.link = link
         self.timestamp = timestamp
         self.userAgent = userAgent
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
+        try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
     }
 }
 
-extension WebhookEventClick {
-    public init(from decoder: Decoder) throws {
+public extension WebhookEventClick {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ipAddress = try container.sdkDecodeRequired(.ipAddress)
-        self.link = try container.sdkDecodeRequired(.link)
-        self.timestamp = try container.sdkDecodeRequired(.timestamp)
-        self.userAgent = try container.sdkDecodeRequired(.userAgent)
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
+        ipAddress = try container.sdkDecodeRequired(.ipAddress)
+        link = try container.sdkDecodeRequired(.link)
+        timestamp = try container.sdkDecodeRequired(.timestamp)
+        userAgent = try container.sdkDecodeRequired(.userAgent)
+        try sdkValidateDateTime("timestamp", sdkWireString(timestamp))
     }
 }
