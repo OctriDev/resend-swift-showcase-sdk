@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ApiKeysNamespace {
+public final class ApiKeysNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a new API key. Supply a `name` and choose whether the key has full access or is restricted to sending
-/// emails; a sending-only key can be limited to a specific domain. The response includes the key token, so store it
-/// securely when you create the key.
+    /// Creates a new API key. Supply a `name` and choose whether the key has full access or is restricted to sending
+    /// emails; a sending-only key can be limited to a specific domain. The response includes the key token, so store it
+    /// securely when you create the key.
     public func create(
         name: String,
         permission: CreateApiKeyRequestPermission? = nil,
@@ -31,8 +31,8 @@ public class ApiKeysNamespace {
         )
     }
 
-/// Lists API keys available to the authenticated user. Use `after` or `before` to navigate the results with a cursor,
-/// and `limit` to control the number of items returned.
+    /// Lists API keys available to the authenticated user. Use `after` or `before` to navigate the results with a
+    /// cursor, and `limit` to control the number of items returned.
     public func list(
         limit: Int? = nil,
         after: String? = nil,
@@ -48,8 +48,8 @@ public class ApiKeysNamespace {
         )
     }
 
-/// Updates the name of an existing API key. Supply the new `name` in the request body and the key's ID in the path. The
-/// response identifies the updated API key.
+    /// Updates the name of an existing API key. Supply the new `name` in the request body and the key's ID in the path.
+    /// The response identifies the updated API key.
     public func update(
         apiKeyId: String,
         name: String,
@@ -63,8 +63,8 @@ public class ApiKeysNamespace {
         )
     }
 
-/// Deletes an existing API key. Supply the key's ID to identify the API key to remove. The response indicates whether
-/// the key was deleted.
+    /// Deletes an existing API key. Supply the key's ID to identify the API key to remove. The response indicates
+    /// whether the key was deleted.
     public func remove(apiKeyId: String, requestOptions: RequestOptions? = nil) async throws -> DeleteApiKeyResponse {
         return try await ApiKeysMethods.apiKeysRemove(
             config: config,

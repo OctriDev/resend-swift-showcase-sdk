@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Domains domain models
-
-/// Typed representation of the `Domain` API schema.
-public struct Domain: Codable, SdkResource {
+public struct Domain: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "domain"
     public var object: String?
@@ -33,7 +30,6 @@ public struct Domain: Codable, SdkResource {
     public var trackingSubdomain: String?
     /// Configure the domain capabilities for sending and receiving emails. At least one capability must be enabled.
     public var capabilities: DomainCapabilities?
-    /// Optional array value serialized in the `records` wire field.
     public var records: [DomainRecord]?
     public var sdkResource = SdkResourceContext()
 

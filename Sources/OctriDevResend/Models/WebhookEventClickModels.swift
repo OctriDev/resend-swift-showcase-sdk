@@ -3,10 +3,7 @@
 
 import Foundation
 
-// WebhookEventClick domain models
-
-/// Typed representation of the `WebhookEventClick` API schema.
-public struct WebhookEventClick: Codable {
+public struct WebhookEventClick: Codable, Sendable {
     /// IP address of the user who clicked the link.
     public var ipAddress: String
     /// The URL that was clicked.

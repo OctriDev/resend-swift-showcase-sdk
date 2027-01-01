@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Broadcasts domain models
-
-/// Typed representation of the `GetBroadcastResponseSuccess` API schema.
-public struct GetBroadcastResponseSuccess: Codable, SdkResource {
+public struct GetBroadcastResponseSuccess: Codable, Sendable, SdkResource {
     /// Unique identifier for the broadcast.
     /// - Example: "e169aa45-1ecf-4183-9955-b1499d5701d3"
     public var id: String?

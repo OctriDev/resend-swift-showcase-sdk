@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Webhooks domain models
-
-/// Typed representation of the `GetWebhookResponse` API schema.
-public struct GetWebhookResponse: Codable, SdkResource {
+public struct GetWebhookResponse: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "webhook"
     public var object: String?

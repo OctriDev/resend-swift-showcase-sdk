@@ -45,7 +45,6 @@ extension ContactsMethods {
     ///
     /// - Parameters:
     ///   - contactId: The Contact ID or email address.
-    ///   - topics: Required array value serialized in the `topics` wire field.
     public static func contactsUpdateTopics(
         config: ClientConfig,
         contactId: String,

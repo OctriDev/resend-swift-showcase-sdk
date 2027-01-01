@@ -10,21 +10,38 @@ protocol SdkNumericValueConvertible {
     var sdkNumericValue: Double? { get }
 }
 
-// An untagged union of models takes the branch that keeps every key of the
-// payload before the first branch that merely decodes: Swift ignores unknown
-// keys, so a model declaring fewer fields would drop the rest.
-func sdkKeepsEveryKey<T: Encodable>(_ value: T, of raw: JSONValue) -> Bool {
-    guard case let .object(fields) = raw,
-          let data = try? JSONEncoder().encode(value),
-          case let .object(encoded)? = try? JSONDecoder().decode(JSONValue.self, from: data)
-    else { return false }
-    return fields.allSatisfy { key, item in item == .null || encoded[key] != nil }
+/// Finds the member of a union that knows the most keys of a payload, and the first of several.
+struct SdkClosestMember<Member> {
+    private let container: SingleValueDecodingContainer
+    private let payload: [String: JSONValue]
+    private var known = -1
+    private(set) var member: Member?
+
+    /// Nil for a payload that is no object, which has no keys to compare.
+    init?(in container: SingleValueDecodingContainer) {
+        guard case let .object(fields)? = try? container.decode(JSONValue.self) else { return nil }
+        self.container = container
+        payload = fields
+    }
+
+    mutating func offer<T: Codable>(_ type: T.Type, as wrap: (T) -> Member) {
+        guard known < payload.count,
+              let value = try? container.decode(type),
+              let data = try? JSONEncoder().encode(value),
+              case let .object(kept)? = try? JSONDecoder().decode(JSONValue.self, from: data)
+        else { return }
+        let count = payload.keys.filter { kept[$0] != nil }.count
+        if count > known {
+            known = count
+            member = wrap(value)
+        }
+    }
 }
 
 // MARK: - JSONValue
 
 /// A strongly-typed representation of any JSON value.
-public indirect enum JSONValue: Codable, Equatable {
+public indirect enum JSONValue: Codable, Equatable, Sendable {
     case string(String)
     case int(Int)
     case double(Double)
@@ -86,7 +103,7 @@ public indirect enum JSONValue: Codable, Equatable {
 // MARK: - EmptyBody
 
 /// Placeholder body type for endpoints with no request body.
-public struct EmptyBody: Encodable {}
+public struct EmptyBody: Encodable, Sendable {}
 
 // MARK: - Model decoding
 

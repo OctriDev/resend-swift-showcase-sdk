@@ -10,7 +10,7 @@ import Foundation
 public enum DomainsMethods {}
 
 extension DomainsMethods {
-    public struct DomainsCreateOptions: Codable {
+    public struct DomainsCreateOptions: Codable, Sendable {
         public var name: String
         public var region: CreateDomainRequestRegion?
         public var customReturnPath: String?

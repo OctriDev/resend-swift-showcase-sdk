@@ -171,7 +171,7 @@ internal func sanitizeTelemetry(_ value: Any, enabled: Bool) -> Any {
 /// dashboard monitoring config, but `enabled` is false at rest — this SDK reports
 /// nothing until the consumer opts in, either by constructing the client with
 /// `LoggingConfig(enabled: true)` or by calling `setLoggingConfig(...)`.
-public struct LoggingConfig {
+public struct LoggingConfig: Sendable {
     /// When true, all generated SDK methods will automatically
     /// send error details to the configured logging backend.
     public var enabled: Bool?
@@ -185,9 +185,9 @@ public struct LoggingConfig {
     /// Release/version identifier forwarded with every logged event.
     public var release: String?
     /// User metadata attached to logged events (e.g. ["id": "u1"]).
-    public var user: [String: Any]?
+    public var user: [String: any Sendable]?
     /// Arbitrary tags attached to logged events.
-    public var tags: [String: Any]?
+    public var tags: [String: any Sendable]?
     /// Redact common credentials and direct identifiers before telemetry (default true).
     public var filterPii: Bool
 
@@ -201,8 +201,8 @@ public struct LoggingConfig {
         apiKey: String? = nil,
         environment: String? = nil,
         release: String? = nil,
-        user: [String: Any]? = nil,
-        tags: [String: Any]? = nil,
+        user: [String: any Sendable]? = nil,
+        tags: [String: any Sendable]? = nil,
         filterPii: Bool = true
     ) {
         self.enabled = enabled
@@ -216,8 +216,7 @@ public struct LoggingConfig {
     }
 }
 
-public struct ClientAuthConfig {
-
+public struct ClientAuthConfig: Sendable {
 
     public var bearerAuth: String?
 
@@ -229,7 +228,6 @@ public struct ClientAuthConfig {
         bearerAuth: String? = nil,
         headers: [String: String]? = nil
     ) {
-
 
         self.bearerAuth = bearerAuth
 
@@ -244,10 +242,8 @@ extension ClientAuthConfig: CustomStringConvertible, CustomDebugStringConvertibl
     public var customMirror: Mirror { Mirror(self, children: []) }
 }
 
-
-
 /// Governs automatic retry behaviour.
-public struct RetryConfig {
+public struct RetryConfig: Sendable {
     public var maxAttempts: Int
     public var retryOn: [Int]
     public var backoff: TimeInterval
@@ -268,7 +264,7 @@ public struct RetryConfig {
 
 /// Controls Idempotency-Key generation, so a retried write is not executed twice
 /// server-side. Configured in the SDK Studio.
-public struct IdempotencyConfig {
+public struct IdempotencyConfig: Sendable {
     public var enabled: Bool
     public var headerName: String
     public var methods: [String]
@@ -283,7 +279,7 @@ public struct IdempotencyConfig {
 /// Per-call options every generated operation accepts. Each set field applies
 /// to that call only, over the client config. Streaming operations apply only
 /// `headers`.
-public struct RequestOptions {
+public struct RequestOptions: Sendable {
     /// Merged over the auth and operation headers for this call.
     public var headers: [String: String]
     /// Replaces the generated Idempotency-Key; an empty key sends none.
@@ -314,7 +310,7 @@ public struct RequestOptions {
 /// A single in-flight HTTP attempt as seen by middleware. Mutate `headers` or
 /// `body` to alter the request before it hits the wire. `meta` is a free-form
 /// dictionary middleware can use to share state across the chain.
-public struct SdkRequest {
+public struct SdkRequest: Sendable {
     public var method: String
     public var url: String
     public var headers: [String: String]
@@ -322,7 +318,7 @@ public struct SdkRequest {
     public var contentType: String
     public var operationId: String
     public var attempt: Int
-    public var meta: [String: Any]
+    public var meta: [String: any Sendable]
 
     public init(
         method: String,
@@ -332,7 +328,7 @@ public struct SdkRequest {
         contentType: String = "application/json",
         operationId: String = "",
         attempt: Int = 1,
-        meta: [String: Any] = [:]
+        meta: [String: any Sendable] = [:]
     ) {
         self.method = method
         self.url = url
@@ -346,7 +342,7 @@ public struct SdkRequest {
 }
 
 /// Raw response visible to middleware. `body` is the undecoded response data.
-public struct SdkRawResponse {
+public struct SdkRawResponse: Sendable {
     public let statusCode: Int
     public let statusText: String
     public let headers: [String: String]
@@ -375,12 +371,12 @@ public struct SdkRawResponse {
 /// User-supplied request interceptor. Runs once per HTTP attempt — retries
 /// pass through the chain N times. Compose logging, tracing, caching, etc.
 /// without forking the generator.
-public typealias Middleware = (
+public typealias Middleware = @Sendable (
     SdkRequest,
-    @escaping (SdkRequest) async throws -> SdkRawResponse
+    @escaping @Sendable (SdkRequest) async throws -> SdkRawResponse
 ) async throws -> SdkRawResponse
 
-public struct ClientConfig {
+public struct ClientConfig: Sendable {
     /// Optional base URL for all generated SDK methods.
     public var baseUrl: String?
     /// Authentication and other client credentials.
@@ -394,7 +390,7 @@ public struct ClientConfig {
     /// Per-request timeout in seconds (default: 30).
     public var timeout: TimeInterval?
     /// Callback invoked after each successful response with metadata.
-    public var onResponse: ((Int, [String: String], String, TimeInterval, Int) -> Void)?
+    public var onResponse: (@Sendable (Int, [String: String], String, TimeInterval, Int) -> Void)?
     /// User middleware chain. Replaced wholesale on configureClient();
     /// to extend, pass a new array including the previous entries.
     public var middleware: [Middleware]
@@ -406,7 +402,7 @@ public struct ClientConfig {
         retry: RetryConfig? = nil,
         idempotency: IdempotencyConfig? = nil,
         timeout: TimeInterval? = nil,
-        onResponse: ((Int, [String: String], String, TimeInterval, Int) -> Void)? = nil,
+        onResponse: (@Sendable (Int, [String: String], String, TimeInterval, Int) -> Void)? = nil,
         middleware: [Middleware] = []
     ) {
         self.baseUrl = baseUrl
@@ -427,30 +423,30 @@ public struct ClientConfig {
 // opts in. `timeout` carries the SDK Studio reliability default.
 let sdkDefaultBaseUrl = "https://api.resend.com"
 
-private var _clientConfig = ClientConfig(
+private let sharedConfig = SdkLocked(ClientConfig(
     logging: LoggingConfig(),
     timeout: 30
-)
+))
 
 @discardableResult
 public func configureClient(_ config: ClientConfig? = nil) -> ClientConfig {
-    var merged = _clientConfig
-    if let overrides = config {
-        if let baseUrl = overrides.baseUrl { merged.baseUrl = baseUrl }
-        if let auth = overrides.auth { merged.auth = auth }
-        if let logging = overrides.logging { merged.logging = logging }
-        if let retry = overrides.retry { merged.retry = retry }
-        if let idempotency = overrides.idempotency { merged.idempotency = idempotency }
-        if let timeout = overrides.timeout { merged.timeout = timeout }
-        if let onResponse = overrides.onResponse { merged.onResponse = onResponse }
-        if !overrides.middleware.isEmpty { merged.middleware = overrides.middleware }
+    sharedConfig.update { merged in
+        if let overrides = config {
+            if let baseUrl = overrides.baseUrl { merged.baseUrl = baseUrl }
+            if let auth = overrides.auth { merged.auth = auth }
+            if let logging = overrides.logging { merged.logging = logging }
+            if let retry = overrides.retry { merged.retry = retry }
+            if let idempotency = overrides.idempotency { merged.idempotency = idempotency }
+            if let timeout = overrides.timeout { merged.timeout = timeout }
+            if let onResponse = overrides.onResponse { merged.onResponse = onResponse }
+            if !overrides.middleware.isEmpty { merged.middleware = overrides.middleware }
+        }
+        return merged
     }
-    _clientConfig = merged
-    return _clientConfig
 }
 
 public func getClientConfig() -> ClientConfig {
-    return _clientConfig
+    return sharedConfig.value
 }
 
 /// Turns SDK logging on and configures it in one call.
@@ -465,20 +461,47 @@ public func getClientConfig() -> ClientConfig {
 /// `endpoint` you pass; with neither, nothing is sent. Pass
 /// `LoggingConfig(enabled: false)` to turn logging back off.
 @discardableResult
-public func setLoggingConfig(_ config: LoggingConfig? = nil) -> LoggingConfig {
-    var current = _clientConfig.logging ?? LoggingConfig()
-    if let overrides = config {
-        if let endpoint = overrides.endpoint { current.endpoint = endpoint }
-        if let apiKey = overrides.apiKey { current.apiKey = apiKey }
-        if let environment = overrides.environment { current.environment = environment }
-        if let release = overrides.release { current.release = release }
-        if let user = overrides.user { current.user = user }
-        if let tags = overrides.tags { current.tags = tags }
-        current.filterPii = overrides.filterPii
+public func setLoggingConfig(_ logging: LoggingConfig? = nil) -> LoggingConfig {
+    sharedConfig.update { $0.changeLogging(logging) }
+}
+
+extension ClientConfig {
+    /// Turns logging on with these settings on top of the ones there are, or off when they say so.
+    mutating func changeLogging(_ changes: LoggingConfig?) -> LoggingConfig {
+        var current = logging ?? LoggingConfig()
+        if let changes {
+            if let endpoint = changes.endpoint { current.endpoint = endpoint }
+            if let apiKey = changes.apiKey { current.apiKey = apiKey }
+            if let environment = changes.environment { current.environment = environment }
+            if let release = changes.release { current.release = release }
+            if let user = changes.user { current.user = user }
+            if let tags = changes.tags { current.tags = tags }
+            current.filterPii = changes.filterPii
+        }
+        current.enabled = changes?.enabled ?? true
+        logging = current
+        return current
     }
-    // Opting in IS the point of this call, so `enabled` flips to true unless the
-    // caller explicitly said false — which makes this the off switch too.
-    current.enabled = config?.enabled ?? true
-    _clientConfig.logging = current
-    return current
+}
+
+/// A value that several threads read and change, each while it holds the lock.
+final class SdkLocked<Value: Sendable>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var current: Value
+
+    init(_ value: Value) {
+        current = value
+    }
+
+    var value: Value {
+        lock.lock()
+        defer { lock.unlock() }
+        return current
+    }
+
+    func update<Result>(_ change: (inout Value) -> Result) -> Result {
+        lock.lock()
+        defer { lock.unlock() }
+        return change(&current)
+    }
 }

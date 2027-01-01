@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Broadcasts domain models
-
-/// Typed representation of the `CreateBroadcastOptions` API schema.
-public struct CreateBroadcastOptions: Codable {
+public struct CreateBroadcastOptions: Codable, Sendable {
     /// Unique identifier of the segment this broadcast will be sent to.
     public var segmentId: String
     /// The email address of the sender.
@@ -95,8 +92,7 @@ extension CreateBroadcastOptions {
     }
 }
 
-/// Typed representation of the `CreateBroadcastResponseSuccess` API schema.
-public struct CreateBroadcastResponseSuccess: Codable, SdkResource {
+public struct CreateBroadcastResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the broadcast.
     /// - Example: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
     public var id: String?

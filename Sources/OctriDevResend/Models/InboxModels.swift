@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Inbox domain models
-
-/// Typed representation of the `InboxCreatedEvent` API schema.
-public struct InboxCreatedEvent: Codable {
+public struct InboxCreatedEvent: Codable, Sendable {
     /// The event type.
     public var type: InboxCreatedEventType
     /// Timestamp when the event was emitted.
@@ -41,8 +38,7 @@ extension InboxCreatedEvent {
     }
 }
 
-/// Typed representation of the `InboxUpdatedEvent` API schema.
-public struct InboxUpdatedEvent: Codable {
+public struct InboxUpdatedEvent: Codable, Sendable {
     /// The event type.
     public var type: InboxUpdatedEventType
     /// Timestamp when the event was emitted.
@@ -78,7 +74,7 @@ extension InboxUpdatedEvent {
 }
 
 /// The event type.
-public enum InboxUpdatedEventType: String, CaseIterable, Codable {
+public enum InboxUpdatedEventType: String, CaseIterable, Codable, Sendable {
     case inboxUpdated = "inbox.updated"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -96,7 +92,7 @@ public enum InboxUpdatedEventType: String, CaseIterable, Codable {
 }
 
 /// The event type.
-public enum InboxCreatedEventType: String, CaseIterable, Codable {
+public enum InboxCreatedEventType: String, CaseIterable, Codable, Sendable {
     case inboxCreated = "inbox.created"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

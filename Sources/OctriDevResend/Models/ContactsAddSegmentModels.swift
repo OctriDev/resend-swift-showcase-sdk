@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Contacts domain models
-
-/// Typed representation of the `AddContactToSegmentResponseSuccess` API schema.
-public struct AddContactToSegmentResponseSuccess: Codable, SdkResource {
+public struct AddContactToSegmentResponseSuccess: Codable, Sendable, SdkResource {
     /// The object type.
     /// - Example: "contact_segment"
     public var object: String?

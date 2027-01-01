@@ -3,16 +3,12 @@
 
 import Foundation
 
-// EmailReceivedEvent domain models
-
-/// Typed representation of the `EmailReceivedEvent` API schema.
-public struct EmailReceivedEvent: Codable {
+public struct EmailReceivedEvent: Codable, Sendable {
     /// The event type.
     public var type: EmailReceivedEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required object value serialized in the `data` wire field.
     public var data: EmailReceivedEventData
 
     enum CodingKeys: String, CodingKey {
@@ -41,8 +37,7 @@ extension EmailReceivedEvent {
     }
 }
 
-/// Typed representation of the `EmailReceivedEventData` API schema.
-public struct EmailReceivedEventData: Codable {
+public struct EmailReceivedEventData: Codable, Sendable {
     /// Unique identifier for the email.
     public var emailId: String
     /// Timestamp when the email was received.
@@ -124,7 +119,7 @@ extension EmailReceivedEventData {
 }
 
 /// The event type.
-public enum EmailReceivedEventType: String, CaseIterable, Codable {
+public enum EmailReceivedEventType: String, CaseIterable, Codable, Sendable {
     case emailReceived = "email.received"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

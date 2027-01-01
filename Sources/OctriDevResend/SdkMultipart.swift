@@ -57,7 +57,7 @@ public struct SdkEncodedMultipart: Sendable {
 }
 
 public func sdkEncodeMultipart(_ fields: [SdkMultipartField]) -> SdkEncodedMultipart {
-    let boundary = "----InterfacerFormBoundary\(UUID().uuidString)"
+    let boundary = "octri-\(UUID().uuidString)"
     var body = Data()
     for field in fields {
         let name = field.name.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"")

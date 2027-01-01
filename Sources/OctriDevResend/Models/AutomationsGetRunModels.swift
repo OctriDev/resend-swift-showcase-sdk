@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Automations domain models
-
-/// Typed representation of the `AutomationRun` API schema.
-public struct AutomationRun: Codable, SdkResource {
+public struct AutomationRun: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "automation_run"
     public var object: String?
@@ -70,7 +67,7 @@ extension AutomationRun {
 }
 
 /// A step execution within an automation run.
-public struct AutomationRunStep: Codable {
+public struct AutomationRunStep: Codable, Sendable {
     /// The key of the automation step.
     public var key: String?
     /// The type of automation step.

@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BroadcastsNamespace {
+public final class BroadcastsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a broadcast with sender, subject, and segment details. Include `from`, `subject`, and `segment_id`;
-/// optionally provide message content, reply addresses, a topic, or sending and scheduling settings.
+    /// Creates a broadcast with sender, subject, and segment details. Include `from`, `subject`, and `segment_id`;
+    /// optionally provide message content, reply addresses, a topic, or sending and scheduling settings.
     public func create(
         options: BroadcastsMethods.BroadcastsCreateOptions,
         requestOptions: RequestOptions? = nil
@@ -26,8 +26,8 @@ public class BroadcastsNamespace {
         )
     }
 
-/// Lists broadcasts and their delivery or scheduling information. Use `after` or `before` to navigate results by
-/// cursor, and `limit` to control the number of items returned.
+    /// Lists broadcasts and their delivery or scheduling information. Use `after` or `before` to navigate results by
+    /// cursor, and `limit` to control the number of items returned.
     public func list(
         limit: Int? = nil,
         after: String? = nil,
@@ -43,8 +43,8 @@ public class BroadcastsNamespace {
         )
     }
 
-/// Deletes an existing broadcast that is in draft status. Use this operation to remove a draft broadcast that you no
-/// longer need.
+    /// Deletes an existing broadcast that is in draft status. Use this operation to remove a draft broadcast that you
+    /// no longer need.
     public func remove(
         id: String,
         requestOptions: RequestOptions? = nil
@@ -52,14 +52,14 @@ public class BroadcastsNamespace {
         return try await BroadcastsMethods.broadcastsRemove(config: config, id: id, requestOptions: requestOptions)
     }
 
-/// Retrieves a single broadcast by its identifier. Use this endpoint to inspect the broadcast's audience, sender,
-/// content, and delivery status.
+    /// Retrieves a single broadcast by its identifier. Use this endpoint to inspect the broadcast's audience, sender,
+    /// content, and delivery status.
     public func get(id: String, requestOptions: RequestOptions? = nil) async throws -> GetBroadcastResponseSuccess {
         return try await BroadcastsMethods.broadcastsGet(config: config, id: id, requestOptions: requestOptions)
     }
 
-/// Updates the name, audience, sender, content, or topic of an existing broadcast. Supply only the fields you want to
-/// change; use `segment_id` instead of the deprecated `audience_id` field.
+    /// Updates the name, audience, sender, content, or topic of an existing broadcast. Supply only the fields you want
+    /// to change; use `segment_id` instead of the deprecated `audience_id` field.
     public func update(
         options: BroadcastsMethods.BroadcastsUpdateOptions,
         requestOptions: RequestOptions? = nil
@@ -71,8 +71,8 @@ public class BroadcastsNamespace {
         )
     }
 
-/// Submits a broadcast for sending or schedules it for later delivery. Provide `scheduled_at` in ISO 8601 format when
-/// you want the broadcast sent at a specific time; omit it to send without scheduling.
+    /// Submits a broadcast for sending or schedules it for later delivery. Provide `scheduled_at` in ISO 8601 format
+    /// when you want the broadcast sent at a specific time; omit it to send without scheduling.
     public func send(
         id: String,
         scheduledAt: String? = nil,
@@ -86,8 +86,8 @@ public class BroadcastsNamespace {
         )
     }
 
-/// Cancels a queued or scheduled broadcast. Cancelling a queued broadcast stops further delivery, but does not affect
-/// emails that have already been sent.
+    /// Cancels a queued or scheduled broadcast. Cancelling a queued broadcast stops further delivery, but does not
+    /// affect emails that have already been sent.
     ///
     /// Cancels a broadcast that is queued or scheduled. Canceling a queued broadcast stops it mid-send; emails already
     /// sent are not affected, but no further emails will go out.
@@ -98,8 +98,8 @@ public class BroadcastsNamespace {
         return try await BroadcastsMethods.broadcastsCancel(config: config, id: id, requestOptions: requestOptions)
     }
 
-/// Creates a new draft broadcast with the same segment, topic, sender, subject, reply-to, preview text, and content as
-/// the source. The copy is named after the source with " (copy)" appended, truncated to 70 characters.
+    /// Creates a new draft broadcast with the same segment, topic, sender, subject, reply-to, preview text, and content
+    /// as the source. The copy is named after the source with " (copy)" appended, truncated to 70 characters.
     public func duplicate(
         id: String,
         requestOptions: RequestOptions? = nil
@@ -109,8 +109,9 @@ public class BroadcastsNamespace {
 }
 
 extension BroadcastsNamespace {
-/// Lists recipients of a broadcast filtered by recipient event type, such as opened, clicked, or bounced. Use `type` to
-/// select the event and optionally use `email`, `bounce_type`, or cursor parameters to narrow the results.
+    /// Lists recipients of a broadcast filtered by recipient event type, such as opened, clicked, or bounced. Use
+    /// `type` to select the event and optionally use `email`, `bounce_type`, or cursor parameters to narrow the
+    /// results.
     ///
     /// Retrieve the recipients of a broadcast for a given event type, such as who opened, clicked, or bounced.
     public func listRecipients(
@@ -136,8 +137,8 @@ extension BroadcastsNamespace {
         )
     }
 
-/// Lists the links clicked in a broadcast and their click counts. Use the cursor parameters to retrieve results before
-/// or after a position in the list.
+    /// Lists the links clicked in a broadcast and their click counts. Use the cursor parameters to retrieve results
+    /// before or after a position in the list.
     public func listClickedLinks(
         id: String,
         limit: Int? = nil,

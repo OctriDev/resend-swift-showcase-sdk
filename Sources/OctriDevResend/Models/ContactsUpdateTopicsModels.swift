@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Contacts domain models
-
-/// Typed representation of the `UpdateContactTopicsResponseSuccess` API schema.
-public struct UpdateContactTopicsResponseSuccess: Codable, SdkResource {
+public struct UpdateContactTopicsResponseSuccess: Codable, Sendable, SdkResource {
     /// The object type.
     /// - Example: "contact_topics"
     public var object: String?
@@ -42,8 +39,7 @@ extension UpdateContactTopicsResponseSuccess {
     }
 }
 
-/// Required object value serialized in the `topics[]` wire field.
-public struct UpdateContactTopicsResponseSuccessTopicsItem: Codable {
+public struct UpdateContactTopicsResponseSuccessTopicsItem: Codable, Sendable {
     /// The ID of the topic.
     public var id: String?
     /// The subscription status.
@@ -68,8 +64,7 @@ extension UpdateContactTopicsResponseSuccessTopicsItem {
     }
 }
 
-/// Required object value serialized in the `topics[]` wire field.
-public struct UpdateContactTopicsOptionsTopicsItem: Codable {
+public struct UpdateContactTopicsOptionsTopicsItem: Codable, Sendable {
     /// The ID of the topic.
     public var id: String?
     /// The subscription status (opt_in or opt_out).
@@ -94,9 +89,7 @@ extension UpdateContactTopicsOptionsTopicsItem {
     }
 }
 
-/// Typed representation of the `UpdateContactTopicsOptions` API schema.
-public struct UpdateContactTopicsOptions: Codable {
-    /// Required array value serialized in the `topics` wire field.
+public struct UpdateContactTopicsOptions: Codable, Sendable {
     public var topics: [UpdateContactTopicsOptionsTopicsItem]
 
     enum CodingKeys: String, CodingKey {

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// InboxesInbox domain models
-
-/// Typed representation of the `InboxDraftListItem` API schema.
-public struct InboxDraftListItem: Codable {
+public struct InboxDraftListItem: Codable, Sendable {
     /// The ID of the draft.
     /// - Example: "c3a1e8b4-2d5f-4a7c-9e10-6b8d7f5a4c32"
     public var id: String

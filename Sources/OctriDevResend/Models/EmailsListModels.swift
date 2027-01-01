@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Emails domain models
-
-/// Typed representation of the `ListEmailsResponse` API schema.
-public struct ListEmailsResponse: Codable, SdkResource {
+public struct ListEmailsResponse: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?

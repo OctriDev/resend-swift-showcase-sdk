@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Contacts domain models
-
-/// Typed representation of the `CreateContactImportResponseSuccess` API schema.
-public struct CreateContactImportResponseSuccess: Codable, SdkResource {
+public struct CreateContactImportResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "contact_import"
     public var object: String?
@@ -40,16 +37,14 @@ extension CreateContactImportResponseSuccess {
     }
 }
 
-/// Typed representation of the `CreateContactImportOptions` API schema.
-public struct CreateContactImportOptions: Codable {
+public struct CreateContactImportOptions: Codable, Sendable {
     /// CSV file to import. Maximum size is 50MB.
     public var file: Data
     /// JSON-encoded object mapping contact fields and custom property keys to CSV column names. Supports `email`,
     /// `first_name`, `last_name`, `unsubscribed`, and `properties`. Custom property mappings can include `type` as
     /// `string`, `number`, or `boolean`; defaults to `string`.
     /// - Example: "{\"email\":\"Email\",\"first_name\":\"First Name\",\"last_name\":\"Last
-    /// Name\",\"unsubscribed\":\"Unsubscribed\",\"properties\":{\"plan\":{\"column\":\"Plan\",\"type\":\"string\"}}
-    /// }"
+    /// Name\",\"unsubscribed\":\"Unsubscribed\",\"properties\":{\"plan\":{\"column\":\"Plan\",\"type\":\"string\"}}}"
     public var columnMap: String?
     /// Strategy to use when an imported contact already exists.
     /// - Example: "skip"

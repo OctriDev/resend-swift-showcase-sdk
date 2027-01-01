@@ -3,8 +3,6 @@
 
 import Foundation
 
-// InboxesInbox domain models
-
 /// The folder the thread is in.
 public struct InboxThreadSummaryFolder: SdkOpenEnum {
     public let rawValue: String

@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class TopicsNamespace {
+public final class TopicsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a topic for organizing contact subscriptions. Supply `name` and `default_subscription`, and optionally set a
-/// description and visibility; visibility defaults to private when omitted.
+    /// Creates a topic for organizing contact subscriptions. Supply `name` and `default_subscription`, and optionally
+    /// set a description and visibility; visibility defaults to private when omitted.
     public func create(
         name: String,
         defaultSubscription: CreateTopicOptionsDefaultSubscription,
@@ -32,8 +32,8 @@ public class TopicsNamespace {
         )
     }
 
-/// Lists topics with cursor-based pagination. Use `after` or `before` to navigate results and `limit` to control the
-/// number of topics returned.
+    /// Lists topics with cursor-based pagination. Use `after` or `before` to navigate results and `limit` to control
+    /// the number of topics returned.
     public func list(
         limit: Int? = nil,
         after: String? = nil,
@@ -49,14 +49,14 @@ public class TopicsNamespace {
         )
     }
 
-/// Retrieves a topic by its identifier. Use the topic ID to look up its name, subscription default, visibility, and
-/// other details.
+    /// Retrieves a topic by its identifier. Use the topic ID to look up its name, subscription default, visibility, and
+    /// other details.
     public func get(id: String, requestOptions: RequestOptions? = nil) async throws -> GetTopicResponseSuccess {
         return try await TopicsMethods.topicsGet(config: config, id: id, requestOptions: requestOptions)
     }
 
-/// Updates the name, description, or visibility of an existing topic. Supply only the fields you want to change;
-/// `visibility` must be `public` or `private`.
+    /// Updates the name, description, or visibility of an existing topic. Supply only the fields you want to change;
+    /// `visibility` must be `public` or `private`.
     public func update(
         id: String,
         name: String? = nil,
@@ -74,7 +74,7 @@ public class TopicsNamespace {
         )
     }
 
-/// Deletes an existing topic. Use the topic ID to select the topic to remove.
+    /// Deletes an existing topic. Use the topic ID to select the topic to remove.
     public func remove(id: String, requestOptions: RequestOptions? = nil) async throws -> RemoveTopicResponseSuccess {
         return try await TopicsMethods.topicsRemove(config: config, id: id, requestOptions: requestOptions)
     }

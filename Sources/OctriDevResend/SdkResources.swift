@@ -64,7 +64,7 @@ public func withRawResponse<T>(_ call: () async throws -> T) async throws -> Sdk
 
 /// The JSON a decoded resource arrived as. It takes no part in the model's
 /// coding.
-public struct SdkResourceContext {
+public struct SdkResourceContext: Sendable {
     /// The resource's JSON as the API sent it, or nil for a model built in code.
     var raw: JSONValue?
 }

@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension InboxesNamespace {
-/// Retrieves the agent settings for an inbox. An inbox without a configured agent has null `instructions` and `tone`
-/// values and an empty `enabled_actions` array.
+    /// Retrieves the agent settings for an inbox. An inbox without a configured agent has null `instructions` and
+    /// `tone` values and an empty `enabled_actions` array.
     ///
     /// Returns the agent settings of the inbox. An inbox without a configured agent returns empty settings:
     /// `instructions` and `tone` are null and `enabled_actions` is an empty array.
@@ -21,8 +21,8 @@ extension InboxesNamespace {
         )
     }
 
-/// Updates the agent settings for an inbox, creating an agent if one is not configured. Provide at least one of
-/// `instructions`, `tone`, or `enabled_actions`; omitted fields keep their current values.
+    /// Updates the agent settings for an inbox, creating an agent if one is not configured. Provide at least one of
+    /// `instructions`, `tone`, or `enabled_actions`; omitted fields keep their current values.
     ///
     /// Updates the agent settings of the inbox. The agent is created when the inbox has none. Omitted fields keep their
     /// current value.

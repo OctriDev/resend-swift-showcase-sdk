@@ -3,10 +3,8 @@
 
 import Foundation
 
-// InboxesReply domain models
-
 /// At least one of `html` or `text` must contain more than whitespace.
-public struct ReplyInboxThreadEmailOptions: Codable {
+public struct ReplyInboxThreadEmailOptions: Codable, Sendable {
     /// CC recipient email address. For multiple addresses, send as an array of strings. Without `reply_all`, the
     /// reply copies only these addresses. With `reply_all`, these addresses are merged with the copied recipients,
     /// without duplicates. `cc` and `bcc` combined must be fewer than 50 addresses. After the `to` recipients are
@@ -62,7 +60,7 @@ public struct ReplyInboxThreadEmailOptions: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cc
         case bcc
         case attachments
@@ -127,8 +125,7 @@ extension ReplyInboxThreadEmailOptions {
     }
 }
 
-/// Typed representation of the `ReplyInboxThreadEmailResponseSuccess` API schema.
-public struct ReplyInboxThreadEmailResponseSuccess: Codable, SdkResource {
+public struct ReplyInboxThreadEmailResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the sent email. Use it with the emails endpoints.
     /// - Example: "6a0c8e58-3d9e-4f7a-8b14-2e3f4a5b6c71"
     public var id: String
@@ -152,7 +149,7 @@ extension ReplyInboxThreadEmailResponseSuccess {
     }
 }
 
-public indirect enum ReplyInboxThreadEmailOptionsCc {
+public indirect enum ReplyInboxThreadEmailOptionsCc: Sendable {
     case stringValue(String)
     case stringList([String])
 }
@@ -189,7 +186,7 @@ extension ReplyInboxThreadEmailOptionsCc: ExpressibleByArrayLiteral {
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-public indirect enum ReplyInboxThreadEmailOptionsBcc {
+public indirect enum ReplyInboxThreadEmailOptionsBcc: Sendable {
     case stringValue(String)
     case stringList([String])
 }

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Broadcasts domain models
-
-/// Typed representation of the `ListBroadcastClickedLinksResponseSuccess` API schema.
-public struct ListBroadcastClickedLinksResponseSuccess: Codable, SdkResource {
+public struct ListBroadcastClickedLinksResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?
@@ -42,8 +39,7 @@ extension ListBroadcastClickedLinksResponseSuccess {
     }
 }
 
-/// Required object value serialized in the `data[]` wire field.
-public struct ListBroadcastClickedLinksResponseSuccessDataItem: Codable {
+public struct ListBroadcastClickedLinksResponseSuccessDataItem: Codable, Sendable {
     /// An opaque cursor for this row, used only for pagination. It does not identify any entity in Resend.
     /// - Example: "b2Zmc2V0OjA"
     public var id: String?

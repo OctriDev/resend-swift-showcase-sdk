@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Domain domain models
-
-/// Typed representation of the `DomainEventData` API schema.
-public struct DomainEventData: Codable {
+public struct DomainEventData: Codable, Sendable {
     /// Unique identifier for the domain.
     public var id: String
     /// The domain name (e.g., `example.com`).
@@ -61,14 +58,12 @@ extension DomainEventData {
     }
 }
 
-/// Typed representation of the `DomainDeletedEvent` API schema.
-public struct DomainDeletedEvent: Codable {
+public struct DomainDeletedEvent: Codable, Sendable {
     /// The event type.
     public var type: DomainDeletedEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required object value serialized in the `data` wire field.
     public var data: DomainEventData
 
     enum CodingKeys: String, CodingKey {
@@ -97,14 +92,12 @@ extension DomainDeletedEvent {
     }
 }
 
-/// Typed representation of the `DomainUpdatedEvent` API schema.
-public struct DomainUpdatedEvent: Codable {
+public struct DomainUpdatedEvent: Codable, Sendable {
     /// The event type.
     public var type: DomainUpdatedEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required object value serialized in the `data` wire field.
     public var data: DomainEventData
 
     enum CodingKeys: String, CodingKey {
@@ -133,14 +126,12 @@ extension DomainUpdatedEvent {
     }
 }
 
-/// Typed representation of the `DomainCreatedEvent` API schema.
-public struct DomainCreatedEvent: Codable {
+public struct DomainCreatedEvent: Codable, Sendable {
     /// The event type.
     public var type: DomainCreatedEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required object value serialized in the `data` wire field.
     public var data: DomainEventData
 
     enum CodingKeys: String, CodingKey {
@@ -184,7 +175,7 @@ public struct DomainEventDataStatus: SdkOpenEnum {
 }
 
 /// The event type.
-public enum DomainUpdatedEventType: String, CaseIterable, Codable {
+public enum DomainUpdatedEventType: String, CaseIterable, Codable, Sendable {
     case domainUpdated = "domain.updated"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -214,7 +205,7 @@ public struct DomainEventDataRegion: SdkOpenEnum {
 }
 
 /// The event type.
-public enum DomainDeletedEventType: String, CaseIterable, Codable {
+public enum DomainDeletedEventType: String, CaseIterable, Codable, Sendable {
     case domainDeleted = "domain.deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -232,7 +223,7 @@ public enum DomainDeletedEventType: String, CaseIterable, Codable {
 }
 
 /// The event type.
-public enum DomainCreatedEventType: String, CaseIterable, Codable {
+public enum DomainCreatedEventType: String, CaseIterable, Codable, Sendable {
     case domainCreated = "domain.created"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

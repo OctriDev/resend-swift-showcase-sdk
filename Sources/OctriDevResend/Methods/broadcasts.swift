@@ -10,7 +10,7 @@ import Foundation
 public enum BroadcastsMethods {}
 
 extension BroadcastsMethods {
-    public struct BroadcastsCreateOptions: Codable {
+    public struct BroadcastsCreateOptions: Codable, Sendable {
         public var segmentId: String
         public var from: String
         public var subject: String

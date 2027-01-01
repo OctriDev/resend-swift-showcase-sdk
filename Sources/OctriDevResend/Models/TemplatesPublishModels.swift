@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Templates domain models
-
-/// Typed representation of the `PublishTemplateResponseSuccess` API schema.
-public struct PublishTemplateResponseSuccess: Codable, SdkResource {
+public struct PublishTemplateResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the template.
     public var id: String?
     /// The object type of the response.

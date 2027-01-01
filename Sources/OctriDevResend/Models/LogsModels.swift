@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Logs domain models
-
-/// Typed representation of the `LogSummary` API schema.
-public struct LogSummary: Codable {
+public struct LogSummary: Codable, Sendable {
     /// The log ID.
     public var id: String?
     /// The date the log was created.
@@ -65,8 +62,7 @@ extension LogSummary {
     }
 }
 
-/// Typed representation of the `Log` API schema.
-public struct Log: Codable, SdkResource {
+public struct Log: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "log"
     public var object: String?
@@ -145,8 +141,7 @@ extension Log {
     }
 }
 
-/// Typed representation of the `ListLogsResponse` API schema.
-public struct ListLogsResponse: Codable, SdkResource {
+public struct ListLogsResponse: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?

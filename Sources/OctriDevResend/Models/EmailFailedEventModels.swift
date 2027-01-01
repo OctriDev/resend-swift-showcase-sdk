@@ -3,10 +3,7 @@
 
 import Foundation
 
-// EmailFailedEvent domain models
-
-/// Typed representation of the `EmailFailedEventData` API schema.
-public struct EmailFailedEventData: Codable {
+public struct EmailFailedEventData: Codable, Sendable {
     /// Unique identifier for the email.
     public var emailId: String
     /// Timestamp when the email was created.
@@ -18,7 +15,6 @@ public struct EmailFailedEventData: Codable {
     public var to: [String]
     /// Email subject line.
     public var subject: String
-    /// Required object value serialized in the `failed` wire field.
     public var failed: WebhookEventFailed
     /// Unique identifier for the broadcast campaign, if applicable.
     public var broadcastId: String?
@@ -85,14 +81,12 @@ extension EmailFailedEventData {
     }
 }
 
-/// Typed representation of the `EmailFailedEvent` API schema.
-public struct EmailFailedEvent: Codable {
+public struct EmailFailedEvent: Codable, Sendable {
     /// The event type.
     public var type: EmailFailedEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required API value serialized in the `data` wire field.
     public var data: EmailFailedEventData
 
     enum CodingKeys: String, CodingKey {
@@ -122,7 +116,7 @@ extension EmailFailedEvent {
 }
 
 /// The event type.
-public enum EmailFailedEventType: String, CaseIterable, Codable {
+public enum EmailFailedEventType: String, CaseIterable, Codable, Sendable {
     case emailFailed = "email.failed"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

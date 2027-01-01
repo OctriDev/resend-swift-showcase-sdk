@@ -14,11 +14,9 @@ struct AuthResolved {
 
 func resolveAuth(_ config: ClientConfig) async throws -> AuthResolved {
 
-
     var headers: [String: String] = [:]
     let query: [(String, String?)] = []
     guard let auth = config.auth else { return AuthResolved(headers: headers, query: query) }
-
 
     if let v = auth.bearerAuth { headers["Authorization"] = "Bearer " + v }
 

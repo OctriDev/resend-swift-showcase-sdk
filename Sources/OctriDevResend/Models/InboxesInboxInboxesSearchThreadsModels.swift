@@ -3,10 +3,7 @@
 
 import Foundation
 
-// InboxesInbox domain models
-
-/// Typed representation of the `InboxThreadSearchResult` API schema.
-public struct InboxThreadSearchResult: Codable {
+public struct InboxThreadSearchResult: Codable, Sendable {
     /// The ID of the thread.
     /// - Example: "4d8e2a1c-9b3f-4c6d-8a21-3e5f7c9c0d12"
     public var id: String
@@ -143,20 +140,13 @@ extension InboxThreadSearchResult {
 
 /// Where `query` matched the email in `matched_email_id`, as text fragments with each match wrapped in `**`. Only
 /// keys with a match are present. An empty object when there is no `query`.
-public struct InboxThreadSearchResultHighlights: Codable {
-    /// Optional array value serialized in the `subject` wire field.
+public struct InboxThreadSearchResultHighlights: Codable, Sendable {
     public var subject: [String]?
-    /// Optional array value serialized in the `body` wire field.
     public var body: [String]?
-    /// Optional array value serialized in the `from` wire field.
     public var from: [String]?
-    /// Optional array value serialized in the `to` wire field.
     public var to: [String]?
-    /// Optional array value serialized in the `cc` wire field.
     public var cc: [String]?
-    /// Optional array value serialized in the `bcc` wire field.
     public var bcc: [String]?
-    /// Optional array value serialized in the `attachments` wire field.
     public var attachments: [String]?
 
     enum CodingKeys: String, CodingKey {

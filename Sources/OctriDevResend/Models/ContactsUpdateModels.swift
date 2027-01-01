@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Contacts domain models
-
-/// Typed representation of the `UpdateContactResponseSuccess` API schema.
-public struct UpdateContactResponseSuccess: Codable, SdkResource {
+public struct UpdateContactResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "contact"
     public var object: String?
@@ -34,8 +31,7 @@ extension UpdateContactResponseSuccess {
     }
 }
 
-/// Typed representation of the `UpdateContactOptions` API schema.
-public struct UpdateContactOptions: Codable {
+public struct UpdateContactOptions: Codable, Sendable {
     /// Email address of the contact.
     /// - Example: "steve.wozniak@gmail.com"
     public var email: String?

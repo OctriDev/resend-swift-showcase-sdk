@@ -21,3 +21,5 @@ public final class SdkBox<Value: Codable>: Codable {
         try value.encode(to: encoder)
     }
 }
+
+extension SdkBox: Sendable where Value: Sendable {}

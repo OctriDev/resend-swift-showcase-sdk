@@ -3,16 +3,12 @@
 
 import Foundation
 
-// OAuth domain models
-
-/// Typed representation of the `ListOAuthGrantsResponse` API schema.
-public struct ListOAuthGrantsResponse: Codable, SdkResource {
+public struct ListOAuthGrantsResponse: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?
     /// Indicates if there are more results available.
     public var hasMore: Bool?
-    /// Optional array value serialized in the `data` wire field.
     public var data: [OAuthGrant]?
     public var sdkResource = SdkResourceContext()
 
@@ -38,8 +34,7 @@ extension ListOAuthGrantsResponse {
     }
 }
 
-/// Typed representation of the `OAuthGrant` API schema.
-public struct OAuthGrant: Codable {
+public struct OAuthGrant: Codable, Sendable {
     /// The ID of the OAuth grant.
     public var id: String?
     /// The ID of the OAuth client the grant was issued to.
@@ -99,8 +94,7 @@ extension OAuthGrant {
     }
 }
 
-/// Typed representation of the `RevokeOAuthGrantResponse` API schema.
-public struct RevokeOAuthGrantResponse: Codable, SdkResource {
+public struct RevokeOAuthGrantResponse: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "oauth_grant"
     public var object: String?
@@ -145,7 +139,7 @@ extension RevokeOAuthGrantResponse {
 }
 
 /// The OAuth client the grant was issued to.
-public struct OAuthGrantClient: Codable {
+public struct OAuthGrantClient: Codable, Sendable {
     /// The name of the OAuth client.
     public var name: String?
     /// The URL of the OAuth client's logo.

@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ContactsNamespace {
+public final class ContactsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a contact with an email address and optional profile, subscription, and grouping details. Include `email`;
-/// you can also set custom `properties`, add `segments`, or configure `topics`.
+    /// Creates a contact with an email address and optional profile, subscription, and grouping details. Include
+    /// `email`; you can also set custom `properties`, add `segments`, or configure `topics`.
     public func create(
         options: ContactsMethods.ContactsCreateOptions,
         requestOptions: RequestOptions? = nil
@@ -26,8 +26,8 @@ public class ContactsNamespace {
         )
     }
 
-/// Lists contacts, with each result including contact information. Use `after` or `before` to navigate results by
-/// cursor, and `limit` to control the number of items returned.
+    /// Lists contacts, with each result including contact information. Use `after` or `before` to navigate results by
+    /// cursor, and `limit` to control the number of items returned.
     public func list(
         limit: Int? = nil,
         after: String? = nil,
@@ -43,8 +43,8 @@ public class ContactsNamespace {
         )
     }
 
-/// Creates a contact import from a CSV file. Include the file and optionally provide a column mapping, conflict
-/// strategy, segments, or topic subscriptions for imported contacts.
+    /// Creates a contact import from a CSV file. Include the file and optionally provide a column mapping, conflict
+    /// strategy, segments, or topic subscriptions for imported contacts.
     public func createImport(
         file: SdkUploadFile,
         columnMap: String? = nil,
@@ -64,8 +64,8 @@ public class ContactsNamespace {
         )
     }
 
-/// Lists contact imports and their processing information. Use `status` to filter by import state, and `after` or
-/// `before` to navigate results by cursor.
+    /// Lists contact imports and their processing information. Use `status` to filter by import state, and `after` or
+    /// `before` to navigate results by cursor.
     public func listImports(
         status: ContactsListImportsStatus? = nil,
         limit: Int? = nil,
@@ -83,8 +83,8 @@ public class ContactsNamespace {
         )
     }
 
-/// Retrieves a contact import by its identifier. Use the import record to review its status, timestamps, and processing
-/// counts.
+    /// Retrieves a contact import by its identifier. Use the import record to review its status, timestamps, and
+    /// processing counts.
     public func getImport(
         id: String,
         requestOptions: RequestOptions? = nil
@@ -92,14 +92,14 @@ public class ContactsNamespace {
         return try await ContactsMethods.contactsGetImport(config: config, id: id, requestOptions: requestOptions)
     }
 
-/// Retrieves a contact by its ID or email address. Use this operation to inspect the contact's profile, subscription
-/// status, and custom properties.
+    /// Retrieves a contact by its ID or email address. Use this operation to inspect the contact's profile,
+    /// subscription status, and custom properties.
     public func get(id: String, requestOptions: RequestOptions? = nil) async throws -> GetContactResponseSuccess {
         return try await ContactsMethods.contactsGet(config: config, id: id, requestOptions: requestOptions)
     }
 
-/// Updates a contact identified by its ID or email address. Include only the profile, subscription, or custom property
-/// fields you want to change.
+    /// Updates a contact identified by its ID or email address. Include only the profile, subscription, or custom
+    /// property fields you want to change.
     public func update(
         id: String,
         email: String? = nil,
@@ -121,16 +121,16 @@ public class ContactsNamespace {
         )
     }
 
-/// Deletes a contact identified by its ID or email address. Use this operation to remove the contact from the contacts
-/// resource.
+    /// Deletes a contact identified by its ID or email address. Use this operation to remove the contact from the
+    /// contacts resource.
     public func remove(id: String, requestOptions: RequestOptions? = nil) async throws -> RemoveContactResponseSuccess {
         return try await ContactsMethods.contactsRemove(config: config, id: id, requestOptions: requestOptions)
     }
 }
 
 extension ContactsNamespace {
-/// Lists the segments associated with a contact. Use `contact_id` to select the contact and `after` or `before` to
-/// position results relative to a cursor.
+    /// Lists the segments associated with a contact. Use `contact_id` to select the contact and `after` or `before` to
+    /// position results relative to a cursor.
     public func listSegments(
         contactId: String,
         limit: Int? = nil,
@@ -148,8 +148,8 @@ extension ContactsNamespace {
         )
     }
 
-/// Adds a contact to a segment. Supply the contact’s ID or email address and the segment ID to select the membership to
-/// create.
+    /// Adds a contact to a segment. Supply the contact’s ID or email address and the segment ID to select the
+    /// membership to create.
     public func addSegment(
         contactId: String,
         segmentId: String,
@@ -163,8 +163,8 @@ extension ContactsNamespace {
         )
     }
 
-/// Removes a contact from a segment. Supply the contact’s ID or email address and the segment ID to select the
-/// membership to remove.
+    /// Removes a contact from a segment. Supply the contact’s ID or email address and the segment ID to select the
+    /// membership to remove.
     public func removeSegment(
         contactId: String,
         segmentId: String,
@@ -178,8 +178,8 @@ extension ContactsNamespace {
         )
     }
 
-/// Lists the topics and subscription statuses associated with a contact. Use `contact_id` to select the contact and
-/// `after` or `before` to position results relative to a cursor.
+    /// Lists the topics and subscription statuses associated with a contact. Use `contact_id` to select the contact and
+    /// `after` or `before` to position results relative to a cursor.
     public func listTopics(
         contactId: String,
         limit: Int? = nil,
@@ -197,8 +197,8 @@ extension ContactsNamespace {
         )
     }
 
-/// Updates a contact’s subscriptions to topics. Supply the required `topics` array with each topic ID and its
-/// subscription status.
+    /// Updates a contact’s subscriptions to topics. Supply the required `topics` array with each topic ID and its
+    /// subscription status.
     public func updateTopics(
         contactId: String,
         topics: [UpdateContactTopicsOptionsTopicsItem],

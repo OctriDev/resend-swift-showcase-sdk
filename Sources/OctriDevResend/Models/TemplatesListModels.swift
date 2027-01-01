@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Templates domain models
-
-/// Typed representation of the `TemplateListItem` API schema.
-public struct TemplateListItem: Codable {
+public struct TemplateListItem: Codable, Sendable {
     /// The ID of the template.
     public var id: String?
     /// The name of the template.
@@ -67,8 +64,7 @@ extension TemplateListItem {
     }
 }
 
-/// Typed representation of the `ListTemplatesResponseSuccess` API schema.
-public struct ListTemplatesResponseSuccess: Codable, SdkResource {
+public struct ListTemplatesResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?

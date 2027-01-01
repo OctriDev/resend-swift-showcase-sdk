@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Shared domain models
-
-/// Required object value serialized in the `data[]` wire field.
-public struct ListAttachmentsResponseDataItem: Codable {
+public struct ListAttachmentsResponseDataItem: Codable, Sendable {
     /// The ID of the attachment.
     /// - Example: "660e8400-e29b-41d4-a716-446655440000"
     public var id: String?
@@ -90,8 +87,7 @@ extension ListAttachmentsResponseDataItem {
     }
 }
 
-/// Required object value serialized in the `data[]` wire field.
-public struct ListContactsResponseSuccessDataItem: Codable {
+public struct ListContactsResponseSuccessDataItem: Codable, Sendable {
     /// Unique identifier for the contact.
     /// - Example: "e169aa45-1ecf-4183-9955-b1499d5701d3"
     public var id: String?
@@ -148,8 +144,7 @@ extension ListContactsResponseSuccessDataItem {
     }
 }
 
-/// Typed representation of the `Attachment` API schema.
-public struct Attachment: Codable {
+public struct Attachment: Codable, Sendable {
     /// Content of an attached file.
     public var content: Data?
     /// Name of attached file.
@@ -195,8 +190,7 @@ extension Attachment {
     }
 }
 
-/// Typed representation of the `ListAttachmentsResponse` API schema.
-public struct ListAttachmentsResponse: Codable, SdkResource {
+public struct ListAttachmentsResponse: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?
@@ -228,8 +222,7 @@ extension ListAttachmentsResponse {
     }
 }
 
-/// Typed representation of the `ListContactsResponseSuccess` API schema.
-public struct ListContactsResponseSuccess: Codable, SdkResource {
+public struct ListContactsResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?
@@ -261,8 +254,7 @@ extension ListContactsResponseSuccess {
     }
 }
 
-/// Typed representation of the `RetrievedAttachment` API schema.
-public struct RetrievedAttachment: Codable, SdkResource {
+public struct RetrievedAttachment: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "attachment"
     public var object: String?

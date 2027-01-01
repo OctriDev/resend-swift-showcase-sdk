@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Broadcasts domain models
-
-/// Typed representation of the `ListBroadcastsResponseSuccess` API schema.
-public struct ListBroadcastsResponseSuccess: Codable, SdkResource {
+public struct ListBroadcastsResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?
@@ -38,8 +35,7 @@ extension ListBroadcastsResponseSuccess {
     }
 }
 
-/// Required object value serialized in the `data[]` wire field.
-public struct ListBroadcastsResponseSuccessDataItem: Codable {
+public struct ListBroadcastsResponseSuccessDataItem: Codable, Sendable {
     /// Unique identifier for the broadcast.
     /// - Example: "e169aa45-1ecf-4183-9955-b1499d5701d3"
     public var id: String?

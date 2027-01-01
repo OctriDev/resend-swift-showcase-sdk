@@ -3,16 +3,12 @@
 
 import Foundation
 
-// Suppression domain models
-
-/// Typed representation of the `SuppressionAddedEvent` API schema.
-public struct SuppressionAddedEvent: Codable {
+public struct SuppressionAddedEvent: Codable, Sendable {
     /// The event type.
     public var type: SuppressionAddedEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required object value serialized in the `data` wire field.
     public var data: SuppressionEventData
 
     enum CodingKeys: String, CodingKey {
@@ -41,8 +37,7 @@ extension SuppressionAddedEvent {
     }
 }
 
-/// Typed representation of the `SuppressionEventData` API schema.
-public struct SuppressionEventData: Codable {
+public struct SuppressionEventData: Codable, Sendable {
     /// Unique identifier for the suppression.
     public var id: String
     /// Email address that is suppressed.
@@ -92,14 +87,12 @@ extension SuppressionEventData {
     }
 }
 
-/// Typed representation of the `SuppressionRemovedEvent` API schema.
-public struct SuppressionRemovedEvent: Codable {
+public struct SuppressionRemovedEvent: Codable, Sendable {
     /// The event type.
     public var type: SuppressionRemovedEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required object value serialized in the `data` wire field.
     public var data: SuppressionEventData
 
     enum CodingKeys: String, CodingKey {
@@ -140,7 +133,7 @@ public struct SuppressionEventDataOrigin: SdkOpenEnum {
 }
 
 /// The event type.
-public enum SuppressionAddedEventType: String, CaseIterable, Codable {
+public enum SuppressionAddedEventType: String, CaseIterable, Codable, Sendable {
     case suppressionAdded = "suppression.added"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -158,7 +151,7 @@ public enum SuppressionAddedEventType: String, CaseIterable, Codable {
 }
 
 /// The event type.
-public enum SuppressionRemovedEventType: String, CaseIterable, Codable {
+public enum SuppressionRemovedEventType: String, CaseIterable, Codable, Sendable {
     case suppressionRemoved = "suppression.removed"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Broadcasts domain models
-
-/// Typed representation of the `SendBroadcastResponseSuccess` API schema.
-public struct SendBroadcastResponseSuccess: Codable, SdkResource {
+public struct SendBroadcastResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the broadcast.
     /// - Example: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
     public var id: String?
@@ -28,8 +25,7 @@ extension SendBroadcastResponseSuccess {
     }
 }
 
-/// Typed representation of the `SendBroadcastOptions` API schema.
-public struct SendBroadcastOptions: Codable {
+public struct SendBroadcastOptions: Codable, Sendable {
     /// Schedule email to be sent later. The date should be in ISO 8601 format.
     public var scheduledAt: String?
 

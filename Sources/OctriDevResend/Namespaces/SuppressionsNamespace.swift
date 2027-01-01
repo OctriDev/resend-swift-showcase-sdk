@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class SuppressionsNamespace {
+public final class SuppressionsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a suppression for an email address. Supply the required `email` value to add that address to the suppression
-/// list.
+    /// Creates a suppression for an email address. Supply the required `email` value to add that address to the
+    /// suppression list.
     public func add(
         email: String,
         requestOptions: RequestOptions? = nil
@@ -26,8 +26,8 @@ public class SuppressionsNamespace {
         )
     }
 
-/// Lists suppressions, with an optional filter for their origin. Use `after` or `before` to navigate results and
-/// `limit` to control the number of suppressions returned per request.
+    /// Lists suppressions, with an optional filter for their origin. Use `after` or `before` to navigate results and
+    /// `limit` to control the number of suppressions returned per request.
     public func list(
         origin: SuppressionsListOrigin? = nil,
         limit: Int? = nil,
@@ -45,8 +45,8 @@ public class SuppressionsNamespace {
         )
     }
 
-/// Adds multiple email addresses to the suppression list in one request. Supply an `emails` array containing between 1
-/// and 100 addresses.
+    /// Adds multiple email addresses to the suppression list in one request. Supply an `emails` array containing
+    /// between 1 and 100 addresses.
     public func batchAdd(
         emails: [String],
         requestOptions: RequestOptions? = nil
@@ -58,8 +58,8 @@ public class SuppressionsNamespace {
         )
     }
 
-/// Removes multiple suppressions from the suppression list in one request. Provide either an `emails` array or an `ids`
-/// array, but not both, with between 1 and 100 values in the selected array.
+    /// Removes multiple suppressions from the suppression list in one request. Provide either an `emails` array or an
+    /// `ids` array, but not both, with between 1 and 100 values in the selected array.
     public func batchRemove(
         emails: [String]? = nil,
         ids: [String]? = nil,
@@ -73,8 +73,8 @@ public class SuppressionsNamespace {
         )
     }
 
-/// Retrieves a single suppression by its identifier or email address. Use `suppression` to look up the matching
-/// suppression record.
+    /// Retrieves a single suppression by its identifier or email address. Use `suppression` to look up the matching
+    /// suppression record.
     public func get(
         suppression: String,
         requestOptions: RequestOptions? = nil
@@ -86,8 +86,8 @@ public class SuppressionsNamespace {
         )
     }
 
-/// Deletes a single suppression by its identifier or email address. Use `suppression` to select the suppression to
-/// remove.
+    /// Deletes a single suppression by its identifier or email address. Use `suppression` to select the suppression to
+    /// remove.
     public func remove(
         suppression: String,
         requestOptions: RequestOptions? = nil

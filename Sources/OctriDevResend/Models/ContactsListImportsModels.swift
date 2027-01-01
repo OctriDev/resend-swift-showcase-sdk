@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Contacts domain models
-
-/// Typed representation of the `ListContactImportsResponseSuccess` API schema.
-public struct ListContactImportsResponseSuccess: Codable, SdkResource {
+public struct ListContactImportsResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?

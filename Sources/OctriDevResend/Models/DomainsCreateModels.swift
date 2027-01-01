@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Domains domain models
-
-/// Typed representation of the `CreateDomainResponse` API schema.
-public struct CreateDomainResponse: Codable, SdkResource {
+public struct CreateDomainResponse: Codable, Sendable, SdkResource {
     /// The ID of the domain.
     public var id: String?
     /// The name of the domain.
@@ -18,7 +15,6 @@ public struct CreateDomainResponse: Codable, SdkResource {
     public var status: CreateDomainResponseStatus?
     /// Configure the domain capabilities for sending and receiving emails. At least one capability must be enabled.
     public var capabilities: DomainCapabilities?
-    /// Optional array value serialized in the `records` wire field.
     public var records: [DomainRecord]?
     /// The region where the domain is hosted.
     public var region: String?
@@ -84,8 +80,7 @@ extension CreateDomainResponse {
     }
 }
 
-/// Typed representation of the `CreateDomainRequest` API schema.
-public struct CreateDomainRequest: Codable {
+public struct CreateDomainRequest: Codable, Sendable {
     /// The name of the domain you want to create.
     public var name: String
     /// The region where emails will be sent from. Possible values are us-east-1 | eu-west-1 | sa-east-1 |

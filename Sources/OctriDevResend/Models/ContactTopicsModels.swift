@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ContactTopics domain models
-
-/// Typed representation of the `ContactTopicsEventData` API schema.
-public struct ContactTopicsEventData: Codable {
+public struct ContactTopicsEventData: Codable, Sendable {
     /// Contact's email address.
     public var email: String
     /// Topics whose subscription changed in this update.
@@ -31,14 +28,12 @@ extension ContactTopicsEventData {
     }
 }
 
-/// Typed representation of the `ContactTopicsUpdatedEvent` API schema.
-public struct ContactTopicsUpdatedEvent: Codable {
+public struct ContactTopicsUpdatedEvent: Codable, Sendable {
     /// The event type.
     public var type: ContactTopicsUpdatedEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required object value serialized in the `data` wire field.
     public var data: ContactTopicsEventData
 
     enum CodingKeys: String, CodingKey {
@@ -67,8 +62,7 @@ extension ContactTopicsUpdatedEvent {
     }
 }
 
-/// Required object value serialized in the `topics[]` wire field.
-public struct ContactTopicsEventDataTopicsItem: Codable {
+public struct ContactTopicsEventDataTopicsItem: Codable, Sendable {
     /// Unique identifier for the topic.
     public var id: String
     /// The new subscription status for this topic.
@@ -94,7 +88,7 @@ extension ContactTopicsEventDataTopicsItem {
 }
 
 /// The event type.
-public enum ContactTopicsUpdatedEventType: String, CaseIterable, Codable {
+public enum ContactTopicsUpdatedEventType: String, CaseIterable, Codable, Sendable {
     case contactTopicsUpdated = "contact.topics.updated"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

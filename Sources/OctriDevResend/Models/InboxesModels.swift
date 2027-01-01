@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Inboxes domain models
-
-/// Typed representation of the `SearchInboxThreadsResponseSuccess` API schema.
-public struct SearchInboxThreadsResponseSuccess: Codable, SdkResource {
+public struct SearchInboxThreadsResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String

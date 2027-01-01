@@ -3,16 +3,12 @@
 
 import Foundation
 
-// EmailClickedEvent domain models
-
-/// Typed representation of the `EmailClickedEvent` API schema.
-public struct EmailClickedEvent: Codable {
+public struct EmailClickedEvent: Codable, Sendable {
     /// The event type.
     public var type: EmailClickedEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required API value serialized in the `data` wire field.
     public var data: EmailClickedEventData
 
     enum CodingKeys: String, CodingKey {
@@ -41,8 +37,7 @@ extension EmailClickedEvent {
     }
 }
 
-/// Typed representation of the `EmailClickedEventData` API schema.
-public struct EmailClickedEventData: Codable {
+public struct EmailClickedEventData: Codable, Sendable {
     /// Unique identifier for the email.
     public var emailId: String
     /// Timestamp when the email was created.
@@ -54,7 +49,6 @@ public struct EmailClickedEventData: Codable {
     public var to: [String]
     /// Email subject line.
     public var subject: String
-    /// Required object value serialized in the `click` wire field.
     public var click: WebhookEventClick
     /// Unique identifier for the broadcast campaign, if applicable.
     public var broadcastId: String?
@@ -122,7 +116,7 @@ extension EmailClickedEventData {
 }
 
 /// The event type.
-public enum EmailClickedEventType: String, CaseIterable, Codable {
+public enum EmailClickedEventType: String, CaseIterable, Codable, Sendable {
     case emailClicked = "email.clicked"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

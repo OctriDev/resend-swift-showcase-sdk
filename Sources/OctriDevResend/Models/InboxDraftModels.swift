@@ -3,10 +3,7 @@
 
 import Foundation
 
-// InboxDraft domain models
-
-/// Typed representation of the `InboxDraftCreatedEvent` API schema.
-public struct InboxDraftCreatedEvent: Codable {
+public struct InboxDraftCreatedEvent: Codable, Sendable {
     /// The event type.
     public var type: InboxDraftCreatedEventType
     /// Timestamp when the event was emitted.
@@ -41,8 +38,7 @@ extension InboxDraftCreatedEvent {
     }
 }
 
-/// Typed representation of the `InboxDraftUpdatedEvent` API schema.
-public struct InboxDraftUpdatedEvent: Codable {
+public struct InboxDraftUpdatedEvent: Codable, Sendable {
     /// The event type.
     public var type: InboxDraftUpdatedEventType
     /// Timestamp when the event was emitted.
@@ -78,7 +74,7 @@ extension InboxDraftUpdatedEvent {
 }
 
 /// The data of an `inbox.draft.sent` event.
-public struct InboxDraftSentEventData: Codable {
+public struct InboxDraftSentEventData: Codable, Sendable {
     /// What made the change.
     /// - Example: "dashboard"
     public var source: InboxEventSource
@@ -158,7 +154,7 @@ extension InboxDraftSentEventData {
 }
 
 /// The data of an `inbox.draft.created`, `inbox.draft.updated` or `inbox.draft.deleted` event.
-public struct InboxDraftEventData: Codable {
+public struct InboxDraftEventData: Codable, Sendable {
     /// What made the change.
     /// - Example: "dashboard"
     public var source: InboxEventSource
@@ -225,8 +221,7 @@ extension InboxDraftEventData {
     }
 }
 
-/// Typed representation of the `InboxDraftSentEvent` API schema.
-public struct InboxDraftSentEvent: Codable {
+public struct InboxDraftSentEvent: Codable, Sendable {
     /// The event type.
     public var type: InboxDraftSentEventType
     /// Timestamp when the event was emitted.
@@ -261,8 +256,7 @@ extension InboxDraftSentEvent {
     }
 }
 
-/// Typed representation of the `InboxDraftDeletedEvent` API schema.
-public struct InboxDraftDeletedEvent: Codable {
+public struct InboxDraftDeletedEvent: Codable, Sendable {
     /// The event type.
     public var type: InboxDraftDeletedEventType
     /// Timestamp when the event was emitted.
@@ -298,7 +292,7 @@ extension InboxDraftDeletedEvent {
 }
 
 /// The event type.
-public enum InboxDraftSentEventType: String, CaseIterable, Codable {
+public enum InboxDraftSentEventType: String, CaseIterable, Codable, Sendable {
     case inboxDraftSent = "inbox.draft.sent"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -316,7 +310,7 @@ public enum InboxDraftSentEventType: String, CaseIterable, Codable {
 }
 
 /// The event type.
-public enum InboxDraftUpdatedEventType: String, CaseIterable, Codable {
+public enum InboxDraftUpdatedEventType: String, CaseIterable, Codable, Sendable {
     case inboxDraftUpdated = "inbox.draft.updated"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -334,7 +328,7 @@ public enum InboxDraftUpdatedEventType: String, CaseIterable, Codable {
 }
 
 /// The event type.
-public enum InboxDraftDeletedEventType: String, CaseIterable, Codable {
+public enum InboxDraftDeletedEventType: String, CaseIterable, Codable, Sendable {
     case inboxDraftDeleted = "inbox.draft.deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -352,7 +346,7 @@ public enum InboxDraftDeletedEventType: String, CaseIterable, Codable {
 }
 
 /// The event type.
-public enum InboxDraftCreatedEventType: String, CaseIterable, Codable {
+public enum InboxDraftCreatedEventType: String, CaseIterable, Codable, Sendable {
     case inboxDraftCreated = "inbox.draft.created"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

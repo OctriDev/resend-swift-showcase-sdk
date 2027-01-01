@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Templates domain models
-
-/// Typed representation of the `CreateTemplateRequest` API schema.
-public struct CreateTemplateRequest: Codable {
+public struct CreateTemplateRequest: Codable, Sendable {
     /// The name of the template.
     public var name: String
     /// The HTML version of the template.
@@ -21,7 +18,6 @@ public struct CreateTemplateRequest: Codable {
     public var replyTo: [String]?
     /// The plain text version of the template.
     public var text: String?
-    /// Optional array value serialized in the `variables` wire field.
     public var variables: [TemplateVariableInput]?
 
     enum CodingKeys: String, CodingKey {
@@ -70,8 +66,7 @@ extension CreateTemplateRequest {
     }
 }
 
-/// Typed representation of the `CreateTemplateResponseSuccess` API schema.
-public struct CreateTemplateResponseSuccess: Codable, SdkResource {
+public struct CreateTemplateResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the template.
     public var id: String?
     /// The object type of the response.

@@ -7,31 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class Resend {
-    var config: ClientConfig
-    public internal(set) lazy var emails: EmailsNamespace = EmailsNamespace(config: config)
-    public internal(set) lazy var receivingEmails: ReceivingEmailsNamespace = ReceivingEmailsNamespace(config: config)
-    public internal(set) lazy var domains: DomainsNamespace = DomainsNamespace(config: config)
-    public internal(set) lazy var apiKeys: ApiKeysNamespace = ApiKeysNamespace(config: config)
-    public internal(set) lazy var oauth: OauthNamespace = OauthNamespace(config: config)
-    public internal(set) lazy var templates: TemplatesNamespace = TemplatesNamespace(config: config)
-    public internal(set) lazy var audiences: AudiencesNamespace = AudiencesNamespace(config: config)
-    public internal(set) lazy var contacts: ContactsNamespace = ContactsNamespace(config: config)
-    public internal(set) lazy var broadcasts: BroadcastsNamespace = BroadcastsNamespace(config: config)
-    public internal(set) lazy var webhooks: WebhooksNamespace = WebhooksNamespace(config: config)
-    public internal(set) lazy var segments: SegmentsNamespace = SegmentsNamespace(config: config)
-    public internal(set) lazy var topics: TopicsNamespace = TopicsNamespace(config: config)
-    public internal(set) lazy var contactProperties: ContactPropertiesNamespace =
-        ContactPropertiesNamespace(config: config)
-    public internal(set) lazy var logs: LogsNamespace = LogsNamespace(config: config)
-    public internal(set) lazy var automations: AutomationsNamespace = AutomationsNamespace(config: config)
-    public internal(set) lazy var events: EventsNamespace = EventsNamespace(config: config)
-    public internal(set) lazy var suppressions: SuppressionsNamespace = SuppressionsNamespace(config: config)
-    public internal(set) lazy var usage: UsageNamespace = UsageNamespace(config: config)
-    public internal(set) lazy var inboxes: InboxesNamespace = InboxesNamespace(config: config)
+public final class Resend: Sendable {
+    private let sdkSettings: SdkLocked<ClientConfig>
+    var config: ClientConfig { sdkSettings.value }
+
     public init(config: ClientConfig) {
-        self.config = config
-        sdkRebuildNamespaces()
+        sdkSettings = SdkLocked(config)
     }
 
     /// Turns SDK logging on and configures it. Logging is OFF by default — this
@@ -41,43 +22,26 @@ public class Resend {
     /// sent. Pass `LoggingConfig(enabled: false)` to turn logging back off.
     @discardableResult
     public func setLoggingConfig(_ logging: LoggingConfig? = nil) -> LoggingConfig {
-        var current = config.logging ?? LoggingConfig()
-        if let overrides = logging {
-            if let endpoint = overrides.endpoint { current.endpoint = endpoint }
-            if let apiKey = overrides.apiKey { current.apiKey = apiKey }
-            if let environment = overrides.environment { current.environment = environment }
-            if let release = overrides.release { current.release = release }
-            if let user = overrides.user { current.user = user }
-            if let tags = overrides.tags { current.tags = tags }
-            current.filterPii = overrides.filterPii
-        }
-        // Opting in IS the point of this call, so enabled flips to true unless the
-        // caller explicitly said false — which makes this the off switch too.
-        current.enabled = logging?.enabled ?? true
-        config.logging = current
-        sdkRebuildNamespaces()
-        return current
+        sdkSettings.update { $0.changeLogging(logging) }
     }
 
-    private func sdkRebuildNamespaces() {
-        self.emails = EmailsNamespace(config: self.config)
-        self.receivingEmails = ReceivingEmailsNamespace(config: self.config)
-        self.domains = DomainsNamespace(config: self.config)
-        self.apiKeys = ApiKeysNamespace(config: self.config)
-        self.oauth = OauthNamespace(config: self.config)
-        self.templates = TemplatesNamespace(config: self.config)
-        self.audiences = AudiencesNamespace(config: self.config)
-        self.contacts = ContactsNamespace(config: self.config)
-        self.broadcasts = BroadcastsNamespace(config: self.config)
-        self.webhooks = WebhooksNamespace(config: self.config)
-        self.segments = SegmentsNamespace(config: self.config)
-        self.topics = TopicsNamespace(config: self.config)
-        self.contactProperties = ContactPropertiesNamespace(config: self.config)
-        self.logs = LogsNamespace(config: self.config)
-        self.automations = AutomationsNamespace(config: self.config)
-        self.events = EventsNamespace(config: self.config)
-        self.suppressions = SuppressionsNamespace(config: self.config)
-        self.usage = UsageNamespace(config: self.config)
-        self.inboxes = InboxesNamespace(config: self.config)
-    }
+    public var emails: EmailsNamespace { EmailsNamespace(config: config) }
+    public var receivingEmails: ReceivingEmailsNamespace { ReceivingEmailsNamespace(config: config) }
+    public var domains: DomainsNamespace { DomainsNamespace(config: config) }
+    public var apiKeys: ApiKeysNamespace { ApiKeysNamespace(config: config) }
+    public var oauth: OauthNamespace { OauthNamespace(config: config) }
+    public var templates: TemplatesNamespace { TemplatesNamespace(config: config) }
+    public var audiences: AudiencesNamespace { AudiencesNamespace(config: config) }
+    public var contacts: ContactsNamespace { ContactsNamespace(config: config) }
+    public var broadcasts: BroadcastsNamespace { BroadcastsNamespace(config: config) }
+    public var webhooks: WebhooksNamespace { WebhooksNamespace(config: config) }
+    public var segments: SegmentsNamespace { SegmentsNamespace(config: config) }
+    public var topics: TopicsNamespace { TopicsNamespace(config: config) }
+    public var contactProperties: ContactPropertiesNamespace { ContactPropertiesNamespace(config: config) }
+    public var logs: LogsNamespace { LogsNamespace(config: config) }
+    public var automations: AutomationsNamespace { AutomationsNamespace(config: config) }
+    public var events: EventsNamespace { EventsNamespace(config: config) }
+    public var suppressions: SuppressionsNamespace { SuppressionsNamespace(config: config) }
+    public var usage: UsageNamespace { UsageNamespace(config: config) }
+    public var inboxes: InboxesNamespace { InboxesNamespace(config: config) }
 }

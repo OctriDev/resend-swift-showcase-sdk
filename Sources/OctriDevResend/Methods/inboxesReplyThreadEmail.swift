@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension InboxesMethods {
-    public struct InboxesReplyThreadEmailOptions: Codable {
+    public struct InboxesReplyThreadEmailOptions: Codable, Sendable {
         public var inboxId: String
         public var threadId: String
         public var emailId: String

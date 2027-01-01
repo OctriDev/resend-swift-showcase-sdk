@@ -3,10 +3,7 @@
 
 import Foundation
 
-// InboxesInbox domain models
-
-/// Typed representation of the `InboxLabel` API schema.
-public struct InboxLabel: Codable {
+public struct InboxLabel: Codable, Sendable {
     /// The ID of the label.
     /// - Example: "7f9c1d2e-4a6b-4c3d-8e15-9b0a7c6d5e34"
     public var id: String

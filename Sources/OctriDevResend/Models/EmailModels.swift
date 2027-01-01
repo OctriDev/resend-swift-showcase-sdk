@@ -3,16 +3,12 @@
 
 import Foundation
 
-// Email domain models
-
-/// Typed representation of the `EmailScheduledEvent` API schema.
-public struct EmailScheduledEvent: Codable {
+public struct EmailScheduledEvent: Codable, Sendable {
     /// The event type.
     public var type: EmailScheduledEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required object value serialized in the `data` wire field.
     public var data: OutboundEmailEventData
 
     enum CodingKeys: String, CodingKey {
@@ -41,14 +37,12 @@ extension EmailScheduledEvent {
     }
 }
 
-/// Typed representation of the `EmailOpenedEvent` API schema.
-public struct EmailOpenedEvent: Codable {
+public struct EmailOpenedEvent: Codable, Sendable {
     /// The event type.
     public var type: EmailOpenedEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required object value serialized in the `data` wire field.
     public var data: OutboundEmailEventData
 
     enum CodingKeys: String, CodingKey {
@@ -77,14 +71,12 @@ extension EmailOpenedEvent {
     }
 }
 
-/// Typed representation of the `EmailComplainedEvent` API schema.
-public struct EmailComplainedEvent: Codable {
+public struct EmailComplainedEvent: Codable, Sendable {
     /// The event type.
     public var type: EmailComplainedEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required object value serialized in the `data` wire field.
     public var data: OutboundEmailEventData
 
     enum CodingKeys: String, CodingKey {
@@ -113,14 +105,12 @@ extension EmailComplainedEvent {
     }
 }
 
-/// Typed representation of the `EmailSentEvent` API schema.
-public struct EmailSentEvent: Codable {
+public struct EmailSentEvent: Codable, Sendable {
     /// The event type.
     public var type: EmailSentEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required object value serialized in the `data` wire field.
     public var data: OutboundEmailEventData
 
     enum CodingKeys: String, CodingKey {
@@ -149,14 +139,12 @@ extension EmailSentEvent {
     }
 }
 
-/// Typed representation of the `EmailDeliveryDelayedEvent` API schema.
-public struct EmailDeliveryDelayedEvent: Codable {
+public struct EmailDeliveryDelayedEvent: Codable, Sendable {
     /// The event type.
     public var type: EmailDeliveryDelayedEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required object value serialized in the `data` wire field.
     public var data: OutboundEmailEventData
 
     enum CodingKeys: String, CodingKey {
@@ -185,14 +173,12 @@ extension EmailDeliveryDelayedEvent {
     }
 }
 
-/// Typed representation of the `EmailDeliveredEvent` API schema.
-public struct EmailDeliveredEvent: Codable {
+public struct EmailDeliveredEvent: Codable, Sendable {
     /// The event type.
     public var type: EmailDeliveredEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required object value serialized in the `data` wire field.
     public var data: OutboundEmailEventData
 
     enum CodingKeys: String, CodingKey {
@@ -222,7 +208,7 @@ extension EmailDeliveredEvent {
 }
 
 /// The event type.
-public enum EmailOpenedEventType: String, CaseIterable, Codable {
+public enum EmailOpenedEventType: String, CaseIterable, Codable, Sendable {
     case emailOpened = "email.opened"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -240,7 +226,7 @@ public enum EmailOpenedEventType: String, CaseIterable, Codable {
 }
 
 /// The event type.
-public enum EmailScheduledEventType: String, CaseIterable, Codable {
+public enum EmailScheduledEventType: String, CaseIterable, Codable, Sendable {
     case emailScheduled = "email.scheduled"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -258,7 +244,7 @@ public enum EmailScheduledEventType: String, CaseIterable, Codable {
 }
 
 /// The event type.
-public enum EmailDeliveredEventType: String, CaseIterable, Codable {
+public enum EmailDeliveredEventType: String, CaseIterable, Codable, Sendable {
     case emailDelivered = "email.delivered"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -276,7 +262,7 @@ public enum EmailDeliveredEventType: String, CaseIterable, Codable {
 }
 
 /// The event type.
-public enum EmailComplainedEventType: String, CaseIterable, Codable {
+public enum EmailComplainedEventType: String, CaseIterable, Codable, Sendable {
     case emailComplained = "email.complained"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -294,7 +280,7 @@ public enum EmailComplainedEventType: String, CaseIterable, Codable {
 }
 
 /// The event type.
-public enum EmailSentEventType: String, CaseIterable, Codable {
+public enum EmailSentEventType: String, CaseIterable, Codable, Sendable {
     case emailSent = "email.sent"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -312,7 +298,7 @@ public enum EmailSentEventType: String, CaseIterable, Codable {
 }
 
 /// The event type.
-public enum EmailDeliveryDelayedEventType: String, CaseIterable, Codable {
+public enum EmailDeliveryDelayedEventType: String, CaseIterable, Codable, Sendable {
     case emailDeliveryDelayed = "email.delivery_delayed"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

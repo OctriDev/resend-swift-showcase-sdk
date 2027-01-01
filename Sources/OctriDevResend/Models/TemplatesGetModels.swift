@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Templates domain models
-
-/// Typed representation of the `TemplateVariable` API schema.
-public struct TemplateVariable: Codable {
+public struct TemplateVariable: Codable, Sendable {
     /// The key of the variable.
     public var key: String
     /// The type of the variable.
@@ -60,8 +57,7 @@ extension TemplateVariable {
     }
 }
 
-/// Typed representation of the `Template` API schema.
-public struct Template: Codable, SdkResource {
+public struct Template: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "template"
     public var object: String?
@@ -83,7 +79,6 @@ public struct Template: Codable, SdkResource {
     public var html: String?
     /// The plain text version of the template.
     public var text: String?
-    /// Optional array value serialized in the `variables` wire field.
     public var variables: [TemplateVariable]?
     /// Timestamp indicating when the template was created.
     /// - Example: "2023-10-06 23:47:56.678+00"
@@ -178,7 +173,7 @@ extension Template {
     }
 }
 
-public indirect enum TemplateVariableFallbackValue {
+public indirect enum TemplateVariableFallbackValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
     case boolValue(Bool)

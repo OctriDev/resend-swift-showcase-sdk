@@ -10,7 +10,7 @@ import Foundation
 public enum EmailsMethods {}
 
 extension EmailsMethods {
-    public struct EmailsSendOptions: Codable {
+    public struct EmailsSendOptions: Codable, Sendable {
         public var from: String
         public var to: SendEmailRequestTo
         public var subject: String
@@ -87,9 +87,6 @@ extension EmailsMethods {
     ///   - headers: Custom headers to add to the email.
     ///   - scheduledAt: Schedule email to be sent later. The date should be in ISO
     ///     8601 format.
-    ///   - attachments: Optional array value serialized in the `attachments` wire
-    ///     field.
-    ///   - tags: Optional array value serialized in the `tags` wire field.
     ///   - topicId: The topic ID to scope the email to. If the recipient is a contact
     ///     and opted-in to the topic, the email is sent. If opted-out, the email is not
     ///     sent. If the recipient is not a contact, the email is sent if the topic's

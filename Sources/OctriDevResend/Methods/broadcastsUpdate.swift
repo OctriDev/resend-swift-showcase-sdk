@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension BroadcastsMethods {
-    public struct BroadcastsUpdateOptions: Codable {
+    public struct BroadcastsUpdateOptions: Codable, Sendable {
         public var id: String
         public var name: String?
         public var audienceId: String?

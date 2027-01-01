@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Domains domain models
-
-/// Typed representation of the `DeleteDomainResponse` API schema.
-public struct DeleteDomainResponse: Codable, SdkResource {
+public struct DeleteDomainResponse: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "domain"
     public var object: String?

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// InboxesCreate domain models
-
-/// Typed representation of the `CreateInboxLabelResponseSuccess` API schema.
-public struct CreateInboxLabelResponseSuccess: Codable, SdkResource {
+public struct CreateInboxLabelResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "inbox_label"
     public var object: String
@@ -36,7 +33,7 @@ extension CreateInboxLabelResponseSuccess {
     }
 }
 
-public indirect enum CreateInboxDraftOptionsTo {
+public indirect enum CreateInboxDraftOptionsTo: Sendable {
     case stringValue(String)
     case stringList([String])
 }
@@ -76,7 +73,7 @@ extension CreateInboxDraftOptionsTo: ExpressibleByArrayLiteral {
 /// At least one of `to`, `cc`, `bcc`, `subject`, `text`, `html` or `attachments` must be non-empty. The combined
 /// recipients of `to`, `cc` and `bcc` cannot exceed 50. `thread_id` and `reply_to_email_id` must be sent together
 /// or not at all.
-public struct CreateInboxDraftOptions: Codable {
+public struct CreateInboxDraftOptions: Codable, Sendable {
     /// The recipients. For multiple addresses, send an array of strings. Each value can include a friendly name,
     /// for example `Ada Lovelace <ada@example.org>`. Each address is `email@example.com` or `Name
     /// <email@example.com>`. An address that is not valid returns a 422.
@@ -125,7 +122,7 @@ public struct CreateInboxDraftOptions: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case to
         case cc
         case bcc
@@ -209,8 +206,7 @@ extension CreateInboxDraftOptions {
     }
 }
 
-/// Typed representation of the `CreateInboxDraftResponseSuccess` API schema.
-public struct CreateInboxDraftResponseSuccess: Codable, SdkResource {
+public struct CreateInboxDraftResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "inbox_draft"
     public var object: String
@@ -240,7 +236,7 @@ extension CreateInboxDraftResponseSuccess {
     }
 }
 
-public indirect enum CreateInboxDraftOptionsCc {
+public indirect enum CreateInboxDraftOptionsCc: Sendable {
     case stringValue(String)
     case stringList([String])
 }
@@ -277,8 +273,7 @@ extension CreateInboxDraftOptionsCc: ExpressibleByArrayLiteral {
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-/// Typed representation of the `CreateInboxResponseSuccess` API schema.
-public struct CreateInboxResponseSuccess: Codable, SdkResource {
+public struct CreateInboxResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "inbox"
     public var object: String
@@ -308,8 +303,7 @@ extension CreateInboxResponseSuccess {
     }
 }
 
-/// Typed representation of the `CreateInboxLabelOptions` API schema.
-public struct CreateInboxLabelOptions: Codable {
+public struct CreateInboxLabelOptions: Codable, Sendable {
     /// The name of the label. Max 64 characters. Leading and trailing whitespace is trimmed. Must not match another
     /// label on the inbox, compared without case.
     /// - Example: "Urgent"
@@ -346,7 +340,7 @@ extension CreateInboxLabelOptions {
     }
 }
 
-public indirect enum CreateInboxDraftOptionsBcc {
+public indirect enum CreateInboxDraftOptionsBcc: Sendable {
     case stringValue(String)
     case stringList([String])
 }
@@ -383,8 +377,7 @@ extension CreateInboxDraftOptionsBcc: ExpressibleByArrayLiteral {
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-/// Typed representation of the `CreateInboxOptions` API schema.
-public struct CreateInboxOptions: Codable {
+public struct CreateInboxOptions: Codable, Sendable {
     /// The inbox email address on one of your domains. The API trims and lowercases it. The part before the `@` is
     /// at most 64 characters and contains only letters, numbers, and `. _ % + -`. It cannot start or end with a dot
     /// or contain two dots in a row.

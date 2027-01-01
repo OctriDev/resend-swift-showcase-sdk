@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Emails domain models
-
-/// Typed representation of the `CreateBatchEmailsResponse` API schema.
-public struct CreateBatchEmailsResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `data` wire field.
+public struct CreateBatchEmailsResponse: Codable, Sendable, SdkResource {
     public var data: [CreateBatchEmailsResponseDataItem]?
     public var sdkResource = SdkResourceContext()
 
@@ -27,8 +23,7 @@ extension CreateBatchEmailsResponse {
     }
 }
 
-/// Required object value serialized in the `data[]` wire field.
-public struct CreateBatchEmailsResponseDataItem: Codable {
+public struct CreateBatchEmailsResponseDataItem: Codable, Sendable {
     /// The ID of the sent email.
     public var id: String?
 

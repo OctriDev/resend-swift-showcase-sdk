@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Emails domain models
-
-/// Typed representation of the `SendEmailResponse` API schema.
-public struct SendEmailResponse: Codable, SdkResource {
+public struct SendEmailResponse: Codable, Sendable, SdkResource {
     /// The ID of the sent email.
     public var id: String?
     public var sdkResource = SdkResourceContext()

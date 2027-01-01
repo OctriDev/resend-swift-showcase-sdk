@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension InboxesNamespace {
-/// Lists the labels attached to an inbox, ordered from oldest to newest. Use this endpoint to retrieve the inbox’s
-/// labels; the complete list is returned without pagination.
+    /// Lists the labels attached to an inbox, ordered from oldest to newest. Use this endpoint to retrieve the inbox’s
+    /// labels; the complete list is returned without pagination.
     ///
     /// Returns every label on the inbox, oldest first. The list is not paginated.
     public func listLabels(
@@ -23,8 +23,8 @@ extension InboxesNamespace {
         )
     }
 
-/// Creates a named, colored label on an inbox. Supply a `name` between 1 and 64 characters; names are unique per inbox,
-/// without regard to case, and `color` defaults to a random dashboard palette color when omitted.
+    /// Creates a named, colored label on an inbox. Supply a `name` between 1 and 64 characters; names are unique per
+    /// inbox, without regard to case, and `color` defaults to a random dashboard palette color when omitted.
     ///
     /// A label is a named, colored tag that belongs to one inbox. An inbox can have at most 100 labels. Label names are
     /// unique per inbox, compared without case. A duplicate name or a full inbox returns a 422 validation_error.
@@ -43,8 +43,8 @@ extension InboxesNamespace {
         )
     }
 
-/// Updates the name or color of an inbox label. Supply only the fields you want to change; omitted fields keep their
-/// current values, and a new name must remain unique on the inbox without regard to case.
+    /// Updates the name or color of an inbox label. Supply only the fields you want to change; omitted fields keep
+    /// their current values, and a new name must remain unique on the inbox without regard to case.
     ///
     /// Renames or recolors a label. Omitted fields keep their current value. A new name must not match another label on
     /// the inbox, compared without case, or the request returns a 422 validation_error.
@@ -65,8 +65,8 @@ extension InboxesNamespace {
         )
     }
 
-/// Deletes a label from an inbox and removes it from every thread that carries it. Use this endpoint when you want to
-/// remove the label itself as well as its associations with threads.
+    /// Deletes a label from an inbox and removes it from every thread that carries it. Use this endpoint when you want
+    /// to remove the label itself as well as its associations with threads.
     ///
     /// Deletes the label and removes it from every thread that carries it.
     public func removeLabel(

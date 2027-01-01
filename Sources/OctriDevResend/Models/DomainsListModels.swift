@@ -3,16 +3,12 @@
 
 import Foundation
 
-// Domains domain models
-
-/// Typed representation of the `ListDomainsResponse` API schema.
-public struct ListDomainsResponse: Codable, SdkResource {
+public struct ListDomainsResponse: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?
     /// Indicates if there are more results available.
     public var hasMore: Bool?
-    /// Optional array value serialized in the `data` wire field.
     public var data: [ListDomainsItem]?
     public var sdkResource = SdkResourceContext()
 
@@ -38,8 +34,7 @@ extension ListDomainsResponse {
     }
 }
 
-/// Typed representation of the `ListDomainsItem` API schema.
-public struct ListDomainsItem: Codable {
+public struct ListDomainsItem: Codable, Sendable {
     /// The ID of the domain.
     /// - Example: "d91cd9bd-1176-453e-8fc1-35364d380206"
     public var id: String?

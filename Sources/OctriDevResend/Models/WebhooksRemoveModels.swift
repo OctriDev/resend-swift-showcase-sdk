@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Webhooks domain models
-
-/// Typed representation of the `DeleteWebhookResponse` API schema.
-public struct DeleteWebhookResponse: Codable, SdkResource {
+public struct DeleteWebhookResponse: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "webhook"
     public var object: String?

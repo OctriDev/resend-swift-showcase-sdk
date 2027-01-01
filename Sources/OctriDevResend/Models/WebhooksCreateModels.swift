@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Webhooks domain models
-
-/// Typed representation of the `CreateWebhookRequest` API schema.
-public struct CreateWebhookRequest: Codable {
+public struct CreateWebhookRequest: Codable, Sendable {
     /// The URL where webhook events will be sent.
     /// - Example: "https://webhook.example.com/handler"
     public var endpoint: String
@@ -35,8 +32,7 @@ extension CreateWebhookRequest {
     }
 }
 
-/// Typed representation of the `CreateWebhookResponse` API schema.
-public struct CreateWebhookResponse: Codable, SdkResource {
+public struct CreateWebhookResponse: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "webhook"
     public var object: String?

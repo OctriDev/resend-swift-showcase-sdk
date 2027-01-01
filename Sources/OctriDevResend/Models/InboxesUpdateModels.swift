@@ -3,12 +3,10 @@
 
 import Foundation
 
-// InboxesUpdate domain models
-
 /// Send at least one of `to`, `cc`, `bcc`, `subject`, `text`, `html` or `attachments`. Omitted fields are left
 /// unchanged. Setting `text` or `html` replaces the whole body, so the body part you omit becomes `null`. The
 /// merged draft must contain at least one non-empty field, and its combined recipients cannot exceed 50.
-public struct UpdateInboxDraftOptions: Codable {
+public struct UpdateInboxDraftOptions: Codable, Sendable {
     /// The recipients. For multiple addresses, send an array of strings. Each value can include a friendly name.
     /// Pass `null` to clear. Each address is `email@example.com` or `Name <email@example.com>`. An address that is
     /// not valid returns a 422.
@@ -46,7 +44,7 @@ public struct UpdateInboxDraftOptions: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case to
         case cc
         case bcc
@@ -110,7 +108,7 @@ extension UpdateInboxDraftOptions {
     }
 }
 
-public indirect enum UpdateInboxDraftOptionsCc {
+public indirect enum UpdateInboxDraftOptionsCc: Sendable {
     case stringValue(String)
     case stringList([String])
 }
@@ -147,7 +145,7 @@ extension UpdateInboxDraftOptionsCc: ExpressibleByArrayLiteral {
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-public indirect enum UpdateInboxDraftOptionsTo {
+public indirect enum UpdateInboxDraftOptionsTo: Sendable {
     case stringValue(String)
     case stringList([String])
 }
@@ -184,8 +182,7 @@ extension UpdateInboxDraftOptionsTo: ExpressibleByArrayLiteral {
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-/// Typed representation of the `UpdateInboxAgentResponseSuccess` API schema.
-public struct UpdateInboxAgentResponseSuccess: Codable, SdkResource {
+public struct UpdateInboxAgentResponseSuccess: Codable, Sendable, SdkResource {
     /// The object type. Always `inbox_agent`.
     /// - Example: "inbox_agent"
     public var object: String
@@ -215,8 +212,7 @@ extension UpdateInboxAgentResponseSuccess {
     }
 }
 
-/// Typed representation of the `UpdateInboxLabelOptions` API schema.
-public struct UpdateInboxLabelOptions: Codable {
+public struct UpdateInboxLabelOptions: Codable, Sendable {
     /// A new name for the label. Max 64 characters. Leading and trailing whitespace is trimmed. Must not match
     /// another label on the inbox, compared without case.
     /// - Example: "Billing"
@@ -256,8 +252,7 @@ extension UpdateInboxLabelOptions {
     }
 }
 
-/// Typed representation of the `UpdateInboxResponseSuccess` API schema.
-public struct UpdateInboxResponseSuccess: Codable, SdkResource {
+public struct UpdateInboxResponseSuccess: Codable, Sendable, SdkResource {
     /// The object type.
     /// - Example: "inbox"
     public var object: String
@@ -289,7 +284,7 @@ extension UpdateInboxResponseSuccess {
 
 /// At least one of `read`, `folder`, `add_label_ids`, or `remove_label_ids` is required. A label ID cannot be both
 /// added and removed in the same request.
-public struct UpdateInboxThreadOptions: Codable {
+public struct UpdateInboxThreadOptions: Codable, Sendable {
     /// Marks every email in the thread read or unread.
     /// - Example: true
     public var read: Bool?
@@ -349,7 +344,7 @@ extension UpdateInboxThreadOptions {
 
 /// At least one of `instructions`, `tone`, or `enabled_actions` must be provided. Omitted fields keep their current
 /// value.
-public struct UpdateInboxAgentOptions: Codable {
+public struct UpdateInboxAgentOptions: Codable, Sendable {
     /// Instructions the agent follows when it handles the threads of the inbox. Max 4000 characters. Leading and
     /// trailing whitespace is trimmed, and the trimmed value must not be empty. Send null to clear the
     /// instructions.
@@ -372,7 +367,7 @@ public struct UpdateInboxAgentOptions: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case instructions
         case tone
     }
@@ -415,7 +410,7 @@ extension UpdateInboxAgentOptions {
     }
 }
 
-public indirect enum UpdateInboxDraftOptionsBcc {
+public indirect enum UpdateInboxDraftOptionsBcc: Sendable {
     case stringValue(String)
     case stringList([String])
 }
@@ -453,7 +448,7 @@ extension UpdateInboxDraftOptionsBcc: ExpressibleByArrayLiteral {
 }
 
 /// Provide at least one of `name` or `from_name`.
-public struct UpdateInboxOptions: Codable {
+public struct UpdateInboxOptions: Codable, Sendable {
     /// New internal name for the inbox. Recipients do not see it. Between 1 and 64 characters after trimming.
     /// - Example: "Customer Support"
     public var name: String?
@@ -494,8 +489,7 @@ extension UpdateInboxOptions {
     }
 }
 
-/// Typed representation of the `UpdateInboxLabelResponseSuccess` API schema.
-public struct UpdateInboxLabelResponseSuccess: Codable, SdkResource {
+public struct UpdateInboxLabelResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "inbox_label"
     public var object: String
@@ -537,7 +531,6 @@ public struct UpdateInboxAgentOptionsTone: SdkOpenEnum {
     public static let expandedCasual: Self = "expanded_casual"
 }
 
-/// Required enumerated value serialized in the `enabled_actions[]` wire field.
 public struct UpdateInboxAgentOptionsEnabledActionsItem: SdkOpenEnum {
     public let rawValue: String
 

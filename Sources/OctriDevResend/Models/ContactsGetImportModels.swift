@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Contacts domain models
-
-/// Typed representation of the `GetContactImportResponseSuccess` API schema.
-public struct GetContactImportResponseSuccess: Codable, SdkResource {
+public struct GetContactImportResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "contact_import"
     public var object: String?
@@ -22,7 +19,6 @@ public struct GetContactImportResponseSuccess: Codable, SdkResource {
     /// Timestamp indicating when the contact import completed.
     /// - Example: "2023-10-06 23:50:56.678+00"
     public var completedAt: String?
-    /// Optional object value serialized in the `counts` wire field.
     public var counts: ContactImportCounts?
     public var sdkResource = SdkResourceContext()
 

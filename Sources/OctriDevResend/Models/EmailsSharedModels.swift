@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Emails domain models
-
-public indirect enum SendEmailRequestReplyTo {
+public indirect enum SendEmailRequestReplyTo: Sendable {
     case stringValue(String)
     case stringList([String])
 }
@@ -42,8 +40,7 @@ extension SendEmailRequestReplyTo: ExpressibleByArrayLiteral {
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-/// Typed representation of the `SendEmailRequest` API schema.
-public struct SendEmailRequest: Codable {
+public struct SendEmailRequest: Codable, Sendable {
     /// Sender email address. To include a friendly name, use the format "Your Name <sender@domain.com>".
     /// - Example: "Acme <onboarding@resend.dev>"
     public var from: String
@@ -68,9 +65,7 @@ public struct SendEmailRequest: Codable {
     public var headers: [String: JSONValue]?
     /// Schedule email to be sent later. The date should be in ISO 8601 format.
     public var scheduledAt: String?
-    /// Optional array value serialized in the `attachments` wire field.
     public var attachments: [Attachment]?
-    /// Optional array value serialized in the `tags` wire field.
     public var tags: [Tag]?
     /// The topic ID to scope the email to. If the recipient is a contact and opted-in to the topic, the email is
     /// sent. If opted-out, the email is not sent. If the recipient is not a contact, the email is sent if the
@@ -147,7 +142,7 @@ extension SendEmailRequest {
     }
 }
 
-public indirect enum SendEmailRequestBcc {
+public indirect enum SendEmailRequestBcc: Sendable {
     case stringValue(String)
     case stringList([String])
 }
@@ -184,8 +179,7 @@ extension SendEmailRequestBcc: ExpressibleByArrayLiteral {
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-/// Typed representation of the `Tag` API schema.
-public struct Tag: Codable {
+public struct Tag: Codable, Sendable {
     /// The name of the email tag. It can only contain ASCII letters (a–z, A–Z), numbers (0–9), underscores (_), or
     /// dashes (-). It can contain no more than 256 characters.
     public var name: String?
@@ -212,7 +206,7 @@ extension Tag {
     }
 }
 
-public indirect enum SendEmailRequestTo {
+public indirect enum SendEmailRequestTo: Sendable {
     case stringValue(String)
     case stringList([String])
 }
@@ -249,7 +243,7 @@ extension SendEmailRequestTo: ExpressibleByArrayLiteral {
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-public indirect enum EmailTemplateInputVariablesValue {
+public indirect enum EmailTemplateInputVariablesValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
 }
@@ -291,7 +285,7 @@ extension EmailTemplateInputVariablesValue: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum SendEmailRequestCc {
+public indirect enum SendEmailRequestCc: Sendable {
     case stringValue(String)
     case stringList([String])
 }
@@ -328,8 +322,7 @@ extension SendEmailRequestCc: ExpressibleByArrayLiteral {
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-/// Typed representation of the `EmailTemplateInput` API schema.
-public struct EmailTemplateInput: Codable {
+public struct EmailTemplateInput: Codable, Sendable {
     /// The id of the published email template.
     public var id: String
     /// Template variables object with key/value pairs.
@@ -355,8 +348,7 @@ extension EmailTemplateInput {
     }
 }
 
-/// Typed representation of the `Email` API schema.
-public struct Email: Codable, SdkResource {
+public struct Email: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "email"
     public var object: String?
@@ -366,7 +358,6 @@ public struct Email: Codable, SdkResource {
     /// The Message-ID header value of the email.
     /// - Example: "<202301010000.4ef9a417@email.example.com>"
     public var messageId: String?
-    /// Optional array value serialized in the `to` wire field.
     /// - Example: ["delivered@resend.dev"]
     public var to: [String]?
     /// The email address of the sender.

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Usage domain models
-
-/// Optional object value serialized in the `segments` wire field.
-public struct GetUsageResponseSuccessSegments: Codable {
+public struct GetUsageResponseSuccessSegments: Codable, Sendable {
     /// Segments currently created.
     public var used: Int?
     /// The plan limit, or `null` when the account has a contacts subscription.
@@ -31,11 +28,8 @@ extension GetUsageResponseSuccessSegments {
     }
 }
 
-/// Optional object value serialized in the `emails` wire field.
-public struct GetUsageResponseSuccessEmails: Codable {
-    /// Optional object value serialized in the `daily` wire field.
+public struct GetUsageResponseSuccessEmails: Codable, Sendable {
     public var daily: GetUsageResponseSuccessEmailsDaily?
-    /// Optional object value serialized in the `monthly` wire field.
     public var monthly: GetUsageResponseSuccessEmailsMonthly?
 
     enum CodingKeys: String, CodingKey {
@@ -60,8 +54,7 @@ extension GetUsageResponseSuccessEmails {
     }
 }
 
-/// Optional object value serialized in the `daily` wire field.
-public struct GetUsageResponseSuccessEmailsDaily: Codable {
+public struct GetUsageResponseSuccessEmailsDaily: Codable, Sendable {
     /// Emails sent and received in the current day.
     public var used: Int?
     /// The daily plan limit, or `null` when the account has a monthly sending subscription.
@@ -101,8 +94,7 @@ extension GetUsageResponseSuccessEmailsDaily {
     }
 }
 
-/// Optional object value serialized in the `automation_runs` wire field.
-public struct GetUsageResponseSuccessAutomationRuns: Codable {
+public struct GetUsageResponseSuccessAutomationRuns: Codable, Sendable {
     /// Automation runs in the current billing period.
     public var used: Int?
     /// The plan limit.
@@ -132,8 +124,7 @@ extension GetUsageResponseSuccessAutomationRuns {
     }
 }
 
-/// Optional object value serialized in the `broadcasts` wire field.
-public struct GetUsageResponseSuccessBroadcasts: Codable {
+public struct GetUsageResponseSuccessBroadcasts: Codable, Sendable {
     /// Broadcasts sent.
     public var used: Int?
     /// Always `null`; broadcasts aren't limited.
@@ -158,8 +149,7 @@ extension GetUsageResponseSuccessBroadcasts {
     }
 }
 
-/// Optional object value serialized in the `domains` wire field.
-public struct GetUsageResponseSuccessDomains: Codable {
+public struct GetUsageResponseSuccessDomains: Codable, Sendable {
     /// Domains currently added.
     public var used: Int?
     /// The plan limit, or `null` when unlimited.
@@ -184,26 +174,17 @@ extension GetUsageResponseSuccessDomains {
     }
 }
 
-/// Typed representation of the `GetUsageResponseSuccess` API schema.
-public struct GetUsageResponseSuccess: Codable, SdkResource {
+public struct GetUsageResponseSuccess: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "usage"
     public var object: String?
-    /// Optional object value serialized in the `emails` wire field.
     public var emails: GetUsageResponseSuccessEmails?
-    /// Optional object value serialized in the `contacts` wire field.
     public var contacts: GetUsageResponseSuccessContacts?
-    /// Optional object value serialized in the `segments` wire field.
     public var segments: GetUsageResponseSuccessSegments?
-    /// Optional object value serialized in the `broadcasts` wire field.
     public var broadcasts: GetUsageResponseSuccessBroadcasts?
-    /// Optional object value serialized in the `ai_credits` wire field.
     public var aiCredits: GetUsageResponseSuccessAiCredits?
-    /// Optional object value serialized in the `automation_runs` wire field.
     public var automationRuns: GetUsageResponseSuccessAutomationRuns?
-    /// Optional object value serialized in the `domains` wire field.
     public var domains: GetUsageResponseSuccessDomains?
-    /// Optional object value serialized in the `rate_limit` wire field.
     public var rateLimit: GetUsageResponseSuccessRateLimit?
     public var sdkResource = SdkResourceContext()
 
@@ -257,8 +238,7 @@ extension GetUsageResponseSuccess {
     }
 }
 
-/// Optional object value serialized in the `monthly` wire field.
-public struct GetUsageResponseSuccessEmailsMonthly: Codable {
+public struct GetUsageResponseSuccessEmailsMonthly: Codable, Sendable {
     /// Emails sent and received in the current billing period.
     public var used: Int?
     /// The monthly plan limit.
@@ -298,8 +278,7 @@ extension GetUsageResponseSuccessEmailsMonthly {
     }
 }
 
-/// Optional object value serialized in the `ai_credits` wire field.
-public struct GetUsageResponseSuccessAiCredits: Codable {
+public struct GetUsageResponseSuccessAiCredits: Codable, Sendable {
     /// AI credits consumed in the current period.
     public var used: Int?
     /// The plan limit, or `null` when unlimited.
@@ -329,8 +308,7 @@ extension GetUsageResponseSuccessAiCredits {
     }
 }
 
-/// Optional object value serialized in the `rate_limit` wire field.
-public struct GetUsageResponseSuccessRateLimit: Codable {
+public struct GetUsageResponseSuccessRateLimit: Codable, Sendable {
     /// The number of requests allowed per `duration`.
     public var limit: Int?
     /// The rate-limit window, e.g. `'1000ms'`.
@@ -355,8 +333,7 @@ extension GetUsageResponseSuccessRateLimit {
     }
 }
 
-/// Optional object value serialized in the `contacts` wire field.
-public struct GetUsageResponseSuccessContacts: Codable {
+public struct GetUsageResponseSuccessContacts: Codable, Sendable {
     /// Contacts currently stored.
     public var used: Int?
     /// The plan limit.

@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class EmailsNamespace {
+public final class EmailsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Sends an email to one or more recipients. Supply `from`, `to`, and `subject`; use either message content in `html`
-/// or `text`, or a published `template`. A successful response includes the sent email's identifier.
+    /// Sends an email to one or more recipients. Supply `from`, `to`, and `subject`; use either message content in
+    /// `html` or `text`, or a published `template`. A successful response includes the sent email's identifier.
     public func send(
         options: EmailsMethods.EmailsSendOptions,
         requestOptions: RequestOptions? = nil
@@ -22,8 +22,8 @@ public class EmailsNamespace {
         return try await EmailsMethods.emailsSend(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Lists emails with cursor-based pagination. Use `limit` to control the number of results and `after` or `before` to
-/// choose a pagination cursor.
+    /// Lists emails with cursor-based pagination. Use `limit` to control the number of results and `after` or `before`
+    /// to choose a pagination cursor.
     public func list(
         limit: Int? = nil,
         after: String? = nil,
@@ -39,26 +39,26 @@ public class EmailsNamespace {
         )
     }
 
-/// Retrieves a single email by its identifier. Use `email_id` to select the email whose message details and latest
-/// delivery event you want to inspect.
+    /// Retrieves a single email by its identifier. Use `email_id` to select the email whose message details and latest
+    /// delivery event you want to inspect.
     public func get(emailId: String, requestOptions: RequestOptions? = nil) async throws -> Email {
         return try await EmailsMethods.emailsGet(config: config, emailId: emailId, requestOptions: requestOptions)
     }
 
-/// Updates the scheduled send time for a single email. Use `email_id` to identify the email whose schedule you want to
-/// change; the response contains its scheduled time.
+    /// Updates the scheduled send time for a single email. Use `email_id` to identify the email whose schedule you want
+    /// to change; the response contains its scheduled time.
     public func update(emailId: String, requestOptions: RequestOptions? = nil) async throws -> UpdateEmailOptions {
         return try await EmailsMethods.emailsUpdate(config: config, emailId: emailId, requestOptions: requestOptions)
     }
 
-/// Cancels the scheduled send of an email. Use `email_id` to identify the email whose scheduled delivery you want to
-/// cancel; the response includes the email's current details and latest event.
+    /// Cancels the scheduled send of an email. Use `email_id` to identify the email whose scheduled delivery you want
+    /// to cancel; the response includes the email's current details and latest event.
     public func cancel(emailId: String, requestOptions: RequestOptions? = nil) async throws -> Email {
         return try await EmailsMethods.emailsCancel(config: config, emailId: emailId, requestOptions: requestOptions)
     }
 
-/// Creates a shareable link for a sent or received email. Use `email_id` to select the email and optionally set
-/// `expires_in` to a duration of up to 48 hours; the default is 48 hours.
+    /// Creates a shareable link for a sent or received email. Use `email_id` to select the email and optionally set
+    /// `expires_in` to a duration of up to 48 hours; the default is 48 hours.
     public func share(
         emailId: String,
         expiresIn: String? = nil,
@@ -72,8 +72,8 @@ public class EmailsNamespace {
         )
     }
 
-/// Submits a batch of email messages for sending, with up to 100 emails in the batch. Each message requires `from`,
-/// `to`, and `subject`; the response includes an ID for each submitted email.
+    /// Submits a batch of email messages for sending, with up to 100 emails in the batch. Each message requires `from`,
+    /// `to`, and `subject`; the response includes an ID for each submitted email.
     public func sendBatch(
         idempotencyKey: String? = nil,
         body: [SendEmailRequest]? = nil,
@@ -87,8 +87,8 @@ public class EmailsNamespace {
         )
     }
 
-/// Lists the attachments for a sent email. Use `email_id` to select the email and `after` or `before` to paginate
-/// through its attachments; these cursor parameters cannot be used together.
+    /// Lists the attachments for a sent email. Use `email_id` to select the email and `after` or `before` to paginate
+    /// through its attachments; these cursor parameters cannot be used together.
     public func listAttachments(
         emailId: String,
         limit: Int? = nil,
@@ -108,8 +108,8 @@ public class EmailsNamespace {
 }
 
 extension EmailsNamespace {
-/// Retrieves a single attachment for a sent email. Use `email_id` and `attachment_id` to identify the email and
-/// attachment; the response includes a signed download URL and its expiration time.
+    /// Retrieves a single attachment for a sent email. Use `email_id` and `attachment_id` to identify the email and
+    /// attachment; the response includes a signed download URL and its expiration time.
     public func getAttachment(
         emailId: String,
         attachmentId: String,
@@ -123,8 +123,8 @@ extension EmailsNamespace {
         )
     }
 
-/// Retrieves account-level email metrics for a date range, optionally broken down by dimensions. Use `metrics` and
-/// `dimensions` to choose the returned measures and breakdowns, and use the ID filters to restrict the data.
+    /// Retrieves account-level email metrics for a date range, optionally broken down by dimensions. Use `metrics` and
+    /// `dimensions` to choose the returned measures and breakdowns, and use the ID filters to restrict the data.
     public func getMetrics(
         options: EmailsMethods.GetMetricsOptions,
         requestOptions: RequestOptions? = nil

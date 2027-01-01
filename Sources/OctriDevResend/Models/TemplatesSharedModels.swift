@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Templates domain models
-
-/// Typed representation of the `TemplateVariableInput` API schema.
-public struct TemplateVariableInput: Codable {
+public struct TemplateVariableInput: Codable, Sendable {
     /// The key of the variable.
     public var key: String
     /// The type of the variable.
@@ -40,7 +37,7 @@ extension TemplateVariableInput {
     }
 }
 
-public indirect enum TemplateVariableInputFallbackValue {
+public indirect enum TemplateVariableInputFallbackValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
     case boolValue(Bool)

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Webhooks domain models
-
-/// Required object value serialized in the `data[]` wire field.
-public struct ListWebhooksResponseDataItem: Codable {
+public struct ListWebhooksResponseDataItem: Codable, Sendable {
     /// The ID of the webhook.
     /// - Example: "479e3145-dd38-476b-932c-529ceb705947"
     public var id: String?
@@ -63,8 +60,7 @@ extension ListWebhooksResponseDataItem {
     }
 }
 
-/// Typed representation of the `ListWebhooksResponse` API schema.
-public struct ListWebhooksResponse: Codable, SdkResource {
+public struct ListWebhooksResponse: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?

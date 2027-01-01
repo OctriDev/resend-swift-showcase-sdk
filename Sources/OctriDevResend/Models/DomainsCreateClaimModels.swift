@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Domains domain models
-
-/// Typed representation of the `CreateDomainClaimRequest` API schema.
-public struct CreateDomainClaimRequest: Codable {
+public struct CreateDomainClaimRequest: Codable, Sendable {
     /// The name of the domain you want to claim.
     public var name: String
     /// The region where emails will be sent from. Possible values are us-east-1 | eu-west-1 | sa-east-1 |

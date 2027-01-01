@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Domains domain models
-
-/// Typed representation of the `VerifyDomainResponse` API schema.
-public struct VerifyDomainResponse: Codable, SdkResource {
+public struct VerifyDomainResponse: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "domain"
     public var object: String?

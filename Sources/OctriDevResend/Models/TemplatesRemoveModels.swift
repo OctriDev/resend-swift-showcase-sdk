@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Templates domain models
-
-/// Typed representation of the `RemoveTemplateResponseSuccess` API schema.
-public struct RemoveTemplateResponseSuccess: Codable, SdkResource {
+public struct RemoveTemplateResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "template"
     public var object: String?

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Automations domain models
-
-/// Typed representation of the `AutomationRunListItem` API schema.
-public struct AutomationRunListItem: Codable {
+public struct AutomationRunListItem: Codable, Sendable {
     /// The ID of the automation run.
     public var id: String?
     /// The current status of the automation run.
@@ -55,8 +52,7 @@ extension AutomationRunListItem {
     }
 }
 
-/// Typed representation of the `ListAutomationRunsResponse` API schema.
-public struct ListAutomationRunsResponse: Codable, SdkResource {
+public struct ListAutomationRunsResponse: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?

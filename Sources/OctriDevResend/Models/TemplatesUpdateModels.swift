@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Templates domain models
-
-/// Typed representation of the `UpdateTemplateOptions` API schema.
-public struct UpdateTemplateOptions: Codable {
+public struct UpdateTemplateOptions: Codable, Sendable {
     /// The name of the template.
     public var name: String?
     /// The alias of the template.
@@ -21,7 +18,6 @@ public struct UpdateTemplateOptions: Codable {
     public var html: String?
     /// The plain text version of the template.
     public var text: String?
-    /// Optional array value serialized in the `variables` wire field.
     public var variables: [TemplateVariableInput]?
 
     enum CodingKeys: String, CodingKey {
@@ -70,8 +66,7 @@ extension UpdateTemplateOptions {
     }
 }
 
-/// Typed representation of the `UpdateTemplateResponseSuccess` API schema.
-public struct UpdateTemplateResponseSuccess: Codable, SdkResource {
+public struct UpdateTemplateResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the template.
     public var id: String?
     /// The object type of the response.

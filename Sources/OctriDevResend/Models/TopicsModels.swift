@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Topics domain models
-
-/// Typed representation of the `UpdateTopicOptions` API schema.
-public struct UpdateTopicOptions: Codable {
+public struct UpdateTopicOptions: Codable, Sendable {
     /// The name of the topic. Max 50 characters.
     public var name: String?
     /// A description of the topic. Max 200 characters.
@@ -52,8 +49,7 @@ extension UpdateTopicOptions {
     }
 }
 
-/// Typed representation of the `UpdateTopicResponseSuccess` API schema.
-public struct UpdateTopicResponseSuccess: Codable, SdkResource {
+public struct UpdateTopicResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the topic.
     /// - Example: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
     public var id: String?
@@ -81,8 +77,7 @@ extension UpdateTopicResponseSuccess {
     }
 }
 
-/// Typed representation of the `ListTopicsResponseSuccess` API schema.
-public struct ListTopicsResponseSuccess: Codable, SdkResource {
+public struct ListTopicsResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?
@@ -114,8 +109,7 @@ extension ListTopicsResponseSuccess {
     }
 }
 
-/// Typed representation of the `CreateTopicOptions` API schema.
-public struct CreateTopicOptions: Codable {
+public struct CreateTopicOptions: Codable, Sendable {
     /// The name of the topic. Max 50 characters.
     public var name: String
     /// The default subscription status for the topic. Cannot be changed after creation.
@@ -164,8 +158,7 @@ extension CreateTopicOptions {
     }
 }
 
-/// Required object value serialized in the `data[]` wire field.
-public struct ListTopicsResponseSuccessDataItem: Codable {
+public struct ListTopicsResponseSuccessDataItem: Codable, Sendable {
     /// Unique identifier for the topic.
     public var id: String?
     /// Name of the topic.
@@ -218,8 +211,7 @@ extension ListTopicsResponseSuccessDataItem {
     }
 }
 
-/// Typed representation of the `CreateTopicResponseSuccess` API schema.
-public struct CreateTopicResponseSuccess: Codable, SdkResource {
+public struct CreateTopicResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the topic.
     /// - Example: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
     public var id: String?
@@ -247,8 +239,7 @@ extension CreateTopicResponseSuccess {
     }
 }
 
-/// Typed representation of the `GetTopicResponseSuccess` API schema.
-public struct GetTopicResponseSuccess: Codable, SdkResource {
+public struct GetTopicResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the topic.
     /// - Example: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
     public var id: String?
@@ -311,8 +302,7 @@ extension GetTopicResponseSuccess {
     }
 }
 
-/// Typed representation of the `RemoveTopicResponseSuccess` API schema.
-public struct RemoveTopicResponseSuccess: Codable, SdkResource {
+public struct RemoveTopicResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the topic.
     /// - Example: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
     public var id: String?

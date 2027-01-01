@@ -3,10 +3,7 @@
 
 import Foundation
 
-// InboxesInbox domain models
-
-/// Typed representation of the `Inbox` API schema.
-public struct Inbox: Codable, SdkResource {
+public struct Inbox: Codable, Sendable, SdkResource {
     /// The object type. Always `inbox`.
     /// - Example: "inbox"
     public var object: String

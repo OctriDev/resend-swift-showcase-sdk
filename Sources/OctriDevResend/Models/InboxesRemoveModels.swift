@@ -3,10 +3,7 @@
 
 import Foundation
 
-// InboxesRemove domain models
-
-/// Typed representation of the `RemoveInboxThreadResponseSuccess` API schema.
-public struct RemoveInboxThreadResponseSuccess: Codable, SdkResource {
+public struct RemoveInboxThreadResponseSuccess: Codable, Sendable, SdkResource {
     /// The object type.
     /// - Example: "inbox_thread"
     public var object: String
@@ -42,8 +39,7 @@ extension RemoveInboxThreadResponseSuccess {
     }
 }
 
-/// Typed representation of the `RemoveInboxLabelResponseSuccess` API schema.
-public struct RemoveInboxLabelResponseSuccess: Codable, SdkResource {
+public struct RemoveInboxLabelResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "inbox_label"
     public var object: String
@@ -79,8 +75,7 @@ extension RemoveInboxLabelResponseSuccess {
     }
 }
 
-/// Typed representation of the `RemoveInboxResponseSuccess` API schema.
-public struct RemoveInboxResponseSuccess: Codable, SdkResource {
+public struct RemoveInboxResponseSuccess: Codable, Sendable, SdkResource {
     /// The object type.
     /// - Example: "inbox"
     public var object: String
@@ -116,8 +111,7 @@ extension RemoveInboxResponseSuccess {
     }
 }
 
-/// Typed representation of the `RemoveInboxDraftResponseSuccess` API schema.
-public struct RemoveInboxDraftResponseSuccess: Codable, SdkResource {
+public struct RemoveInboxDraftResponseSuccess: Codable, Sendable, SdkResource {
     /// The object type.
     /// - Example: "inbox_draft"
     public var object: String

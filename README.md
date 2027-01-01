@@ -56,7 +56,7 @@ High-level operation methods return the typed response body directly. The low-le
 
 ## Examples
 
-They use the `client` of the quickstart. A bare name such as `messages` stands for a value of your own.
+They use the `client` of the quickstart.
 
 ### Upload a file
 
@@ -64,9 +64,9 @@ An `SdkUploadFile` holds the content, the name and the type of a file.
 
 ```swift
 let file = SdkUploadFile(
-    data: try Data(contentsOf: URL(fileURLWithPath: "report.pdf")),
-    filename: "report.pdf",
-    contentType: "application/pdf"
+    data: try Data(contentsOf: URL(fileURLWithPath: "data.csv")),
+    filename: "data.csv",
+    contentType: "text/csv"
 )
 _ = try await client.contacts.createImport(file: file)
 ```
@@ -99,7 +99,7 @@ _ = try await client.emails.get(emailId: "email-1", requestOptions: options)
 An argument you leave out is not sent, so the API keeps what it has. `nullFields` names the fields to clear, as the API calls them.
 
 ```swift
-_ = try await client.inboxes.updateAgent(inboxId: inboxId, requestOptions: RequestOptions(nullFields: ["instructions"]))
+_ = try await client.inboxes.updateAgent(inboxId: "00000000-0000-4000-8000-000000000000", requestOptions: RequestOptions(nullFields: ["instructions"]))
 ```
 
 ## Errors and response metadata
@@ -126,7 +126,7 @@ When the API declares a model for an error response, the SDK decodes the body in
 Wrap any call in `withRawResponse` to read the HTTP response it came back in. `data` is the decoded result; `statusCode`, `headers`, `requestId`, `latency`, `attempt`, and `body` (the bytes as the server sent them) describe the response. It works the same for every client style and argument style:
 
 ```swift
-let response = try await withRawResponse { try await <call> }
+let response = try await withRawResponse { try await client.emails.get(emailId: "email-1") }
 print(response.statusCode, response.requestId)
 ```
 

@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension InboxesNamespace {
-/// Lists unsent drafts in an inbox, ordered by most recently updated. Use `after` or `before` with a Draft ID from the
-/// current page to navigate results; do not supply both cursors together.
+    /// Lists unsent drafts in an inbox, ordered by most recently updated. Use `after` or `before` with a Draft ID from
+    /// the current page to navigate results; do not supply both cursors together.
     ///
     /// Returns the unsent drafts on the inbox, most recently updated first. The `after` and `before` cursors take a
     /// Draft ID from the current page, and only one of them can be passed. A cursor that is not a UUID, or both cursors
@@ -31,10 +31,10 @@ extension InboxesNamespace {
         )
     }
 
-/// Creates an unsent draft in an inbox, either as a new thread or as a reply in an existing thread. Supply at least one
-/// non-empty recipient, subject, body, or attachment field; reply drafts require both `thread_id` and
-/// `reply_to_email_id`. If a reply draft already exists for the target email, the response returns its ID and only a
-/// supplied `attachments` value is applied.
+    /// Creates an unsent draft in an inbox, either as a new thread or as a reply in an existing thread. Supply at least
+    /// one non-empty recipient, subject, body, or attachment field; reply drafts require both `thread_id` and
+    /// `reply_to_email_id`. If a reply draft already exists for the target email, the response returns its ID and only
+    /// a supplied `attachments` value is applied.
     ///
     /// Creates an unsent draft on the inbox. Omit `thread_id` and `reply_to_email_id` for a draft that starts a new
     /// thread. Pass both together for a reply draft in an existing thread. A reply draft without `to` is addressed to
@@ -58,8 +58,8 @@ extension InboxesNamespace {
         )
     }
 
-/// Retrieves a specific draft from an inbox. Use the inbox and draft identifiers to inspect its recipients, content,
-/// thread association, timestamps, and stored attachments.
+    /// Retrieves a specific draft from an inbox. Use the inbox and draft identifiers to inspect its recipients,
+    /// content, thread association, timestamps, and stored attachments.
     public func getDraft(
         inboxId: String,
         draftId: String,
@@ -73,9 +73,9 @@ extension InboxesNamespace {
         )
     }
 
-/// Updates the content of an unsent draft in an inbox. Send only the fields you want to change; sending `attachments`
-/// replaces all attachments, while sending `text` or `html` replaces the entire body. The merged draft must retain at
-/// least one non-empty field and no more than 50 combined recipients.
+    /// Updates the content of an unsent draft in an inbox. Send only the fields you want to change; sending
+    /// `attachments` replaces all attachments, while sending `text` or `html` replaces the entire body. The merged
+    /// draft must retain at least one non-empty field and no more than 50 combined recipients.
     ///
     /// Updates the content of an unsent draft. Omitted fields are left unchanged. Send at least one of `to`, `cc`,
     /// `bcc`, `subject`, `text`, `html` or `attachments`. Sending `attachments` replaces every attachment on the draft.
@@ -93,8 +93,8 @@ extension InboxesNamespace {
         )
     }
 
-/// Deletes an unsent draft from an inbox. Use the inbox and draft identifiers to select the draft to discard; drafts
-/// that have already been sent are not eligible for removal.
+    /// Deletes an unsent draft from an inbox. Use the inbox and draft identifiers to select the draft to discard;
+    /// drafts that have already been sent are not eligible for removal.
     ///
     /// Discards an unsent draft. A draft that was already sent, or that changed during the request, returns a 409.
     public func removeDraft(
@@ -110,9 +110,9 @@ extension InboxesNamespace {
         )
     }
 
-/// Submits an unsent draft from the inbox address. A reply draft is sent in its existing thread, while a standalone
-/// draft starts a new thread; you can add custom headers in the optional request body. Before sending, the draft must
-/// have at least one recipient, a non-empty subject, and an HTML or plain-text body.
+    /// Submits an unsent draft from the inbox address. A reply draft is sent in its existing thread, while a standalone
+    /// draft starts a new thread; you can add custom headers in the optional request body. Before sending, the draft
+    /// must have at least one recipient, a non-empty subject, and an HTML or plain-text body.
     ///
     /// Sends the draft from the inbox address. A reply draft is sent in its thread. A draft without a thread starts a
     /// new thread. The draft must have at least one `to` recipient, a non-empty `subject`, and `html` or `text`, or the

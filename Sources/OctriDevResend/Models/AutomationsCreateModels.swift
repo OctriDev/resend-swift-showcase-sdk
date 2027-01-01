@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Automations domain models
-
-/// Typed representation of the `CreateAutomationResponse` API schema.
-public struct CreateAutomationResponse: Codable, SdkResource {
+public struct CreateAutomationResponse: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "automation"
     public var object: String?
@@ -33,8 +30,7 @@ extension CreateAutomationResponse {
     }
 }
 
-/// Typed representation of the `CreateAutomationRequest` API schema.
-public struct CreateAutomationRequest: Codable {
+public struct CreateAutomationRequest: Codable, Sendable {
     /// The name of the automation.
     public var name: String
     /// The steps that compose the automation workflow. Must include at least one `trigger` step.

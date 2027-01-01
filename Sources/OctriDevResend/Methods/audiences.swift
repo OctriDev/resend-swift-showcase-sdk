@@ -20,6 +20,7 @@ extension AudiencesMethods {
     ///   - name: The name of the audience you want to create.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func audiencesCreate(
         config: ClientConfig,
         name: String,
@@ -46,6 +47,7 @@ extension AudiencesMethods {
     /// Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func audiencesList(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil

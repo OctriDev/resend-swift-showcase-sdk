@@ -3,10 +3,7 @@
 
 import Foundation
 
-// InboxesInbox domain models
-
-/// Typed representation of the `InboxThreadEmail` API schema.
-public struct InboxThreadEmail: Codable, SdkResource {
+public struct InboxThreadEmail: Codable, Sendable, SdkResource {
     /// The ID of the message.
     /// - Example: "5b1a9f47-2c8d-4e6f-9a03-1d2e3f4a5b60"
     public var id: String
@@ -128,7 +125,7 @@ extension InboxThreadEmail {
 
 /// A file to store on a draft. Unlike `POST /emails` attachments, a draft attachment cannot use `path` or
 /// `content_id`. A `path` without `content` returns a 422, and when both are sent, `path` is ignored.
-public struct InboxDraftAttachmentInput: Codable {
+public struct InboxDraftAttachmentInput: Codable, Sendable {
     /// The content of the file, encoded in base64. It cannot be empty.
     /// - Example: "aGVsbG8gZTJl"
     public var content: String
@@ -167,7 +164,7 @@ extension InboxDraftAttachmentInput {
 }
 
 /// A file stored on a draft.
-public struct InboxDraftAttachment: Codable {
+public struct InboxDraftAttachment: Codable, Sendable {
     /// The ID of the attachment.
     /// - Example: "5c1e9d2a-7b3f-4e8a-9c6d-2f0a1b3c4d5e"
     public var id: String
@@ -208,8 +205,7 @@ extension InboxDraftAttachment {
     }
 }
 
-/// Typed representation of the `InboxDraft` API schema.
-public struct InboxDraft: Codable, SdkResource {
+public struct InboxDraft: Codable, Sendable, SdkResource {
     /// The object type.
     /// - Example: "inbox_draft"
     public var object: String
@@ -353,7 +349,7 @@ extension InboxDraft {
 }
 
 /// The summary of a single thread.
-public struct InboxThreadSummary: Codable, SdkResource {
+public struct InboxThreadSummary: Codable, Sendable, SdkResource {
     /// The object type.
     /// - Example: "inbox_thread"
     public var object: String
@@ -412,8 +408,7 @@ extension InboxThreadSummary {
     }
 }
 
-/// Typed representation of the `InboxThreadEmailAttachment` API schema.
-public struct InboxThreadEmailAttachment: Codable {
+public struct InboxThreadEmailAttachment: Codable, Sendable {
     /// The ID of the attachment.
     /// - Example: "9d4f2b81-6c3a-4e7d-8b12-0a5c6d7e8f90"
     public var id: String
@@ -447,7 +442,7 @@ extension InboxThreadEmailAttachment {
 }
 
 /// A thread as it appears in the list of an inbox's threads.
-public struct InboxThread: Codable {
+public struct InboxThread: Codable, Sendable {
     /// The ID of the thread.
     /// - Example: "4d8e2a1c-9b3f-4c6d-8a21-3e5f7c9c0d12"
     public var id: String
@@ -558,8 +553,7 @@ extension InboxThread {
     }
 }
 
-/// Typed representation of the `InboxThreadLabel` API schema.
-public struct InboxThreadLabel: Codable {
+public struct InboxThreadLabel: Codable, Sendable {
     /// The ID of the label.
     /// - Example: "7f9c1d2e-4a6b-4c3d-8e15-9b0a7c6d5e34"
     public var id: String

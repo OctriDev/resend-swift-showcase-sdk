@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Emails domain models
-
-/// Typed representation of the `ShareEmailResponse` API schema.
-public struct ShareEmailResponse: Codable, SdkResource {
+public struct ShareEmailResponse: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "email"
     public var object: String?
@@ -40,8 +37,7 @@ extension ShareEmailResponse {
     }
 }
 
-/// Typed representation of the `ShareEmailOptions` API schema.
-public struct ShareEmailOptions: Codable {
+public struct ShareEmailOptions: Codable, Sendable {
     /// How long the link stays valid for, as a duration like `10m`, `2 hours`, or `1 day`. Defaults to `48h` and
     /// cannot exceed 48 hours.
     public var expiresIn: String?

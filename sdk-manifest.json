@@ -42100,7 +42100,7 @@
       {
         "name": "AddContactToSegmentResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `AddContactToSegmentResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42120,7 +42120,7 @@
       {
         "name": "ApiKey",
         "kind": "model",
-        "description": "Typed representation of the `ApiKey` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42144,7 +42144,7 @@
       {
         "name": "Attachment",
         "kind": "model",
-        "description": "Typed representation of the `Attachment` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42172,7 +42172,7 @@
       {
         "name": "Automation",
         "kind": "model",
-        "description": "Typed representation of the `Automation` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42232,7 +42232,7 @@
       {
         "name": "AutomationListItem",
         "kind": "model",
-        "description": "Typed representation of the `AutomationListItem` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42260,7 +42260,7 @@
       {
         "name": "AutomationRun",
         "kind": "model",
-        "description": "Typed representation of the `AutomationRun` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42296,7 +42296,7 @@
       {
         "name": "AutomationRunListItem",
         "kind": "model",
-        "description": "Typed representation of the `AutomationRunListItem` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42414,7 +42414,7 @@
       {
         "name": "BatchAddSuppressionsOptions",
         "kind": "model",
-        "description": "Typed representation of the `BatchAddSuppressionsOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42426,7 +42426,7 @@
       {
         "name": "BatchAddSuppressionsResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `BatchAddSuppressionsResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42454,7 +42454,7 @@
       {
         "name": "BatchRemoveSuppressionsResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `BatchRemoveSuppressionsResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42466,7 +42466,7 @@
       {
         "name": "CancelBroadcastResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `CancelBroadcastResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42482,7 +42482,7 @@
       {
         "name": "ContactCreatedEvent",
         "kind": "model",
-        "description": "Typed representation of the `ContactCreatedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42495,14 +42495,14 @@
           },
           {
             "name": "data",
-            "description": "Required object value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ContactDeletedEvent",
         "kind": "model",
-        "description": "Typed representation of the `ContactDeletedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42515,14 +42515,14 @@
           },
           {
             "name": "data",
-            "description": "Required object value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ContactEventData",
         "kind": "model",
-        "description": "Typed representation of the `ContactEventData` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42566,7 +42566,7 @@
       {
         "name": "ContactImport",
         "kind": "model",
-        "description": "Typed representation of the `ContactImport` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42591,14 +42591,14 @@
           },
           {
             "name": "counts",
-            "description": "Optional object value serialized in the `counts` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ContactImportCounts",
         "kind": "model",
-        "description": "Typed representation of the `ContactImportCounts` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42638,7 +42638,7 @@
       {
         "name": "ContactTopicsEventData",
         "kind": "model",
-        "description": "Typed representation of the `ContactTopicsEventData` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42654,7 +42654,7 @@
       {
         "name": "ContactTopicsUpdatedEvent",
         "kind": "model",
-        "description": "Typed representation of the `ContactTopicsUpdatedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42667,14 +42667,14 @@
           },
           {
             "name": "data",
-            "description": "Required object value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ContactUpdatedEvent",
         "kind": "model",
-        "description": "Typed representation of the `ContactUpdatedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42687,14 +42687,14 @@
           },
           {
             "name": "data",
-            "description": "Required object value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateApiKeyRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateApiKeyRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42714,7 +42714,7 @@
       {
         "name": "CreateApiKeyResponse",
         "kind": "model",
-        "description": "Typed representation of the `CreateApiKeyResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42730,7 +42730,7 @@
       {
         "name": "CreateAudienceOptions",
         "kind": "model",
-        "description": "Typed representation of the `CreateAudienceOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42742,7 +42742,7 @@
       {
         "name": "CreateAudienceResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `CreateAudienceResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42762,7 +42762,7 @@
       {
         "name": "CreateAutomationRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateAutomationRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42786,7 +42786,7 @@
       {
         "name": "CreateAutomationResponse",
         "kind": "model",
-        "description": "Typed representation of the `CreateAutomationResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42802,19 +42802,19 @@
       {
         "name": "CreateBatchEmailsResponse",
         "kind": "model",
-        "description": "Typed representation of the `CreateBatchEmailsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Optional array value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateBroadcastOptions",
         "kind": "model",
-        "description": "Typed representation of the `CreateBroadcastOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42870,7 +42870,7 @@
       {
         "name": "CreateBroadcastResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `CreateBroadcastResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42886,7 +42886,7 @@
       {
         "name": "CreateContactImportOptions",
         "kind": "model",
-        "description": "Typed representation of the `CreateContactImportOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42914,7 +42914,7 @@
       {
         "name": "CreateContactImportResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `CreateContactImportResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42930,7 +42930,7 @@
       {
         "name": "CreateContactOptions",
         "kind": "model",
-        "description": "Typed representation of the `CreateContactOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42970,7 +42970,7 @@
       {
         "name": "CreateContactPropertyOptions",
         "kind": "model",
-        "description": "Typed representation of the `CreateContactPropertyOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -42990,7 +42990,7 @@
       {
         "name": "CreateContactPropertyResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `CreateContactPropertyResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43006,7 +43006,7 @@
       {
         "name": "CreateContactResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `CreateContactResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43022,7 +43022,7 @@
       {
         "name": "CreateDomainClaimRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateDomainClaimRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43054,7 +43054,7 @@
       {
         "name": "CreateDomainRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateDomainRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43094,7 +43094,7 @@
       {
         "name": "CreateDomainResponse",
         "kind": "model",
-        "description": "Typed representation of the `CreateDomainResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43119,7 +43119,7 @@
           },
           {
             "name": "records",
-            "description": "Optional array value serialized in the `records` wire field."
+            "description": null
           },
           {
             "name": "region",
@@ -43142,7 +43142,7 @@
       {
         "name": "CreateEventRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateEventRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43158,7 +43158,7 @@
       {
         "name": "CreateEventResponse",
         "kind": "model",
-        "description": "Typed representation of the `CreateEventResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43218,7 +43218,7 @@
       {
         "name": "CreateInboxDraftResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `CreateInboxDraftResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43234,7 +43234,7 @@
       {
         "name": "CreateInboxLabelOptions",
         "kind": "model",
-        "description": "Typed representation of the `CreateInboxLabelOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43250,7 +43250,7 @@
       {
         "name": "CreateInboxLabelResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `CreateInboxLabelResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43266,7 +43266,7 @@
       {
         "name": "CreateInboxOptions",
         "kind": "model",
-        "description": "Typed representation of the `CreateInboxOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43290,7 +43290,7 @@
       {
         "name": "CreateInboxResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `CreateInboxResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43306,7 +43306,7 @@
       {
         "name": "CreateSegmentOptions",
         "kind": "model",
-        "description": "Typed representation of the `CreateSegmentOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43326,7 +43326,7 @@
       {
         "name": "CreateSegmentResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `CreateSegmentResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43342,7 +43342,7 @@
       {
         "name": "CreateSuppressionOptions",
         "kind": "model",
-        "description": "Typed representation of the `CreateSuppressionOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43354,7 +43354,7 @@
       {
         "name": "CreateSuppressionResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `CreateSuppressionResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43370,7 +43370,7 @@
       {
         "name": "CreateTemplateRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateTemplateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43403,14 +43403,14 @@
           },
           {
             "name": "variables",
-            "description": "Optional array value serialized in the `variables` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateTemplateResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `CreateTemplateResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43426,7 +43426,7 @@
       {
         "name": "CreateTopicOptions",
         "kind": "model",
-        "description": "Typed representation of the `CreateTopicOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43450,7 +43450,7 @@
       {
         "name": "CreateTopicResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `CreateTopicResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43466,7 +43466,7 @@
       {
         "name": "CreateWebhookRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateWebhookRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43482,7 +43482,7 @@
       {
         "name": "CreateWebhookResponse",
         "kind": "model",
-        "description": "Typed representation of the `CreateWebhookResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43502,7 +43502,7 @@
       {
         "name": "DeleteApiKeyResponse",
         "kind": "model",
-        "description": "Typed representation of the `DeleteApiKeyResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43522,7 +43522,7 @@
       {
         "name": "DeleteAutomationResponse",
         "kind": "model",
-        "description": "Typed representation of the `DeleteAutomationResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43542,7 +43542,7 @@
       {
         "name": "DeleteDomainResponse",
         "kind": "model",
-        "description": "Typed representation of the `DeleteDomainResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43562,7 +43562,7 @@
       {
         "name": "DeleteWebhookResponse",
         "kind": "model",
-        "description": "Typed representation of the `DeleteWebhookResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43582,7 +43582,7 @@
       {
         "name": "Domain",
         "kind": "model",
-        "description": "Typed representation of the `Domain` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43627,7 +43627,7 @@
           },
           {
             "name": "records",
-            "description": "Optional array value serialized in the `records` wire field."
+            "description": null
           }
         ]
       },
@@ -43650,7 +43650,7 @@
       {
         "name": "DomainClaim",
         "kind": "model",
-        "description": "Typed representation of the `DomainClaim` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43726,7 +43726,7 @@
       {
         "name": "DomainCreatedEvent",
         "kind": "model",
-        "description": "Typed representation of the `DomainCreatedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43739,14 +43739,14 @@
           },
           {
             "name": "data",
-            "description": "Required object value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "DomainDeletedEvent",
         "kind": "model",
-        "description": "Typed representation of the `DomainDeletedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43759,14 +43759,14 @@
           },
           {
             "name": "data",
-            "description": "Required object value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "DomainEventData",
         "kind": "model",
-        "description": "Typed representation of the `DomainEventData` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43798,7 +43798,7 @@
       {
         "name": "DomainRecord",
         "kind": "model",
-        "description": "Typed representation of the `DomainRecord` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43834,7 +43834,7 @@
       {
         "name": "DomainUpdatedEvent",
         "kind": "model",
-        "description": "Typed representation of the `DomainUpdatedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43847,14 +43847,14 @@
           },
           {
             "name": "data",
-            "description": "Required object value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "DuplicateAutomationResponse",
         "kind": "model",
-        "description": "Typed representation of the `DuplicateAutomationResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43870,7 +43870,7 @@
       {
         "name": "DuplicateBroadcastResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `DuplicateBroadcastResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43886,7 +43886,7 @@
       {
         "name": "DuplicateTemplateResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `DuplicateTemplateResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43902,7 +43902,7 @@
       {
         "name": "Email",
         "kind": "model",
-        "description": "Typed representation of the `Email` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43919,7 +43919,7 @@
           },
           {
             "name": "to",
-            "description": "Optional array value serialized in the `to` wire field."
+            "description": null
           },
           {
             "name": "from",
@@ -43962,7 +43962,7 @@
       {
         "name": "EmailBouncedEvent",
         "kind": "model",
-        "description": "Typed representation of the `EmailBouncedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -43975,21 +43975,21 @@
           },
           {
             "name": "data",
-            "description": "Required API value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "EmailBouncedEventData",
         "kind": "model",
-        "description": "Typed representation of the `EmailBouncedEventData` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "EmailClickedEvent",
         "kind": "model",
-        "description": "Typed representation of the `EmailClickedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44002,21 +44002,21 @@
           },
           {
             "name": "data",
-            "description": "Required API value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "EmailClickedEventData",
         "kind": "model",
-        "description": "Typed representation of the `EmailClickedEventData` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "EmailComplainedEvent",
         "kind": "model",
-        "description": "Typed representation of the `EmailComplainedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44029,14 +44029,14 @@
           },
           {
             "name": "data",
-            "description": "Required object value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "EmailDeliveredEvent",
         "kind": "model",
-        "description": "Typed representation of the `EmailDeliveredEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44049,14 +44049,14 @@
           },
           {
             "name": "data",
-            "description": "Required object value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "EmailDeliveryDelayedEvent",
         "kind": "model",
-        "description": "Typed representation of the `EmailDeliveryDelayedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44069,14 +44069,14 @@
           },
           {
             "name": "data",
-            "description": "Required object value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "EmailFailedEvent",
         "kind": "model",
-        "description": "Typed representation of the `EmailFailedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44089,14 +44089,14 @@
           },
           {
             "name": "data",
-            "description": "Required API value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "EmailFailedEventData",
         "kind": "model",
-        "description": "Typed representation of the `EmailFailedEventData` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -44135,7 +44135,7 @@
       {
         "name": "EmailOpenedEvent",
         "kind": "model",
-        "description": "Typed representation of the `EmailOpenedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44148,14 +44148,14 @@
           },
           {
             "name": "data",
-            "description": "Required object value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "EmailReceivedEvent",
         "kind": "model",
-        "description": "Typed representation of the `EmailReceivedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44168,14 +44168,14 @@
           },
           {
             "name": "data",
-            "description": "Required object value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "EmailReceivedEventData",
         "kind": "model",
-        "description": "Typed representation of the `EmailReceivedEventData` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44223,7 +44223,7 @@
       {
         "name": "EmailScheduledEvent",
         "kind": "model",
-        "description": "Typed representation of the `EmailScheduledEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44236,14 +44236,14 @@
           },
           {
             "name": "data",
-            "description": "Required object value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "EmailSentEvent",
         "kind": "model",
-        "description": "Typed representation of the `EmailSentEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44256,14 +44256,14 @@
           },
           {
             "name": "data",
-            "description": "Required object value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "EmailSuppressedEvent",
         "kind": "model",
-        "description": "Typed representation of the `EmailSuppressedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44276,21 +44276,21 @@
           },
           {
             "name": "data",
-            "description": "Required API value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "EmailSuppressedEventData",
         "kind": "model",
-        "description": "Typed representation of the `EmailSuppressedEventData` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "EmailTemplateInput",
         "kind": "model",
-        "description": "Typed representation of the `EmailTemplateInput` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44306,7 +44306,7 @@
       {
         "name": "Event",
         "kind": "model",
-        "description": "Typed representation of the `Event` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44338,7 +44338,7 @@
       {
         "name": "EventSummary",
         "kind": "model",
-        "description": "Typed representation of the `EventSummary` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44366,7 +44366,7 @@
       {
         "name": "ForwardInboxThreadEmailOptions",
         "kind": "model",
-        "description": "Typed representation of the `ForwardInboxThreadEmailOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44406,7 +44406,7 @@
       {
         "name": "ForwardInboxThreadEmailResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `ForwardInboxThreadEmailResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44418,7 +44418,7 @@
       {
         "name": "GetAudienceResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `GetAudienceResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44442,7 +44442,7 @@
       {
         "name": "GetBroadcastResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `GetBroadcastResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44510,14 +44510,14 @@
       {
         "name": "GetContactImportResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `GetContactImportResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetContactPropertyResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `GetContactPropertyResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44549,7 +44549,7 @@
       {
         "name": "GetContactResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `GetContactResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44589,7 +44589,7 @@
       {
         "name": "GetContactTopicsResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `GetContactTopicsResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44609,7 +44609,7 @@
       {
         "name": "GetEmailsMetricsResponse",
         "kind": "model",
-        "description": "Typed representation of the `GetEmailsMetricsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44649,7 +44649,7 @@
       {
         "name": "GetInboxAgentResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `GetInboxAgentResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44673,7 +44673,7 @@
       {
         "name": "GetInboxDraftResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `GetInboxDraftResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44741,7 +44741,7 @@
       {
         "name": "GetInboxResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `GetInboxResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44793,7 +44793,7 @@
       {
         "name": "GetInboxThreadEmailResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `GetInboxThreadEmailResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -44943,7 +44943,7 @@
       {
         "name": "GetReceivedEmailResponse",
         "kind": "model",
-        "description": "Typed representation of the `GetReceivedEmailResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -45011,7 +45011,7 @@
       {
         "name": "GetSegmentResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `GetSegmentResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -45043,7 +45043,7 @@
       {
         "name": "GetSuppressionResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `GetSuppressionResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -45075,7 +45075,7 @@
       {
         "name": "GetTopicResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `GetTopicResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -45111,7 +45111,7 @@
       {
         "name": "GetUsageResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `GetUsageResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -45120,42 +45120,42 @@
           },
           {
             "name": "emails",
-            "description": "Optional object value serialized in the `emails` wire field."
+            "description": null
           },
           {
             "name": "contacts",
-            "description": "Optional object value serialized in the `contacts` wire field."
+            "description": null
           },
           {
             "name": "segments",
-            "description": "Optional object value serialized in the `segments` wire field."
+            "description": null
           },
           {
             "name": "broadcasts",
-            "description": "Optional object value serialized in the `broadcasts` wire field."
+            "description": null
           },
           {
             "name": "ai_credits",
-            "description": "Optional object value serialized in the `ai_credits` wire field."
+            "description": null
           },
           {
             "name": "automation_runs",
-            "description": "Optional object value serialized in the `automation_runs` wire field."
+            "description": null
           },
           {
             "name": "domains",
-            "description": "Optional object value serialized in the `domains` wire field."
+            "description": null
           },
           {
             "name": "rate_limit",
-            "description": "Optional object value serialized in the `rate_limit` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetWebhookEventResponse",
         "kind": "model",
-        "description": "Typed representation of the `GetWebhookEventResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -45191,7 +45191,7 @@
       {
         "name": "GetWebhookResponse",
         "kind": "model",
-        "description": "Typed representation of the `GetWebhookResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -45227,7 +45227,7 @@
       {
         "name": "Inbox",
         "kind": "model",
-        "description": "Typed representation of the `Inbox` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -45279,7 +45279,7 @@
       {
         "name": "InboxAgent",
         "kind": "model",
-        "description": "Typed representation of the `InboxAgent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -45303,7 +45303,7 @@
       {
         "name": "InboxCreatedEvent",
         "kind": "model",
-        "description": "Typed representation of the `InboxCreatedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -45323,7 +45323,7 @@
       {
         "name": "InboxDeletedEvent",
         "kind": "model",
-        "description": "Typed representation of the `InboxDeletedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -45359,7 +45359,7 @@
       {
         "name": "InboxDraft",
         "kind": "model",
-        "description": "Typed representation of the `InboxDraft` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -45471,7 +45471,7 @@
       {
         "name": "InboxDraftCreatedEvent",
         "kind": "model",
-        "description": "Typed representation of the `InboxDraftCreatedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -45491,7 +45491,7 @@
       {
         "name": "InboxDraftDeletedEvent",
         "kind": "model",
-        "description": "Typed representation of the `InboxDraftDeletedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -45543,7 +45543,7 @@
       {
         "name": "InboxDraftListItem",
         "kind": "model",
-        "description": "Typed representation of the `InboxDraftListItem` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -45595,7 +45595,7 @@
       {
         "name": "InboxDraftSentEvent",
         "kind": "model",
-        "description": "Typed representation of the `InboxDraftSentEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -45655,7 +45655,7 @@
       {
         "name": "InboxDraftUpdatedEvent",
         "kind": "model",
-        "description": "Typed representation of the `InboxDraftUpdatedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -45675,7 +45675,7 @@
       {
         "name": "InboxEmailReceivedEvent",
         "kind": "model",
-        "description": "Typed representation of the `InboxEmailReceivedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -45695,7 +45695,7 @@
       {
         "name": "InboxEmailSentEvent",
         "kind": "model",
-        "description": "Typed representation of the `InboxEmailSentEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -45909,7 +45909,7 @@
       {
         "name": "InboxLabel",
         "kind": "model",
-        "description": "Typed representation of the `InboxLabel` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -45993,7 +45993,7 @@
       {
         "name": "InboxThreadAssignedEvent",
         "kind": "model",
-        "description": "Typed representation of the `InboxThreadAssignedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46049,7 +46049,7 @@
       {
         "name": "InboxThreadCreatedEvent",
         "kind": "model",
-        "description": "Typed representation of the `InboxThreadCreatedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46069,7 +46069,7 @@
       {
         "name": "InboxThreadEmail",
         "kind": "model",
-        "description": "Typed representation of the `InboxThreadEmail` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46133,7 +46133,7 @@
       {
         "name": "InboxThreadEmailAttachment",
         "kind": "model",
-        "description": "Typed representation of the `InboxThreadEmailAttachment` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46185,7 +46185,7 @@
       {
         "name": "InboxThreadFolderUpdatedEvent",
         "kind": "model",
-        "description": "Typed representation of the `InboxThreadFolderUpdatedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46237,7 +46237,7 @@
       {
         "name": "InboxThreadLabel",
         "kind": "model",
-        "description": "Typed representation of the `InboxThreadLabel` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46257,7 +46257,7 @@
       {
         "name": "InboxThreadLabelsUpdatedEvent",
         "kind": "model",
-        "description": "Typed representation of the `InboxThreadLabelsUpdatedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46309,7 +46309,7 @@
       {
         "name": "InboxThreadSearchResult",
         "kind": "model",
-        "description": "Typed representation of the `InboxThreadSearchResult` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -46348,7 +46348,7 @@
       {
         "name": "InboxThreadUnassignedEvent",
         "kind": "model",
-        "description": "Typed representation of the `InboxThreadUnassignedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46396,7 +46396,7 @@
       {
         "name": "InboxUpdatedEvent",
         "kind": "model",
-        "description": "Typed representation of the `InboxUpdatedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46416,7 +46416,7 @@
       {
         "name": "ListApiKeysResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListApiKeysResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46429,14 +46429,14 @@
           },
           {
             "name": "data",
-            "description": "Optional array value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListAttachmentsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListAttachmentsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46456,7 +46456,7 @@
       {
         "name": "ListAudiencesResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `ListAudiencesResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46472,7 +46472,7 @@
       {
         "name": "ListAutomationRunsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListAutomationRunsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46492,7 +46492,7 @@
       {
         "name": "ListAutomationsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListAutomationsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46512,7 +46512,7 @@
       {
         "name": "ListBroadcastClickedLinksResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `ListBroadcastClickedLinksResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46532,7 +46532,7 @@
       {
         "name": "ListBroadcastRecipientsResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `ListBroadcastRecipientsResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46552,7 +46552,7 @@
       {
         "name": "ListBroadcastsResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `ListBroadcastsResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46572,7 +46572,7 @@
       {
         "name": "ListContactImportsResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `ListContactImportsResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46592,7 +46592,7 @@
       {
         "name": "ListContactPropertiesResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `ListContactPropertiesResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46612,7 +46612,7 @@
       {
         "name": "ListContactSegmentsResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `ListContactSegmentsResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46632,7 +46632,7 @@
       {
         "name": "ListContactsResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `ListContactsResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46652,7 +46652,7 @@
       {
         "name": "ListDomainsItem",
         "kind": "model",
-        "description": "Typed representation of the `ListDomainsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46692,7 +46692,7 @@
       {
         "name": "ListDomainsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListDomainsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46705,14 +46705,14 @@
           },
           {
             "name": "data",
-            "description": "Optional array value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListEmailsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListEmailsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46732,7 +46732,7 @@
       {
         "name": "ListEventsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListEventsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46752,7 +46752,7 @@
       {
         "name": "ListInboxDraftsResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `ListInboxDraftsResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46772,7 +46772,7 @@
       {
         "name": "ListInboxesResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `ListInboxesResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46792,7 +46792,7 @@
       {
         "name": "ListInboxLabelsResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `ListInboxLabelsResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46808,7 +46808,7 @@
       {
         "name": "ListInboxThreadEmailsResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `ListInboxThreadEmailsResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46828,7 +46828,7 @@
       {
         "name": "ListInboxThreadsResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `ListInboxThreadsResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46848,7 +46848,7 @@
       {
         "name": "ListLogsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListLogsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46868,7 +46868,7 @@
       {
         "name": "ListOAuthGrantsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListOAuthGrantsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46881,14 +46881,14 @@
           },
           {
             "name": "data",
-            "description": "Optional array value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListReceivedEmailsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListReceivedEmailsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46935,7 +46935,7 @@
       {
         "name": "ListSegmentsResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `ListSegmentsResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46955,7 +46955,7 @@
       {
         "name": "ListSuppressionsResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `ListSuppressionsResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46975,7 +46975,7 @@
       {
         "name": "ListTemplatesResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `ListTemplatesResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -46995,7 +46995,7 @@
       {
         "name": "ListTopicsResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `ListTopicsResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47015,7 +47015,7 @@
       {
         "name": "ListWebhookEventAttemptsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListWebhookEventAttemptsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47035,7 +47035,7 @@
       {
         "name": "ListWebhookEventsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListWebhookEventsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47055,7 +47055,7 @@
       {
         "name": "ListWebhooksResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListWebhooksResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47075,7 +47075,7 @@
       {
         "name": "Log",
         "kind": "model",
-        "description": "Typed representation of the `Log` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47119,7 +47119,7 @@
       {
         "name": "LogSummary",
         "kind": "model",
-        "description": "Typed representation of the `LogSummary` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47151,7 +47151,7 @@
       {
         "name": "OAuthGrant",
         "kind": "model",
-        "description": "Typed representation of the `OAuthGrant` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47187,7 +47187,7 @@
       {
         "name": "OutboundEmailEventData",
         "kind": "model",
-        "description": "Typed representation of the `OutboundEmailEventData` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47255,7 +47255,7 @@
       {
         "name": "PatchAutomationResponse",
         "kind": "model",
-        "description": "Typed representation of the `PatchAutomationResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47271,7 +47271,7 @@
       {
         "name": "PublishTemplateResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `PublishTemplateResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47287,7 +47287,7 @@
       {
         "name": "RemoveAudienceResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `RemoveAudienceResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47307,7 +47307,7 @@
       {
         "name": "RemoveBroadcastResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `RemoveBroadcastResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47327,7 +47327,7 @@
       {
         "name": "RemoveContactFromSegmentResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `RemoveContactFromSegmentResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47351,7 +47351,7 @@
       {
         "name": "RemoveContactPropertyResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `RemoveContactPropertyResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47371,7 +47371,7 @@
       {
         "name": "RemoveContactResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `RemoveContactResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47391,7 +47391,7 @@
       {
         "name": "RemoveEventResponse",
         "kind": "model",
-        "description": "Typed representation of the `RemoveEventResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47411,7 +47411,7 @@
       {
         "name": "RemoveInboxDraftResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `RemoveInboxDraftResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47431,7 +47431,7 @@
       {
         "name": "RemoveInboxLabelResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `RemoveInboxLabelResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47451,7 +47451,7 @@
       {
         "name": "RemoveInboxResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `RemoveInboxResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47471,7 +47471,7 @@
       {
         "name": "RemoveInboxThreadResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `RemoveInboxThreadResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47491,7 +47491,7 @@
       {
         "name": "RemoveSegmentResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `RemoveSegmentResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47511,7 +47511,7 @@
       {
         "name": "RemoveSuppressionResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `RemoveSuppressionResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47531,7 +47531,7 @@
       {
         "name": "RemoveTemplateResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `RemoveTemplateResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47551,7 +47551,7 @@
       {
         "name": "RemoveTopicResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `RemoveTopicResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47571,7 +47571,7 @@
       {
         "name": "ReplayWebhookEventResponse",
         "kind": "model",
-        "description": "Typed representation of the `ReplayWebhookEventResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47627,7 +47627,7 @@
       {
         "name": "ReplyInboxThreadEmailResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `ReplyInboxThreadEmailResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47639,7 +47639,7 @@
       {
         "name": "RetrievedAttachment",
         "kind": "model",
-        "description": "Typed representation of the `RetrievedAttachment` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47683,7 +47683,7 @@
       {
         "name": "RevokeOAuthGrantResponse",
         "kind": "model",
-        "description": "Typed representation of the `RevokeOAuthGrantResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47707,7 +47707,7 @@
       {
         "name": "RotateWebhookSigningSecretResponse",
         "kind": "model",
-        "description": "Typed representation of the `RotateWebhookSigningSecretResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47727,7 +47727,7 @@
       {
         "name": "SearchInboxThreadsResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `SearchInboxThreadsResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47747,7 +47747,7 @@
       {
         "name": "SendBroadcastOptions",
         "kind": "model",
-        "description": "Typed representation of the `SendBroadcastOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47759,7 +47759,7 @@
       {
         "name": "SendBroadcastResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `SendBroadcastResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47771,7 +47771,7 @@
       {
         "name": "SendEmailRequest",
         "kind": "model",
-        "description": "Typed representation of the `SendEmailRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47820,11 +47820,11 @@
           },
           {
             "name": "attachments",
-            "description": "Optional array value serialized in the `attachments` wire field."
+            "description": null
           },
           {
             "name": "tags",
-            "description": "Optional array value serialized in the `tags` wire field."
+            "description": null
           },
           {
             "name": "topic_id",
@@ -47835,7 +47835,7 @@
       {
         "name": "SendEmailResponse",
         "kind": "model",
-        "description": "Typed representation of the `SendEmailResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47847,7 +47847,7 @@
       {
         "name": "SendEventRequest",
         "kind": "model",
-        "description": "Typed representation of the `SendEventRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47871,7 +47871,7 @@
       {
         "name": "SendEventResponse",
         "kind": "model",
-        "description": "Typed representation of the `SendEventResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47887,7 +47887,7 @@
       {
         "name": "SendInboxDraftOptions",
         "kind": "model",
-        "description": "Typed representation of the `SendInboxDraftOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47899,7 +47899,7 @@
       {
         "name": "SendInboxDraftResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `SendInboxDraftResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47911,7 +47911,7 @@
       {
         "name": "ShareEmailOptions",
         "kind": "model",
-        "description": "Typed representation of the `ShareEmailOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47923,7 +47923,7 @@
       {
         "name": "ShareEmailResponse",
         "kind": "model",
-        "description": "Typed representation of the `ShareEmailResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47943,7 +47943,7 @@
       {
         "name": "StopAutomationResponse",
         "kind": "model",
-        "description": "Typed representation of the `StopAutomationResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47963,7 +47963,7 @@
       {
         "name": "SuppressionAddedEvent",
         "kind": "model",
-        "description": "Typed representation of the `SuppressionAddedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -47976,14 +47976,14 @@
           },
           {
             "name": "data",
-            "description": "Required object value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "SuppressionEventData",
         "kind": "model",
-        "description": "Typed representation of the `SuppressionEventData` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48011,7 +48011,7 @@
       {
         "name": "SuppressionRemovedEvent",
         "kind": "model",
-        "description": "Typed representation of the `SuppressionRemovedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48024,7 +48024,7 @@
           },
           {
             "name": "data",
-            "description": "Required object value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
@@ -48042,7 +48042,7 @@
       {
         "name": "Tag",
         "kind": "model",
-        "description": "Typed representation of the `Tag` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48058,7 +48058,7 @@
       {
         "name": "Template",
         "kind": "model",
-        "description": "Typed representation of the `Template` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48103,7 +48103,7 @@
           },
           {
             "name": "variables",
-            "description": "Optional array value serialized in the `variables` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -48130,7 +48130,7 @@
       {
         "name": "TemplateListItem",
         "kind": "model",
-        "description": "Typed representation of the `TemplateListItem` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48166,7 +48166,7 @@
       {
         "name": "TemplateVariable",
         "kind": "model",
-        "description": "Typed representation of the `TemplateVariable` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48198,7 +48198,7 @@
       {
         "name": "TemplateVariableInput",
         "kind": "model",
-        "description": "Typed representation of the `TemplateVariableInput` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48218,7 +48218,7 @@
       {
         "name": "TopicCreatedEvent",
         "kind": "model",
-        "description": "Typed representation of the `TopicCreatedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48231,14 +48231,14 @@
           },
           {
             "name": "data",
-            "description": "Required object value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "TopicDeletedEvent",
         "kind": "model",
-        "description": "Typed representation of the `TopicDeletedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48251,14 +48251,14 @@
           },
           {
             "name": "data",
-            "description": "Required object value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "TopicEventData",
         "kind": "model",
-        "description": "Typed representation of the `TopicEventData` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48294,7 +48294,7 @@
       {
         "name": "TopicUpdatedEvent",
         "kind": "model",
-        "description": "Typed representation of the `TopicUpdatedEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48307,14 +48307,14 @@
           },
           {
             "name": "data",
-            "description": "Required object value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "UpdateApiKeyRequest",
         "kind": "model",
-        "description": "Typed representation of the `UpdateApiKeyRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48326,7 +48326,7 @@
       {
         "name": "UpdateApiKeyResponse",
         "kind": "model",
-        "description": "Typed representation of the `UpdateApiKeyResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48342,7 +48342,7 @@
       {
         "name": "UpdateBroadcastOptions",
         "kind": "model",
-        "description": "Typed representation of the `UpdateBroadcastOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48390,7 +48390,7 @@
       {
         "name": "UpdateBroadcastResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `UpdateBroadcastResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48406,7 +48406,7 @@
       {
         "name": "UpdateContactOptions",
         "kind": "model",
-        "description": "Typed representation of the `UpdateContactOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48434,7 +48434,7 @@
       {
         "name": "UpdateContactPropertyOptions",
         "kind": "model",
-        "description": "Typed representation of the `UpdateContactPropertyOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48446,7 +48446,7 @@
       {
         "name": "UpdateContactPropertyResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `UpdateContactPropertyResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48462,7 +48462,7 @@
       {
         "name": "UpdateContactResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `UpdateContactResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48478,19 +48478,19 @@
       {
         "name": "UpdateContactTopicsOptions",
         "kind": "model",
-        "description": "Typed representation of the `UpdateContactTopicsOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "topics",
-            "description": "Required array value serialized in the `topics` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "UpdateContactTopicsResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `UpdateContactTopicsResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48510,7 +48510,7 @@
       {
         "name": "UpdateDomainOptions",
         "kind": "model",
-        "description": "Typed representation of the `UpdateDomainOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48538,7 +48538,7 @@
       {
         "name": "UpdateDomainResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `UpdateDomainResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48554,7 +48554,7 @@
       {
         "name": "UpdateEmailOptions",
         "kind": "model",
-        "description": "Typed representation of the `UpdateEmailOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48566,7 +48566,7 @@
       {
         "name": "UpdateEventRequest",
         "kind": "model",
-        "description": "Typed representation of the `UpdateEventRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48578,7 +48578,7 @@
       {
         "name": "UpdateEventResponse",
         "kind": "model",
-        "description": "Typed representation of the `UpdateEventResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48614,7 +48614,7 @@
       {
         "name": "UpdateInboxAgentResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `UpdateInboxAgentResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48666,7 +48666,7 @@
       {
         "name": "UpdateInboxDraftResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `UpdateInboxDraftResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48734,7 +48734,7 @@
       {
         "name": "UpdateInboxLabelOptions",
         "kind": "model",
-        "description": "Typed representation of the `UpdateInboxLabelOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48750,7 +48750,7 @@
       {
         "name": "UpdateInboxLabelResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `UpdateInboxLabelResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48782,7 +48782,7 @@
       {
         "name": "UpdateInboxResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `UpdateInboxResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48854,7 +48854,7 @@
       {
         "name": "UpdateSegmentOptions",
         "kind": "model",
-        "description": "Typed representation of the `UpdateSegmentOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48866,7 +48866,7 @@
       {
         "name": "UpdateSegmentResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `UpdateSegmentResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48882,7 +48882,7 @@
       {
         "name": "UpdateTemplateOptions",
         "kind": "model",
-        "description": "Typed representation of the `UpdateTemplateOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48915,14 +48915,14 @@
           },
           {
             "name": "variables",
-            "description": "Optional array value serialized in the `variables` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "UpdateTemplateResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `UpdateTemplateResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48938,7 +48938,7 @@
       {
         "name": "UpdateTopicOptions",
         "kind": "model",
-        "description": "Typed representation of the `UpdateTopicOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48958,7 +48958,7 @@
       {
         "name": "UpdateTopicResponseSuccess",
         "kind": "model",
-        "description": "Typed representation of the `UpdateTopicResponseSuccess` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48974,7 +48974,7 @@
       {
         "name": "UpdateWebhookRequest",
         "kind": "model",
-        "description": "Typed representation of the `UpdateWebhookRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -48994,7 +48994,7 @@
       {
         "name": "UpdateWebhookResponse",
         "kind": "model",
-        "description": "Typed representation of the `UpdateWebhookResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -49010,7 +49010,7 @@
       {
         "name": "VerifyDomainResponse",
         "kind": "model",
-        "description": "Typed representation of the `VerifyDomainResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -49026,7 +49026,7 @@
       {
         "name": "WebhookDomainRecord",
         "kind": "model",
-        "description": "Typed representation of the `WebhookDomainRecord` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -49062,7 +49062,7 @@
       {
         "name": "WebhookEventAttachment",
         "kind": "model",
-        "description": "Typed representation of the `WebhookEventAttachment` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -49090,7 +49090,7 @@
       {
         "name": "WebhookEventBounce",
         "kind": "model",
-        "description": "Typed representation of the `WebhookEventBounce` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -49114,7 +49114,7 @@
       {
         "name": "WebhookEventClick",
         "kind": "model",
-        "description": "Typed representation of the `WebhookEventClick` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -49138,7 +49138,7 @@
       {
         "name": "WebhookEventFailed",
         "kind": "model",
-        "description": "Typed representation of the `WebhookEventFailed` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -49150,7 +49150,7 @@
       {
         "name": "WebhookEventSuppressed",
         "kind": "model",
-        "description": "Typed representation of the `WebhookEventSuppressed` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {

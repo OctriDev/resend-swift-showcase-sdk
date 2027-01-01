@@ -3,8 +3,6 @@
 
 import Foundation
 
-// UpdateInbox domain models
-
 public typealias UpdateInboxDraftResponseSuccess = InboxDraft
 
 public typealias UpdateInboxThreadResponseSuccess = InboxThreadSummary

@@ -10,7 +10,7 @@ import Foundation
 public enum ContactsMethods {}
 
 extension ContactsMethods {
-    public struct ContactsCreateOptions: Codable {
+    public struct ContactsCreateOptions: Codable, Sendable {
         public var email: String
         public var firstName: String?
         public var lastName: String?

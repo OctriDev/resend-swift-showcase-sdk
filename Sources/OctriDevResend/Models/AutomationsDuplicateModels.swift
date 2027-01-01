@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Automations domain models
-
-/// Typed representation of the `DuplicateAutomationResponse` API schema.
-public struct DuplicateAutomationResponse: Codable, SdkResource {
+public struct DuplicateAutomationResponse: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "automation"
     public var object: String?

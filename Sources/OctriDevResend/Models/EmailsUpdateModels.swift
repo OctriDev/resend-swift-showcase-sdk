@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Emails domain models
-
-/// Typed representation of the `UpdateEmailOptions` API schema.
-public struct UpdateEmailOptions: Codable, SdkResource {
+public struct UpdateEmailOptions: Codable, Sendable, SdkResource {
     /// Schedule email to be sent later. The date should be in ISO 8601 format.
     public var scheduledAt: String?
     public var sdkResource = SdkResourceContext()

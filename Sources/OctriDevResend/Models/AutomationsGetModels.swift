@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Automations domain models
-
-/// Typed representation of the `Automation` API schema.
-public struct Automation: Codable, SdkResource {
+public struct Automation: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "automation"
     public var object: String?
@@ -75,7 +72,7 @@ extension Automation {
 }
 
 /// A step as returned when retrieving an automation.
-public struct AutomationStepResponse: Codable {
+public struct AutomationStepResponse: Codable, Sendable {
     /// The unique key of this step within the automation graph.
     public var key: String?
     /// The type of automation step.

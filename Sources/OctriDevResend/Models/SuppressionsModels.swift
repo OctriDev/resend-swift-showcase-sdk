@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Suppressions domain models
-
 /// Provide either `emails` or `ids`, but not both.
-public struct BatchRemoveSuppressionsOptions: Codable {
+public struct BatchRemoveSuppressionsOptions: Codable, Sendable {
     /// Email addresses to remove from the suppression list.
     /// - Example: ["steve.wozniak@gmail.com"]
     public var emails: [String]?
@@ -45,8 +43,7 @@ extension BatchRemoveSuppressionsOptions {
     }
 }
 
-/// Typed representation of the `BatchAddSuppressionsResponseSuccess` API schema.
-public struct BatchAddSuppressionsResponseSuccess: Codable, SdkResource {
+public struct BatchAddSuppressionsResponseSuccess: Codable, Sendable, SdkResource {
     /// Array containing the created suppressions.
     public var data: [BatchAddSuppressionsResponseSuccessDataItem]?
     public var sdkResource = SdkResourceContext()
@@ -67,8 +64,7 @@ extension BatchAddSuppressionsResponseSuccess {
     }
 }
 
-/// Typed representation of the `RemoveSuppressionResponseSuccess` API schema.
-public struct RemoveSuppressionResponseSuccess: Codable, SdkResource {
+public struct RemoveSuppressionResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "suppression"
     public var object: String?
@@ -102,8 +98,7 @@ extension RemoveSuppressionResponseSuccess {
     }
 }
 
-/// Typed representation of the `CreateSuppressionResponseSuccess` API schema.
-public struct CreateSuppressionResponseSuccess: Codable, SdkResource {
+public struct CreateSuppressionResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "suppression"
     public var object: String?
@@ -131,8 +126,7 @@ extension CreateSuppressionResponseSuccess {
     }
 }
 
-/// Required object value serialized in the `data[]` wire field.
-public struct ListSuppressionsResponseSuccessDataItem: Codable {
+public struct ListSuppressionsResponseSuccessDataItem: Codable, Sendable {
     /// Unique identifier for the suppression.
     /// - Example: "e169aa45-1ecf-4183-9955-b1499d5701d3"
     public var id: String?
@@ -183,8 +177,7 @@ extension ListSuppressionsResponseSuccessDataItem {
     }
 }
 
-/// Required object value serialized in the `data[]` wire field.
-public struct BatchRemoveSuppressionsResponseSuccessDataItem: Codable {
+public struct BatchRemoveSuppressionsResponseSuccessDataItem: Codable, Sendable {
     /// Type of the object.
     /// - Example: "suppression"
     public var object: String?
@@ -217,8 +210,7 @@ extension BatchRemoveSuppressionsResponseSuccessDataItem {
     }
 }
 
-/// Typed representation of the `BatchRemoveSuppressionsResponseSuccess` API schema.
-public struct BatchRemoveSuppressionsResponseSuccess: Codable, SdkResource {
+public struct BatchRemoveSuppressionsResponseSuccess: Codable, Sendable, SdkResource {
     /// Array containing the removed suppressions.
     public var data: [BatchRemoveSuppressionsResponseSuccessDataItem]?
     public var sdkResource = SdkResourceContext()
@@ -239,8 +231,7 @@ extension BatchRemoveSuppressionsResponseSuccess {
     }
 }
 
-/// Typed representation of the `ListSuppressionsResponseSuccess` API schema.
-public struct ListSuppressionsResponseSuccess: Codable, SdkResource {
+public struct ListSuppressionsResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?
@@ -272,8 +263,7 @@ extension ListSuppressionsResponseSuccess {
     }
 }
 
-/// Typed representation of the `CreateSuppressionOptions` API schema.
-public struct CreateSuppressionOptions: Codable {
+public struct CreateSuppressionOptions: Codable, Sendable {
     /// Email address to suppress.
     /// - Example: "steve.wozniak@gmail.com"
     public var email: String
@@ -294,8 +284,7 @@ extension CreateSuppressionOptions {
     }
 }
 
-/// Required object value serialized in the `data[]` wire field.
-public struct BatchAddSuppressionsResponseSuccessDataItem: Codable {
+public struct BatchAddSuppressionsResponseSuccessDataItem: Codable, Sendable {
     /// Type of the object.
     /// - Example: "suppression"
     public var object: String?
@@ -322,8 +311,7 @@ extension BatchAddSuppressionsResponseSuccessDataItem {
     }
 }
 
-/// Typed representation of the `GetSuppressionResponseSuccess` API schema.
-public struct GetSuppressionResponseSuccess: Codable, SdkResource {
+public struct GetSuppressionResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "suppression"
     public var object: String?
@@ -382,8 +370,7 @@ extension GetSuppressionResponseSuccess {
     }
 }
 
-/// Typed representation of the `BatchAddSuppressionsOptions` API schema.
-public struct BatchAddSuppressionsOptions: Codable {
+public struct BatchAddSuppressionsOptions: Codable, Sendable {
     /// Email addresses to suppress.
     /// - Example: ["steve.wozniak@gmail.com"]
     public var emails: [String]

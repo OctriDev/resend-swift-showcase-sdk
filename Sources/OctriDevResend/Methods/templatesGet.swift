@@ -8,7 +8,28 @@ import Foundation
 #endif
 
 extension TemplatesMethods {
-    public struct TemplatesUpdateOptions: Codable {
+    /// Retrieves a template by its ID or alias. Use the returned details to inspect the template content, variables,
+    /// and publication status.
+    ///
+    /// - Parameters:
+    ///   - id: The Template ID or alias.
+    public static func templatesGet(
+        config: ClientConfig,
+        id: String,
+        requestOptions: RequestOptions? = nil
+    ) async throws -> Template {
+        let responseEnvelope: SdkResponse<Template> = try await sdkRequest(
+            "GET",
+            ["/templates/", sdkPathParameter("id", id)].joined(),
+            config: config,
+            decoder: .json,
+            operationId: "templatesGet",
+            options: requestOptions
+        )
+        return responseEnvelope.sdkResource()
+    }
+
+    public struct TemplatesUpdateOptions: Codable, Sendable {
         public var id: String
         public var name: String?
         public var alias: String?
@@ -55,7 +76,6 @@ extension TemplatesMethods {
     ///   - replyTo: Reply-to email addresses.
     ///   - html: The HTML version of the template.
     ///   - text: The plain text version of the template.
-    ///   - variables: Optional array value serialized in the `variables` wire field.
     public static func templatesUpdate(
         config: ClientConfig,
         options: TemplatesUpdateOptions,
@@ -70,27 +90,6 @@ extension TemplatesMethods {
             body: requestBody,
             decoder: .json,
             operationId: "templatesUpdate",
-            options: requestOptions
-        )
-        return responseEnvelope.sdkResource()
-    }
-
-    /// Deletes a template selected by its ID or alias. Use this operation when you want to remove the template; the
-    /// response indicates whether it was deleted.
-    ///
-    /// - Parameters:
-    ///   - id: The Template ID or alias.
-    public static func templatesRemove(
-        config: ClientConfig,
-        id: String,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> RemoveTemplateResponseSuccess {
-        let responseEnvelope: SdkResponse<RemoveTemplateResponseSuccess> = try await sdkRequest(
-            "DELETE",
-            ["/templates/", sdkPathParameter("id", id)].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "templatesRemove",
             options: requestOptions
         )
         return responseEnvelope.sdkResource()

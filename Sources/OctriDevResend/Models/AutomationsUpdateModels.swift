@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Automations domain models
-
-/// Typed representation of the `PatchAutomationResponse` API schema.
-public struct PatchAutomationResponse: Codable, SdkResource {
+public struct PatchAutomationResponse: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "automation"
     public var object: String?
@@ -35,7 +32,7 @@ extension PatchAutomationResponse {
 
 /// At least one of `name`, `status`, or `steps` and `connections` must be provided. When updating the workflow
 /// graph, both `steps` and `connections` must be provided together.
-public struct PatchAutomationRequest: Codable {
+public struct PatchAutomationRequest: Codable, Sendable {
     /// The name of the automation.
     public var name: String?
     /// The status of the automation.

@@ -17,6 +17,7 @@ extension AudiencesMethods {
     ///   - id: The Audience ID.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func audiencesRemove(
         config: ClientConfig,
         id: String,
@@ -42,6 +43,7 @@ extension AudiencesMethods {
     ///   - id: The Audience ID.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func audiencesGet(
         config: ClientConfig,
         id: String,

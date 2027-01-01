@@ -3,10 +3,8 @@
 
 import Foundation
 
-// InboxEvent domain models
-
 /// The email carried by an inbox webhook event. It has no `html` or `text`.
-public struct InboxEventEmail: Codable {
+public struct InboxEventEmail: Codable, Sendable {
     /// The ID of the email.
     /// - Example: "4ef9a417-02e9-4d39-ad75-9611e0fcc33c"
     public var id: String
@@ -106,7 +104,7 @@ extension InboxEventEmail {
 }
 
 /// An attachment on an email in an inbox webhook event.
-public struct InboxEventEmailAttachment: Codable {
+public struct InboxEventEmailAttachment: Codable, Sendable {
     /// The ID of the attachment.
     /// - Example: "2a0c9ce0-3112-4728-976e-47ddcd16a318"
     public var id: String
@@ -140,7 +138,7 @@ extension InboxEventEmailAttachment {
 }
 
 /// The draft carried by an inbox webhook event. It has no `html` or `text`.
-public struct InboxEventDraft: Codable {
+public struct InboxEventDraft: Codable, Sendable {
     /// The object type. Always `inbox_draft`.
     /// - Example: "inbox_draft"
     public var object: String
@@ -268,7 +266,7 @@ extension InboxEventDraft {
 }
 
 /// The data of an `inbox.created` or `inbox.updated` event.
-public struct InboxEventData: Codable {
+public struct InboxEventData: Codable, Sendable {
     /// What made the change.
     /// - Example: "dashboard"
     public var source: InboxEventSource

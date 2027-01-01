@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Broadcasts domain models
-
-/// Required object value serialized in the `clicked_links[]` wire field.
-public struct ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem: Codable {
+public struct ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem: Codable, Sendable {
     /// The clicked URL.
     /// - Example: "https://resend.com/pricing"
     public var url: String?
@@ -37,8 +34,7 @@ public typealias ListBroadcastRecipientsResponseSuccessDataItemClickedLinksList 
     ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem
 ]
 
-/// Required object value serialized in the `data[]` wire field.
-public struct ListBroadcastRecipientsResponseSuccessDataItem: Codable {
+public struct ListBroadcastRecipientsResponseSuccessDataItem: Codable, Sendable {
     /// Opaque cursor identifying this row, used for pagination.
     /// - Example: "b2Zmc2V0OjA"
     public var id: String?
@@ -94,8 +90,7 @@ extension ListBroadcastRecipientsResponseSuccessDataItem {
     }
 }
 
-/// Typed representation of the `ListBroadcastRecipientsResponseSuccess` API schema.
-public struct ListBroadcastRecipientsResponseSuccess: Codable, SdkResource {
+public struct ListBroadcastRecipientsResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?

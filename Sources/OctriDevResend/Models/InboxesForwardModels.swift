@@ -3,10 +3,7 @@
 
 import Foundation
 
-// InboxesForward domain models
-
-/// Typed representation of the `ForwardInboxThreadEmailOptions` API schema.
-public struct ForwardInboxThreadEmailOptions: Codable {
+public struct ForwardInboxThreadEmailOptions: Codable, Sendable {
     /// Recipient email address. For multiple addresses, send as an array of strings. Must name at least one
     /// address. `to`, `cc` and `bcc` combined cannot exceed 50 recipients. Each address is `email@example.com` or
     /// `Name <email@example.com>`. An address that is not valid returns a 422.
@@ -59,7 +56,7 @@ public struct ForwardInboxThreadEmailOptions: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cc
         case bcc
         case attachments
@@ -124,8 +121,7 @@ extension ForwardInboxThreadEmailOptions {
     }
 }
 
-/// Typed representation of the `ForwardInboxThreadEmailResponseSuccess` API schema.
-public struct ForwardInboxThreadEmailResponseSuccess: Codable, SdkResource {
+public struct ForwardInboxThreadEmailResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the sent email. Use it with the emails endpoints.
     /// - Example: "6a0c8e58-3d9e-4f7a-8b14-2e3f4a5b6c71"
     public var id: String
@@ -149,7 +145,7 @@ extension ForwardInboxThreadEmailResponseSuccess {
     }
 }
 
-public indirect enum ForwardInboxThreadEmailOptionsBcc {
+public indirect enum ForwardInboxThreadEmailOptionsBcc: Sendable {
     case stringValue(String)
     case stringList([String])
 }
@@ -186,7 +182,7 @@ extension ForwardInboxThreadEmailOptionsBcc: ExpressibleByArrayLiteral {
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-public indirect enum ForwardInboxThreadEmailOptionsCc {
+public indirect enum ForwardInboxThreadEmailOptionsCc: Sendable {
     case stringValue(String)
     case stringList([String])
 }
@@ -223,7 +219,7 @@ extension ForwardInboxThreadEmailOptionsCc: ExpressibleByArrayLiteral {
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-public indirect enum ForwardInboxThreadEmailOptionsTo {
+public indirect enum ForwardInboxThreadEmailOptionsTo: Sendable {
     case stringValue(String)
     case stringList([String])
 }

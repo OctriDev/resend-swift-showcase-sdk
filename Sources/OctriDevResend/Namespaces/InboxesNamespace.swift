@@ -7,14 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class InboxesNamespace {
+public final class InboxesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates an inbox that sends and receives email at an address on one of the team's domains. Supply `email_address`
-/// and choose whether to enable `forwarding`; the domain's verification requirements depend on that setting.
+    /// Creates an inbox that sends and receives email at an address on one of the team's domains. Supply
+    /// `email_address` and choose whether to enable `forwarding`; the domain's verification requirements depend on that
+    /// setting.
     ///
     /// Creates an inbox that sends and receives email at an address on one of your domains. The domain must belong to
     /// the team. Without `forwarding`, the domain must have receiving enabled, with DKIM and SPF verified and the
@@ -40,8 +41,8 @@ public class InboxesNamespace {
         )
     }
 
-/// Lists the team's inboxes, ordered from newest to oldest. Use `after` or `before` with an inbox ID to navigate the
-/// results; list items include fewer fields than an individual inbox record.
+    /// Lists the team's inboxes, ordered from newest to oldest. Use `after` or `before` with an inbox ID to navigate
+    /// the results; list items include fewer fields than an individual inbox record.
     ///
     /// Returns the inboxes of the team, newest first. The list items carry fewer fields than a single inbox. Retrieve
     /// an inbox to get all its fields. The `after` and `before` cursors take an inbox ID, and only one of them can be
@@ -61,14 +62,14 @@ public class InboxesNamespace {
         )
     }
 
-/// Retrieves a single inbox by its ID or email address. Use an email address for a case-insensitive address lookup, or
-/// a UUID to look up the inbox by ID.
+    /// Retrieves a single inbox by its ID or email address. Use an email address for a case-insensitive address lookup,
+    /// or a UUID to look up the inbox by ID.
     public func get(inboxId: String, requestOptions: RequestOptions? = nil) async throws -> Inbox {
         return try await InboxesMethods.inboxesGet(config: config, inboxId: inboxId, requestOptions: requestOptions)
     }
 
-/// Updates an inbox's internal name or the sender name recipients see. Provide at least one of `name` or `from_name`;
-/// omitted values remain unchanged.
+    /// Updates an inbox's internal name or the sender name recipients see. Provide at least one of `name` or
+    /// `from_name`; omitted values remain unchanged.
     ///
     /// Updates the internal name of the inbox or the name recipients see when mail is sent from it. At least one of
     /// `name` or `from_name` is required.
@@ -87,7 +88,7 @@ public class InboxesNamespace {
         )
     }
 
-/// Deletes an existing inbox. Use its UUID as `inbox_id`; an email address is not accepted for this operation.
+    /// Deletes an existing inbox. Use its UUID as `inbox_id`; an email address is not accepted for this operation.
     ///
     /// Removes the inbox. An inbox that does not exist or was already removed returns a 404 not_found.
     public func remove(

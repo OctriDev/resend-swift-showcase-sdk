@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Contacts domain models
-
-/// Typed representation of the `ContactImport` API schema.
-public struct ContactImport: Codable {
+public struct ContactImport: Codable, Sendable {
     /// Type of the response object.
     /// - Example: "contact_import"
     public var object: String?
@@ -22,7 +19,6 @@ public struct ContactImport: Codable {
     /// Timestamp indicating when the contact import completed.
     /// - Example: "2023-10-06 23:50:56.678+00"
     public var completedAt: String?
-    /// Optional object value serialized in the `counts` wire field.
     public var counts: ContactImportCounts?
 
     enum CodingKeys: String, CodingKey {
@@ -69,8 +65,7 @@ extension ContactImport {
     }
 }
 
-/// Typed representation of the `ContactImportCounts` API schema.
-public struct ContactImportCounts: Codable {
+public struct ContactImportCounts: Codable, Sendable {
     /// Total number of rows processed by the import.
     /// - Example: 100
     public var total: Int?

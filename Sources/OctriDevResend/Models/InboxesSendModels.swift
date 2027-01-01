@@ -3,10 +3,7 @@
 
 import Foundation
 
-// InboxesSend domain models
-
-/// Typed representation of the `SendInboxDraftOptions` API schema.
-public struct SendInboxDraftOptions: Codable {
+public struct SendInboxDraftOptions: Codable, Sendable {
     /// Custom headers to add to the email. The `In-Reply-To`, `References` and `Reply-To` headers are set by Resend
     /// and cannot be set here. Sending one of them, in any letter case, returns a 422. Header names cannot be
     /// empty, and names and values cannot contain line breaks or null characters, or the request returns a 422.
@@ -21,7 +18,7 @@ public struct SendInboxDraftOptions: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case headers
     }
 
@@ -46,8 +43,7 @@ extension SendInboxDraftOptions {
     }
 }
 
-/// Typed representation of the `SendInboxDraftResponseSuccess` API schema.
-public struct SendInboxDraftResponseSuccess: Codable, SdkResource {
+public struct SendInboxDraftResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the sent email. Use it with the emails endpoints.
     /// - Example: "6a0c8e58-3d9e-4f7a-8b14-2e3f4a5b6c71"
     public var id: String

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Audiences domain models
-
-/// Typed representation of the `GetAudienceResponseSuccess` API schema.
-public struct GetAudienceResponseSuccess: Codable, SdkResource {
+public struct GetAudienceResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the audience.
     /// - Example: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
     public var id: String?
@@ -46,8 +43,7 @@ extension GetAudienceResponseSuccess {
     }
 }
 
-/// Typed representation of the `CreateAudienceOptions` API schema.
-public struct CreateAudienceOptions: Codable {
+public struct CreateAudienceOptions: Codable, Sendable {
     /// The name of the audience you want to create.
     public var name: String
 
@@ -67,8 +63,7 @@ extension CreateAudienceOptions {
     }
 }
 
-/// Required object value serialized in the `data[]` wire field.
-public struct ListAudiencesResponseSuccessDataItem: Codable {
+public struct ListAudiencesResponseSuccessDataItem: Codable, Sendable {
     /// Unique identifier for the audience.
     /// - Example: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
     public var id: String?
@@ -101,8 +96,7 @@ extension ListAudiencesResponseSuccessDataItem {
     }
 }
 
-/// Typed representation of the `CreateAudienceResponseSuccess` API schema.
-public struct CreateAudienceResponseSuccess: Codable, SdkResource {
+public struct CreateAudienceResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the audience.
     /// - Example: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
     public var id: String?
@@ -136,8 +130,7 @@ extension CreateAudienceResponseSuccess {
     }
 }
 
-/// Typed representation of the `RemoveAudienceResponseSuccess` API schema.
-public struct RemoveAudienceResponseSuccess: Codable, SdkResource {
+public struct RemoveAudienceResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the audience.
     /// - Example: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
     public var id: String?
@@ -171,8 +164,7 @@ extension RemoveAudienceResponseSuccess {
     }
 }
 
-/// Typed representation of the `ListAudiencesResponseSuccess` API schema.
-public struct ListAudiencesResponseSuccess: Codable, SdkResource {
+public struct ListAudiencesResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?

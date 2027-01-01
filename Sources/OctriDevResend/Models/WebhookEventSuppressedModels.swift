@@ -3,10 +3,7 @@
 
 import Foundation
 
-// WebhookEventSuppressed domain models
-
-/// Typed representation of the `WebhookEventSuppressed` API schema.
-public struct WebhookEventSuppressed: Codable {
+public struct WebhookEventSuppressed: Codable, Sendable {
     /// Array of SMTP diagnostic responses from the receiving server, one entry per recipient.
     public var diagnosticCode: [String]
     /// Detailed suppression message describing why the email was suppressed.

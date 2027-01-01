@@ -3,10 +3,8 @@
 
 import Foundation
 
-// InboxThread domain models
-
 /// The data of an `inbox.thread.unassigned` event.
-public struct InboxThreadUnassignedEventData: Codable {
+public struct InboxThreadUnassignedEventData: Codable, Sendable {
     /// The email of the member the thread was assigned to.
     /// - Example: "ada@acme.com"
     public var previousAssigneeEmail: String?
@@ -60,8 +58,7 @@ extension InboxThreadUnassignedEventData {
     }
 }
 
-/// Typed representation of the `InboxThreadCreatedEvent` API schema.
-public struct InboxThreadCreatedEvent: Codable {
+public struct InboxThreadCreatedEvent: Codable, Sendable {
     /// The event type.
     public var type: InboxThreadCreatedEventType
     /// Timestamp when the event was emitted.
@@ -97,7 +94,7 @@ extension InboxThreadCreatedEvent {
 }
 
 /// The data of an `inbox.thread.created`, `inbox.email.received` or `inbox.email.sent` event.
-public struct InboxThreadEmailEventData: Codable {
+public struct InboxThreadEmailEventData: Codable, Sendable {
     /// What made the change.
     /// - Example: "dashboard"
     public var source: InboxEventSource
@@ -161,7 +158,7 @@ extension InboxThreadEmailEventData {
 }
 
 /// The data of an `inbox.thread.assigned` event.
-public struct InboxThreadAssignedEventData: Codable {
+public struct InboxThreadAssignedEventData: Codable, Sendable {
     /// The email of the member the thread is now assigned to.
     /// - Example: "ada@acme.com"
     public var assigneeEmail: String?
@@ -229,7 +226,7 @@ extension InboxThreadAssignedEventData {
 }
 
 /// The data of an `inbox.thread.folder.updated` event.
-public struct InboxThreadFolderUpdatedEventData: Codable {
+public struct InboxThreadFolderUpdatedEventData: Codable, Sendable {
     /// The folder the thread was in.
     /// - Example: "inbox"
     public var from: InboxThreadFolderUpdatedEventDataFrom
@@ -291,7 +288,7 @@ extension InboxThreadFolderUpdatedEventData {
 }
 
 /// The data of an `inbox.thread.labels.updated` event. One event carries one label, in either `added` or `removed`.
-public struct InboxThreadLabelsUpdatedEventData: Codable {
+public struct InboxThreadLabelsUpdatedEventData: Codable, Sendable {
     /// The labels applied to the thread.
     public var added: [InboxThreadLabel]
     /// The labels removed from the thread.
@@ -350,8 +347,7 @@ extension InboxThreadLabelsUpdatedEventData {
     }
 }
 
-/// Typed representation of the `InboxThreadLabelsUpdatedEvent` API schema.
-public struct InboxThreadLabelsUpdatedEvent: Codable {
+public struct InboxThreadLabelsUpdatedEvent: Codable, Sendable {
     /// The event type.
     public var type: InboxThreadLabelsUpdatedEventType
     /// Timestamp when the event was emitted.
@@ -391,8 +387,7 @@ extension InboxThreadLabelsUpdatedEvent {
     }
 }
 
-/// Typed representation of the `InboxThreadFolderUpdatedEvent` API schema.
-public struct InboxThreadFolderUpdatedEvent: Codable {
+public struct InboxThreadFolderUpdatedEvent: Codable, Sendable {
     /// The event type.
     public var type: InboxThreadFolderUpdatedEventType
     /// Timestamp when the event was emitted.
@@ -431,8 +426,7 @@ extension InboxThreadFolderUpdatedEvent {
     }
 }
 
-/// Typed representation of the `InboxThreadAssignedEvent` API schema.
-public struct InboxThreadAssignedEvent: Codable {
+public struct InboxThreadAssignedEvent: Codable, Sendable {
     /// The event type.
     public var type: InboxThreadAssignedEventType
     /// Timestamp when the event was emitted.
@@ -467,8 +461,7 @@ extension InboxThreadAssignedEvent {
     }
 }
 
-/// Typed representation of the `InboxThreadUnassignedEvent` API schema.
-public struct InboxThreadUnassignedEvent: Codable {
+public struct InboxThreadUnassignedEvent: Codable, Sendable {
     /// The event type.
     public var type: InboxThreadUnassignedEventType
     /// Timestamp when the event was emitted.
@@ -504,7 +497,7 @@ extension InboxThreadUnassignedEvent {
 }
 
 /// The event type.
-public enum InboxThreadCreatedEventType: String, CaseIterable, Codable {
+public enum InboxThreadCreatedEventType: String, CaseIterable, Codable, Sendable {
     case inboxThreadCreated = "inbox.thread.created"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -534,7 +527,7 @@ public struct InboxThreadFolderUpdatedEventDataTo: SdkOpenEnum {
 }
 
 /// The event type.
-public enum InboxThreadLabelsUpdatedEventType: String, CaseIterable, Codable {
+public enum InboxThreadLabelsUpdatedEventType: String, CaseIterable, Codable, Sendable {
     case inboxThreadLabelsUpdated = "inbox.thread.labels.updated"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -552,7 +545,7 @@ public enum InboxThreadLabelsUpdatedEventType: String, CaseIterable, Codable {
 }
 
 /// The event type.
-public enum InboxThreadFolderUpdatedEventType: String, CaseIterable, Codable {
+public enum InboxThreadFolderUpdatedEventType: String, CaseIterable, Codable, Sendable {
     case inboxThreadFolderUpdated = "inbox.thread.folder.updated"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -570,7 +563,7 @@ public enum InboxThreadFolderUpdatedEventType: String, CaseIterable, Codable {
 }
 
 /// The event type.
-public enum InboxThreadUnassignedEventType: String, CaseIterable, Codable {
+public enum InboxThreadUnassignedEventType: String, CaseIterable, Codable, Sendable {
     case inboxThreadUnassigned = "inbox.thread.unassigned"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -600,7 +593,7 @@ public struct InboxThreadFolderUpdatedEventDataFrom: SdkOpenEnum {
 }
 
 /// The event type.
-public enum InboxThreadAssignedEventType: String, CaseIterable, Codable {
+public enum InboxThreadAssignedEventType: String, CaseIterable, Codable, Sendable {
     case inboxThreadAssigned = "inbox.thread.assigned"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

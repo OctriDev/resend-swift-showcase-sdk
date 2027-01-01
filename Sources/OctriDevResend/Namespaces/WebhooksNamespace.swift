@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class WebhooksNamespace {
+public final class WebhooksNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a webhook subscription that delivers selected event types to a specified endpoint. Provide an `endpoint` URL
-/// and at least one event type in `events` to configure the subscription.
+    /// Creates a webhook subscription that delivers selected event types to a specified endpoint. Provide an `endpoint`
+    /// URL and at least one event type in `events` to configure the subscription.
     public func create(
         endpoint: String,
         events: [String],
@@ -28,8 +28,8 @@ public class WebhooksNamespace {
         )
     }
 
-/// Lists webhooks configured for your account. Use the pagination cursors to retrieve results before or after a webhook
-/// in the list; provide no more than one cursor at a time.
+    /// Lists webhooks configured for your account. Use the pagination cursors to retrieve results before or after a
+    /// webhook in the list; provide no more than one cursor at a time.
     public func list(
         limit: Int? = nil,
         after: String? = nil,
@@ -45,8 +45,8 @@ public class WebhooksNamespace {
         )
     }
 
-/// Retrieves a webhook by its identifier. Use this endpoint to inspect the webhook's endpoint URL, subscribed event
-/// types, status, creation timestamp, and signing secret.
+    /// Retrieves a webhook by its identifier. Use this endpoint to inspect the webhook's endpoint URL, subscribed event
+    /// types, status, creation timestamp, and signing secret.
     public func get(webhookId: String, requestOptions: RequestOptions? = nil) async throws -> GetWebhookResponse {
         return try await WebhooksMethods.webhooksGet(
             config: config,
@@ -55,8 +55,8 @@ public class WebhooksNamespace {
         )
     }
 
-/// Updates the endpoint URL, subscribed event types, or status of a webhook. Supply only the fields you want to change;
-/// `status` must be enabled or disabled, and `events` must contain at least one event type.
+    /// Updates the endpoint URL, subscribed event types, or status of a webhook. Supply only the fields you want to
+    /// change; `status` must be enabled or disabled, and `events` must contain at least one event type.
     public func update(
         webhookId: String,
         endpoint: String? = nil,
@@ -74,8 +74,8 @@ public class WebhooksNamespace {
         )
     }
 
-/// Deletes a webhook. Use this endpoint when you no longer want the webhook to receive event deliveries; the response
-/// indicates whether deletion succeeded.
+    /// Deletes a webhook. Use this endpoint when you no longer want the webhook to receive event deliveries; the
+    /// response indicates whether deletion succeeded.
     public func remove(webhookId: String, requestOptions: RequestOptions? = nil) async throws -> DeleteWebhookResponse {
         return try await WebhooksMethods.webhooksRemove(
             config: config,
@@ -84,8 +84,8 @@ public class WebhooksNamespace {
         )
     }
 
-/// Rotates the signing secret for a webhook and returns the new secret. Payloads delivered after rotation use the new
-/// secret, while the previous secret remains valid for verifying payloads for 24 hours.
+    /// Rotates the signing secret for a webhook and returns the new secret. Payloads delivered after rotation use the
+    /// new secret, while the previous secret remains valid for verifying payloads for 24 hours.
     ///
     /// Generates a new signing secret for the webhook and returns it. Payloads delivered after the rotation are signed
     /// with the new secret. The previous secret keeps verifying payloads for 24 hours, so both secrets are accepted
@@ -101,8 +101,8 @@ public class WebhooksNamespace {
         )
     }
 
-/// Lists events associated with a webhook. Use `after` to continue from a cursor and `limit` to control the number of
-/// results; the response indicates whether more results are available.
+    /// Lists events associated with a webhook. Use `after` to continue from a cursor and `limit` to control the number
+    /// of results; the response indicates whether more results are available.
     public func listEvents(
         webhookId: String,
         limit: Int? = nil,
@@ -118,8 +118,8 @@ public class WebhooksNamespace {
         )
     }
 
-/// Retrieves a specific event associated with a webhook. Use the event details to inspect its delivery status, payload,
-/// and any scheduled next delivery attempt.
+    /// Retrieves a specific event associated with a webhook. Use the event details to inspect its delivery status,
+    /// payload, and any scheduled next delivery attempt.
     public func getEvent(
         webhookId: String,
         eventId: String,
@@ -135,8 +135,8 @@ public class WebhooksNamespace {
 }
 
 extension WebhooksNamespace {
-/// Triggers one additional delivery of a webhook event. The webhook must be enabled, and a manual replay does not
-/// schedule automatic retries.
+    /// Triggers one additional delivery of a webhook event. The webhook must be enabled, and a manual replay does not
+    /// schedule automatic retries.
     ///
     /// Queues one more delivery of the event to the webhook. The event must be retrievable through the get event
     /// endpoint and the webhook must be enabled; a disabled webhook returns a 422 validation_error. A manual replay
@@ -154,8 +154,8 @@ extension WebhooksNamespace {
         )
     }
 
-/// Lists delivery attempts for a specific event associated with a webhook. Use `after` to continue from a cursor and
-/// `limit` to control the number of attempts returned.
+    /// Lists delivery attempts for a specific event associated with a webhook. Use `after` to continue from a cursor
+    /// and `limit` to control the number of attempts returned.
     public func listEventAttempts(
         webhookId: String,
         eventId: String,

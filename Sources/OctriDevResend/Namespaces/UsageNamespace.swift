@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class UsageNamespace {
+public final class UsageNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieves current account usage and plan limits. Use the response to review consumption and limits across email,
-/// contacts, segments, broadcasts, AI credits, automation runs, domains, and rate limits.
+    /// Retrieves current account usage and plan limits. Use the response to review consumption and limits across email,
+    /// contacts, segments, broadcasts, AI credits, automation runs, domains, and rate limits.
     ///
     /// Retrieve your account's current usage and plan limits.
     public func get(requestOptions: RequestOptions? = nil) async throws -> GetUsageResponseSuccess {

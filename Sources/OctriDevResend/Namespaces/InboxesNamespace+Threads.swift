@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension InboxesNamespace {
-/// Lists threads in an inbox, ordered by most recent activity first. Use `folders`, `labels`, or `read` to filter the
-/// results, and use `after` or `before` to navigate by thread ID; you can pass only one cursor at a time.
+    /// Lists threads in an inbox, ordered by most recent activity first. Use `folders`, `labels`, or `read` to filter
+    /// the results, and use `after` or `before` to navigate by thread ID; you can pass only one cursor at a time.
     ///
     /// Returns the threads in an inbox, most recently active first. A thread is a conversation made up of one or more
     /// emails. The `after` and `before` cursors take a thread ID, and only one of them can be passed. A cursor that is
@@ -38,10 +38,10 @@ extension InboxesNamespace {
         )
     }
 
-/// Searches an inbox’s threads by email text, sender or recipient, attachment presence, and date. Combine filters to
-/// find threads matching all specified criteria; email-level filters must match the same email, and results may lag new
-/// emails by up to about a minute. Search covers the 10,000 threads with the newest matching email when more than
-/// 10,000 threads match.
+    /// Searches an inbox’s threads by email text, sender or recipient, attachment presence, and date. Combine filters
+    /// to find threads matching all specified criteria; email-level filters must match the same email, and results may
+    /// lag new emails by up to about a minute. Search covers the 10,000 threads with the newest matching email when
+    /// more than 10,000 threads match.
     ///
     /// Finds threads by the text of their emails, who sent or received them, whether they have attachments, and their
     /// dates. Results are ordered by latest activity, newest first, and paginate like the list threads endpoint, so a
@@ -62,8 +62,8 @@ extension InboxesNamespace {
         )
     }
 
-/// Retrieves the summary of a single inbox thread. Use the list thread emails endpoint to retrieve the messages that
-/// make up the thread.
+    /// Retrieves the summary of a single inbox thread. Use the list thread emails endpoint to retrieve the messages
+    /// that make up the thread.
     ///
     /// Returns the thread summary. The emails in the thread are listed with the list thread emails endpoint.
     public func getThread(
@@ -79,9 +79,9 @@ extension InboxesNamespace {
         )
     }
 
-/// Updates a thread’s read state, folder, or labels. Supply at least one of `read`, `folder`, `add_label_ids`, or
-/// `remove_label_ids`; changes apply in that order and are not atomic, so earlier changes may remain applied if a later
-/// label operation fails.
+    /// Updates a thread’s read state, folder, or labels. Supply at least one of `read`, `folder`, `add_label_ids`, or
+    /// `remove_label_ids`; changes apply in that order and are not atomic, so earlier changes may remain applied if a
+    /// later label operation fails.
     ///
     /// Marks a thread read or unread, moves it to a folder, or adds and removes labels. At least one of `read`,
     /// `folder`, `add_label_ids`, or `remove_label_ids` is required. A label ID cannot be both added and removed in the
@@ -109,8 +109,8 @@ extension InboxesNamespace {
         )
     }
 
-/// Moves a thread to the `trash` folder and schedules it for deletion in 30 days. The move is reversible; update the
-/// thread’s `folder` to `inbox`, `archive`, or `spam` to restore it and clear the deletion deadline.
+    /// Moves a thread to the `trash` folder and schedules it for deletion in 30 days. The move is reversible; update
+    /// the thread’s `folder` to `inbox`, `archive`, or `spam` to restore it and clear the deletion deadline.
     ///
     /// Moves the thread to `trash` and schedules it for deletion in 30 days. This is reversible. To restore the thread,
     /// update its `folder` to `inbox`, `archive`, or `spam`, which also clears the deletion deadline.
@@ -127,8 +127,8 @@ extension InboxesNamespace {
         )
     }
 
-/// Lists the messages in a thread, ordered from oldest to newest. Use `after` with the last message ID to retrieve a
-/// newer page, or `before` with the first message ID to retrieve an older page; pass only one cursor at a time.
+    /// Lists the messages in a thread, ordered from oldest to newest. Use `after` with the last message ID to retrieve
+    /// a newer page, or `before` with the first message ID to retrieve an older page; pass only one cursor at a time.
     ///
     /// Returns the messages of a thread, oldest first. Pass the `id` of the last message as `after` to get the next,
     /// newer page. Pass the `id` of the first message as `before` to get the previous, older page. Passing both `after`
@@ -153,8 +153,8 @@ extension InboxesNamespace {
         )
     }
 
-/// Retrieves a specific email from an inbox thread. Use the inbox, thread, and email identifiers to select the message
-/// whose details you need.
+    /// Retrieves a specific email from an inbox thread. Use the inbox, thread, and email identifiers to select the
+    /// message whose details you need.
     public func getThreadEmail(
         inboxId: String,
         threadId: String,
@@ -170,9 +170,9 @@ extension InboxesNamespace {
         )
     }
 
-/// Submits a reply to a message in an inbox thread directly from the inbox address, without storing a draft. Use `html`
-/// or `text` for the reply body; recipients are derived from the message, with `reply_all` controlling whether other
-/// recipients are copied. The reply is threaded under the original message.
+    /// Submits a reply to a message in an inbox thread directly from the inbox address, without storing a draft. Use
+    /// `html` or `text` for the reply body; recipients are derived from the message, with `reply_all` controlling
+    /// whether other recipients are copied. The reply is threaded under the original message.
     ///
     /// Sends a reply from the inbox address right away, with no stored draft. The `to` recipients come from the message
     /// you reply to. For a message the inbox received, the reply goes to its `Reply-To` addresses, or to its sender
@@ -193,9 +193,9 @@ extension InboxesNamespace {
 }
 
 extension InboxesNamespace {
-/// Submits a forward of a message from the inbox address directly, without storing a draft. Supply `to` recipients and
-/// optionally add a note with `html` or `text`; the original message is quoted and its attachments are included. Added
-/// attachments share the original message's limit of 10 files and 25 MB of content.
+    /// Submits a forward of a message from the inbox address directly, without storing a draft. Supply `to` recipients
+    /// and optionally add a note with `html` or `text`; the original message is quoted and its attachments are
+    /// included. Added attachments share the original message's limit of 10 files and 25 MB of content.
     ///
     /// Forwards a message from the inbox address right away, with no stored draft. The original message is quoted under
     /// a forwarded-message banner, below the optional `html` or `text` note. The attachments of the original message

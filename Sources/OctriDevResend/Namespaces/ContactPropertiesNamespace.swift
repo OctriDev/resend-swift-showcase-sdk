@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ContactPropertiesNamespace {
+public final class ContactPropertiesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a custom property that you can use to store contact data. Supply `key` and `type`; use `fallback_value` to
-/// provide a default that matches the selected type.
+    /// Creates a custom property that you can use to store contact data. Supply `key` and `type`; use `fallback_value`
+    /// to provide a default that matches the selected type.
     public func create(
         key: String,
         type: CreateContactPropertyOptionsType,
@@ -30,8 +30,8 @@ public class ContactPropertiesNamespace {
         )
     }
 
-/// Lists contact properties with cursor-based pagination. Use `after` or `before` to navigate results and `limit` to
-/// control the number of properties returned.
+    /// Lists contact properties with cursor-based pagination. Use `after` or `before` to navigate results and `limit`
+    /// to control the number of properties returned.
     public func list(
         limit: Int? = nil,
         after: String? = nil,
@@ -47,8 +47,8 @@ public class ContactPropertiesNamespace {
         )
     }
 
-/// Retrieves a contact property by its identifier. Use the property ID to inspect its key, type, fallback value, and
-/// creation timestamp.
+    /// Retrieves a contact property by its identifier. Use the property ID to inspect its key, type, fallback value,
+    /// and creation timestamp.
     public func get(
         id: String,
         requestOptions: RequestOptions? = nil
@@ -60,8 +60,8 @@ public class ContactPropertiesNamespace {
         )
     }
 
-/// Updates the fallback value for an existing contact property. Supply a `fallback_value` that matches the property’s
-/// type to change the default used when the property is unset for a contact.
+    /// Updates the fallback value for an existing contact property. Supply a `fallback_value` that matches the
+    /// property’s type to change the default used when the property is unset for a contact.
     public func update(
         id: String,
         fallbackValue: UpdateContactPropertyOptionsFallbackValue? = nil,
@@ -75,7 +75,7 @@ public class ContactPropertiesNamespace {
         )
     }
 
-/// Deletes an existing contact property. Use the property ID to select the property you want to remove.
+    /// Deletes an existing contact property. Use the property ID to select the property you want to remove.
     public func remove(
         id: String,
         requestOptions: RequestOptions? = nil

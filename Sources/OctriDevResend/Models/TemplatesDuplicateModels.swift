@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Templates domain models
-
-/// Typed representation of the `DuplicateTemplateResponseSuccess` API schema.
-public struct DuplicateTemplateResponseSuccess: Codable, SdkResource {
+public struct DuplicateTemplateResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the duplicated template.
     public var id: String?
     /// The object type of the response.

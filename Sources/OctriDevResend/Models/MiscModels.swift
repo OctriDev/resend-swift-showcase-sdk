@@ -3,13 +3,8 @@
 
 import Foundation
 
-// Misc domain models
-
-/// Required object value serialized in the `headers[]` wire field.
-public struct OutboundEmailEventDataHeadersItem: Codable {
-    /// Required `string` value serialized in the `name` wire field.
+public struct OutboundEmailEventDataHeadersItem: Codable, Sendable {
     public var name: String
-    /// Required `string` value serialized in the `value` wire field.
     public var value: String
 
     enum CodingKeys: String, CodingKey {
@@ -31,8 +26,7 @@ extension OutboundEmailEventDataHeadersItem {
     }
 }
 
-/// Typed representation of the `OutboundEmailEventData` API schema.
-public struct OutboundEmailEventData: Codable {
+public struct OutboundEmailEventData: Codable, Sendable {
     /// Unique identifier for the email.
     public var emailId: String
     /// Timestamp when the email was created.

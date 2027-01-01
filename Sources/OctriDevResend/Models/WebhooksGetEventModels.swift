@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Webhooks domain models
-
-/// Typed representation of the `GetWebhookEventResponse` API schema.
-public struct GetWebhookEventResponse: Codable, SdkResource {
+public struct GetWebhookEventResponse: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "webhook_event"
     public var object: String?
@@ -28,9 +25,7 @@ public struct GetWebhookEventResponse: Codable, SdkResource {
     public var nextAttemptAt: Date?
     /// The event payload sent to the webhook endpoint.
     /// - Example:
-    /// {"type":"email.sent","created_at":"2026-08-22T15:28:00.000Z","data":{"email_id":"571f1f42-1c2d-4b1f-8f8e-8b3
-    /// b5b3b5b3b","from":"onboarding@resend.dev","to":["delivered@resend.dev"],"subject":"Welcome","created_at":"20
-    /// 26-08-22T15:27:59.000Z"}}
+    /// {"type":"email.sent","created_at":"2026-08-22T15:28:00.000Z","data":{"email_id":"571f1f42-1c2d-4b1f-8f8e-8b3b5b3b5b3b","from":"onboarding@resend.dev","to":["delivered@resend.dev"],"subject":"Welcome","created_at":"2026-08-22T15:27:59.000Z"}}
     public var payload: [String: JSONValue]?
     public var sdkResource = SdkResourceContext()
 

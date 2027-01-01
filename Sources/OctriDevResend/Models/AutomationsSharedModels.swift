@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Automations domain models
-
 /// A connection between two steps in the automation graph.
-public struct AutomationConnection: Codable {
+public struct AutomationConnection: Codable, Sendable {
     /// The `key` of the source step.
     public var from: String
     /// The `key` of the target step.
@@ -37,7 +35,7 @@ extension AutomationConnection {
 }
 
 /// A step in an automation workflow. The `config` object varies based on the step `type`.
-public struct AutomationStep: Codable {
+public struct AutomationStep: Codable, Sendable {
     /// A unique key for this step within the automation graph.
     public var key: String
     /// The type of automation step.

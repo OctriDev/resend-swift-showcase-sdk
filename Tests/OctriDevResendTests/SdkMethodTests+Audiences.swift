@@ -6,6 +6,7 @@ import Foundation
 import XCTest
 
 extension SdkMethodTests {
+    @available(*, deprecated)
     func testAudiencesCreate() async throws {
         let client = try mockClient()
         let example = try MethodExample("audiencesCreate")
@@ -15,6 +16,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testAudiencesGet() async throws {
         let client = try mockClient()
         let example = try MethodExample("audiencesGet")
@@ -24,6 +26,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testAudiencesList() async throws {
         let client = try mockClient()
         let example = try MethodExample("audiencesList")
@@ -31,6 +34,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testAudiencesRemove() async throws {
         let client = try mockClient()
         let example = try MethodExample("audiencesRemove")

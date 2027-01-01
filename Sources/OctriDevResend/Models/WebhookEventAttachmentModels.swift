@@ -3,10 +3,7 @@
 
 import Foundation
 
-// WebhookEventAttachment domain models
-
-/// Typed representation of the `WebhookEventAttachment` API schema.
-public struct WebhookEventAttachment: Codable {
+public struct WebhookEventAttachment: Codable, Sendable {
     /// Unique identifier for the attachment.
     public var id: String
     /// The filename of the attachment.

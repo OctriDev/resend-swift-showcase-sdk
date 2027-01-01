@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Domains domain models
-
-/// Typed representation of the `UpdateDomainResponseSuccess` API schema.
-public struct UpdateDomainResponseSuccess: Codable, SdkResource {
+public struct UpdateDomainResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the updated domain.
     /// - Example: "d91cd9bd-1176-453e-8fc1-35364d380206"
     public var id: String?
@@ -34,8 +31,7 @@ extension UpdateDomainResponseSuccess {
     }
 }
 
-/// Typed representation of the `UpdateDomainOptions` API schema.
-public struct UpdateDomainOptions: Codable {
+public struct UpdateDomainOptions: Codable, Sendable {
     /// Track the open rate of each email.
     public var openTracking: Bool?
     /// Track clicks within the body of each HTML email.

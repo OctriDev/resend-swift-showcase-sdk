@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Webhooks domain models
-
-/// Typed representation of the `ReplayWebhookEventResponse` API schema.
-public struct ReplayWebhookEventResponse: Codable, SdkResource {
+public struct ReplayWebhookEventResponse: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "webhook_event"
     public var object: String?

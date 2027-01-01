@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class LogsNamespace {
+public final class LogsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists logs with cursor-based pagination. Use `after` or `before` to position results relative to a cursor, and
-/// `limit` to control the number of items returned.
+    /// Lists logs with cursor-based pagination. Use `after` or `before` to position results relative to a cursor, and
+    /// `limit` to control the number of items returned.
     public func list(
         limit: Int? = nil,
         after: String? = nil,
@@ -30,8 +30,8 @@ public class LogsNamespace {
         )
     }
 
-/// Retrieves a single log record by its identifier. Use the log details to inspect the API endpoint, method, response
-/// status, and request or response bodies recorded for the request.
+    /// Retrieves a single log record by its identifier. Use the log details to inspect the API endpoint, method,
+    /// response status, and request or response bodies recorded for the request.
     public func get(logId: String, requestOptions: RequestOptions? = nil) async throws -> Log {
         return try await LogsMethods.logsGet(config: config, logId: logId, requestOptions: requestOptions)
     }

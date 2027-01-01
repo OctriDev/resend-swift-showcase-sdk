@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Contact domain models
-
-/// Typed representation of the `ContactEventData` API schema.
-public struct ContactEventData: Codable {
+public struct ContactEventData: Codable, Sendable {
     /// Unique identifier for the contact.
     public var id: String
     /// Timestamp when the contact was created.
@@ -82,14 +79,12 @@ extension ContactEventData {
     }
 }
 
-/// Typed representation of the `ContactCreatedEvent` API schema.
-public struct ContactCreatedEvent: Codable {
+public struct ContactCreatedEvent: Codable, Sendable {
     /// The event type.
     public var type: ContactCreatedEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required object value serialized in the `data` wire field.
     public var data: ContactEventData
 
     enum CodingKeys: String, CodingKey {
@@ -118,14 +113,12 @@ extension ContactCreatedEvent {
     }
 }
 
-/// Typed representation of the `ContactDeletedEvent` API schema.
-public struct ContactDeletedEvent: Codable {
+public struct ContactDeletedEvent: Codable, Sendable {
     /// The event type.
     public var type: ContactDeletedEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required object value serialized in the `data` wire field.
     public var data: ContactEventData
 
     enum CodingKeys: String, CodingKey {
@@ -154,14 +147,12 @@ extension ContactDeletedEvent {
     }
 }
 
-/// Typed representation of the `ContactUpdatedEvent` API schema.
-public struct ContactUpdatedEvent: Codable {
+public struct ContactUpdatedEvent: Codable, Sendable {
     /// The event type.
     public var type: ContactUpdatedEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required object value serialized in the `data` wire field.
     public var data: ContactEventData
 
     enum CodingKeys: String, CodingKey {
@@ -191,7 +182,7 @@ extension ContactUpdatedEvent {
 }
 
 /// The event type.
-public enum ContactCreatedEventType: String, CaseIterable, Codable {
+public enum ContactCreatedEventType: String, CaseIterable, Codable, Sendable {
     case contactCreated = "contact.created"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -209,7 +200,7 @@ public enum ContactCreatedEventType: String, CaseIterable, Codable {
 }
 
 /// The event type.
-public enum ContactDeletedEventType: String, CaseIterable, Codable {
+public enum ContactDeletedEventType: String, CaseIterable, Codable, Sendable {
     case contactDeleted = "contact.deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -227,7 +218,7 @@ public enum ContactDeletedEventType: String, CaseIterable, Codable {
 }
 
 /// The event type.
-public enum ContactUpdatedEventType: String, CaseIterable, Codable {
+public enum ContactUpdatedEventType: String, CaseIterable, Codable, Sendable {
     case contactUpdated = "contact.updated"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

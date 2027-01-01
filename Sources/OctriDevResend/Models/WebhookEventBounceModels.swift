@@ -3,10 +3,7 @@
 
 import Foundation
 
-// WebhookEventBounce domain models
-
-/// Typed representation of the `WebhookEventBounce` API schema.
-public struct WebhookEventBounce: Codable {
+public struct WebhookEventBounce: Codable, Sendable {
     /// Array of SMTP diagnostic responses from the receiving server, one entry per recipient (e.g., `smtp; 550
     /// 5.1.1 user unknown`).
     public var diagnosticCode: [String]

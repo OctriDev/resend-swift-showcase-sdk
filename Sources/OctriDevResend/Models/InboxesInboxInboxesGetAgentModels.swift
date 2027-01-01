@@ -3,10 +3,7 @@
 
 import Foundation
 
-// InboxesInbox domain models
-
-/// Typed representation of the `InboxAgent` API schema.
-public struct InboxAgent: Codable, SdkResource {
+public struct InboxAgent: Codable, Sendable, SdkResource {
     /// The object type. Always `inbox_agent`.
     /// - Example: "inbox_agent"
     public var object: String
@@ -51,7 +48,6 @@ extension InboxAgent {
     }
 }
 
-/// Required enumerated value serialized in the `enabled_actions[]` wire field.
 public struct InboxAgentEnabledActionsItem: SdkOpenEnum {
     public let rawValue: String
 

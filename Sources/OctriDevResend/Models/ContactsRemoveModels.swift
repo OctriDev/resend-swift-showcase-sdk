@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Contacts domain models
-
-/// Typed representation of the `RemoveContactResponseSuccess` API schema.
-public struct RemoveContactResponseSuccess: Codable, SdkResource {
+public struct RemoveContactResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "contact"
     public var object: String?

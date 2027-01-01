@@ -86,11 +86,11 @@ public struct SdkHttpError: SdkError, LocalizedError {
     public let requestId: String
     /// The body decoded into the model the operation declares for this status,
     /// or nil when it declares none or the body does not fit it. Narrow it with `as?`.
-    public let data: (any Decodable)?
+    public let data: (any Decodable & Sendable)?
 
     public init(
         statusCode: Int, statusText: String = "", body: Data, headers: [String: String] = [:], requestId: String = "",
-        data: (any Decodable)? = nil
+        data: (any Decodable & Sendable)? = nil
     ) {
         self.statusCode = statusCode
         self.statusText = statusText
@@ -108,7 +108,11 @@ public struct SdkHttpError: SdkError, LocalizedError {
 
     /// Decodes `body` into the model `errors` declares for `statusCode`: the exact
     /// status (`404`), then its range (`4XX`), then `default`.
-    static func decodeData(statusCode: Int, body: Data, errors: [String: any Decodable.Type]) -> (any Decodable)? {
+    static func decodeData(
+        statusCode: Int,
+        body: Data,
+        errors: [String: any (Decodable & Sendable).Type]
+    ) -> (any Decodable & Sendable)? {
         let status = String(statusCode)
         guard let model = errors[status] ?? errors["\(status.prefix(1))XX"] ?? errors["default"] else { return nil }
         return try? sdkJsonDecoder().decode(model, from: body)
@@ -157,7 +161,7 @@ public struct SdkHttpError: SdkError, LocalizedError {
 }
 
 /// The statuses callers most often branch on, from `SdkHttpError.kind`.
-public enum SdkHttpErrorKind {
+public enum SdkHttpErrorKind: Sendable {
     case badRequest
     case unauthorized
     case permissionDenied
@@ -243,3 +247,5 @@ public struct SdkResponse<T> {
     /// The address that answered, after any redirect.
     public var url = ""
 }
+
+extension SdkResponse: Sendable where T: Sendable {}

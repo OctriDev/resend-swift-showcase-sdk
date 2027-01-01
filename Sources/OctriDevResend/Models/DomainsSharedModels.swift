@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Domains domain models
-
-/// Typed representation of the `DomainRecord` API schema.
-public struct DomainRecord: Codable {
+public struct DomainRecord: Codable, Sendable {
     /// The type of record (SPF for sending, DKIM for sending, Receiving for inbound emails, Tracking & TrackingCAA
     /// for click and open tracking).
     public var record: DomainRecordRecord?
@@ -66,7 +63,7 @@ extension DomainRecord {
 }
 
 /// The TXT record to add to your DNS to prove ownership of the claimed domain.
-public struct DomainClaimRecord: Codable {
+public struct DomainClaimRecord: Codable, Sendable {
     /// The DNS record type. Always TXT for domain claims.
     /// - Example: "TXT"
     public var type: DomainClaimRecordType?
@@ -105,8 +102,7 @@ extension DomainClaimRecord {
     }
 }
 
-/// Typed representation of the `DomainClaim` API schema.
-public struct DomainClaim: Codable, SdkResource {
+public struct DomainClaim: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "domain_claim"
     public var object: String?
@@ -198,7 +194,7 @@ extension DomainClaim {
 }
 
 /// Configure the domain capabilities for sending and receiving emails. At least one capability must be enabled.
-public struct DomainCapabilities: Codable {
+public struct DomainCapabilities: Codable, Sendable {
     /// Enable or disable sending emails from this domain.
     public var sending: DomainCapabilitiesSending?
     /// Enable or disable receiving emails to this domain.

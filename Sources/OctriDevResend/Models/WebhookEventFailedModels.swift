@@ -3,10 +3,7 @@
 
 import Foundation
 
-// WebhookEventFailed domain models
-
-/// Typed representation of the `WebhookEventFailed` API schema.
-public struct WebhookEventFailed: Codable {
+public struct WebhookEventFailed: Codable, Sendable {
     /// Reason for the email failure (e.g., `reached_daily_quota`).
     public var reason: String
 

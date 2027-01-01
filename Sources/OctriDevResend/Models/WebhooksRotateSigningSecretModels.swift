@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Webhooks domain models
-
-/// Typed representation of the `RotateWebhookSigningSecretResponse` API schema.
-public struct RotateWebhookSigningSecretResponse: Codable, SdkResource {
+public struct RotateWebhookSigningSecretResponse: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "webhook"
     public var object: String?

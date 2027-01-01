@@ -3,10 +3,7 @@
 
 import Foundation
 
-// InboxDeletedEvent domain models
-
-/// Typed representation of the `InboxDeletedEvent` API schema.
-public struct InboxDeletedEvent: Codable {
+public struct InboxDeletedEvent: Codable, Sendable {
     /// The event type.
     public var type: InboxDeletedEventType
     /// Timestamp when the event was emitted.
@@ -42,7 +39,7 @@ extension InboxDeletedEvent {
 }
 
 /// The data of an `inbox.deleted` event.
-public struct InboxDeletedEventData: Codable {
+public struct InboxDeletedEventData: Codable, Sendable {
     /// What made the change.
     /// - Example: "dashboard"
     public var source: InboxEventSource
@@ -72,7 +69,7 @@ extension InboxDeletedEventData {
 }
 
 /// The event type.
-public enum InboxDeletedEventType: String, CaseIterable, Codable {
+public enum InboxDeletedEventType: String, CaseIterable, Codable, Sendable {
     case inboxDeleted = "inbox.deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

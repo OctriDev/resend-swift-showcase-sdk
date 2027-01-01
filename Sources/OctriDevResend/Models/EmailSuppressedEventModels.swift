@@ -3,16 +3,12 @@
 
 import Foundation
 
-// EmailSuppressedEvent domain models
-
-/// Typed representation of the `EmailSuppressedEvent` API schema.
-public struct EmailSuppressedEvent: Codable {
+public struct EmailSuppressedEvent: Codable, Sendable {
     /// The event type.
     public var type: EmailSuppressedEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required API value serialized in the `data` wire field.
     public var data: EmailSuppressedEventData
 
     enum CodingKeys: String, CodingKey {
@@ -41,8 +37,7 @@ extension EmailSuppressedEvent {
     }
 }
 
-/// Typed representation of the `EmailSuppressedEventData` API schema.
-public struct EmailSuppressedEventData: Codable {
+public struct EmailSuppressedEventData: Codable, Sendable {
     /// Unique identifier for the email.
     public var emailId: String
     /// Timestamp when the email was created.
@@ -54,7 +49,6 @@ public struct EmailSuppressedEventData: Codable {
     public var to: [String]
     /// Email subject line.
     public var subject: String
-    /// Required object value serialized in the `suppressed` wire field.
     public var suppressed: WebhookEventSuppressed
     /// Unique identifier for the broadcast campaign, if applicable.
     public var broadcastId: String?
@@ -122,7 +116,7 @@ extension EmailSuppressedEventData {
 }
 
 /// The event type.
-public enum EmailSuppressedEventType: String, CaseIterable, Codable {
+public enum EmailSuppressedEventType: String, CaseIterable, Codable, Sendable {
     case emailSuppressed = "email.suppressed"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

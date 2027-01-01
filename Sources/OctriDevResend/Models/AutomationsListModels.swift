@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Automations domain models
-
-/// Typed representation of the `AutomationListItem` API schema.
-public struct AutomationListItem: Codable {
+public struct AutomationListItem: Codable, Sendable {
     /// The ID of the automation.
     public var id: String?
     /// The name of the automation.
@@ -54,8 +51,7 @@ extension AutomationListItem {
     }
 }
 
-/// Typed representation of the `ListAutomationsResponse` API schema.
-public struct ListAutomationsResponse: Codable, SdkResource {
+public struct ListAutomationsResponse: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?

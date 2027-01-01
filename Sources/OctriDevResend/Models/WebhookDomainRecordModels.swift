@@ -3,10 +3,7 @@
 
 import Foundation
 
-// WebhookDomainRecord domain models
-
-/// Typed representation of the `WebhookDomainRecord` API schema.
-public struct WebhookDomainRecord: Codable {
+public struct WebhookDomainRecord: Codable, Sendable {
     /// The purpose of the DNS record (SPF and DKIM for sending; Receiving MX for inbound emails; Tracking and
     /// TrackingCAA for click and open tracking).
     public var record: WebhookDomainRecordRecord

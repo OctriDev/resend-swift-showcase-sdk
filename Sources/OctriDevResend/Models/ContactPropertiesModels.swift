@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ContactProperties domain models
-
-public indirect enum ListContactPropertiesResponseSuccessDataItemFallbackValue {
+public indirect enum ListContactPropertiesResponseSuccessDataItemFallbackValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
 }
@@ -47,8 +45,7 @@ extension ListContactPropertiesResponseSuccessDataItemFallbackValue: Expressible
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Typed representation of the `GetContactPropertyResponseSuccess` API schema.
-public struct GetContactPropertyResponseSuccess: Codable, SdkResource {
+public struct GetContactPropertyResponseSuccess: Codable, Sendable, SdkResource {
     /// The object type.
     /// - Example: "contact_property"
     public var object: String?
@@ -107,7 +104,7 @@ extension GetContactPropertyResponseSuccess {
     }
 }
 
-public indirect enum UpdateContactPropertyOptionsFallbackValue {
+public indirect enum UpdateContactPropertyOptionsFallbackValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
 }
@@ -149,8 +146,7 @@ extension UpdateContactPropertyOptionsFallbackValue: ExpressibleByStringLiteral 
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Required object value serialized in the `data[]` wire field.
-public struct ListContactPropertiesResponseSuccessDataItem: Codable {
+public struct ListContactPropertiesResponseSuccessDataItem: Codable, Sendable {
     /// Unique identifier for the contact property.
     public var id: String?
     /// The property key.
@@ -197,8 +193,7 @@ extension ListContactPropertiesResponseSuccessDataItem {
     }
 }
 
-/// Typed representation of the `CreateContactPropertyResponseSuccess` API schema.
-public struct CreateContactPropertyResponseSuccess: Codable, SdkResource {
+public struct CreateContactPropertyResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the contact property.
     /// - Example: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
     public var id: String?
@@ -226,7 +221,7 @@ extension CreateContactPropertyResponseSuccess {
     }
 }
 
-public indirect enum GetContactPropertyResponseSuccessFallbackValue {
+public indirect enum GetContactPropertyResponseSuccessFallbackValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
 }
@@ -268,8 +263,7 @@ extension GetContactPropertyResponseSuccessFallbackValue: ExpressibleByStringLit
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Typed representation of the `UpdateContactPropertyOptions` API schema.
-public struct UpdateContactPropertyOptions: Codable {
+public struct UpdateContactPropertyOptions: Codable, Sendable {
     /// The default value to use when the property is not set for a contact. Must match the type of the property.
     public var fallbackValue: UpdateContactPropertyOptionsFallbackValue?
 
@@ -289,8 +283,7 @@ extension UpdateContactPropertyOptions {
     }
 }
 
-/// Typed representation of the `RemoveContactPropertyResponseSuccess` API schema.
-public struct RemoveContactPropertyResponseSuccess: Codable, SdkResource {
+public struct RemoveContactPropertyResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the contact property.
     /// - Example: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
     public var id: String?
@@ -324,7 +317,7 @@ extension RemoveContactPropertyResponseSuccess {
     }
 }
 
-public indirect enum CreateContactPropertyOptionsFallbackValue {
+public indirect enum CreateContactPropertyOptionsFallbackValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
 }
@@ -366,8 +359,7 @@ extension CreateContactPropertyOptionsFallbackValue: ExpressibleByStringLiteral 
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Typed representation of the `ListContactPropertiesResponseSuccess` API schema.
-public struct ListContactPropertiesResponseSuccess: Codable, SdkResource {
+public struct ListContactPropertiesResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?
@@ -403,8 +395,7 @@ extension ListContactPropertiesResponseSuccess {
     }
 }
 
-/// Typed representation of the `UpdateContactPropertyResponseSuccess` API schema.
-public struct UpdateContactPropertyResponseSuccess: Codable, SdkResource {
+public struct UpdateContactPropertyResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the contact property.
     /// - Example: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
     public var id: String?
@@ -432,8 +423,7 @@ extension UpdateContactPropertyResponseSuccess {
     }
 }
 
-/// Typed representation of the `CreateContactPropertyOptions` API schema.
-public struct CreateContactPropertyOptions: Codable {
+public struct CreateContactPropertyOptions: Codable, Sendable {
     /// The property key. Max length is 50 characters. Only alphanumeric characters and underscores are allowed.
     public var key: String
     /// The property type.

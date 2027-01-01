@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Contacts domain models
-
-/// Typed representation of the `ListContactSegmentsResponseSuccess` API schema.
-public struct ListContactSegmentsResponseSuccess: Codable, SdkResource {
+public struct ListContactSegmentsResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?
@@ -42,8 +39,7 @@ extension ListContactSegmentsResponseSuccess {
     }
 }
 
-/// Required object value serialized in the `data[]` wire field.
-public struct ListContactSegmentsResponseSuccessDataItem: Codable {
+public struct ListContactSegmentsResponseSuccessDataItem: Codable, Sendable {
     /// Unique identifier for the segment.
     public var id: String?
     /// Name of the segment.

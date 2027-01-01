@@ -3,10 +3,7 @@
 
 import Foundation
 
-// InboxesList domain models
-
-/// Typed representation of the `ListInboxThreadsResponseSuccess` API schema.
-public struct ListInboxThreadsResponseSuccess: Codable, SdkResource {
+public struct ListInboxThreadsResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String
@@ -39,8 +36,7 @@ extension ListInboxThreadsResponseSuccess {
     }
 }
 
-/// Typed representation of the `ListInboxesResponseSuccess` API schema.
-public struct ListInboxesResponseSuccess: Codable, SdkResource {
+public struct ListInboxesResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String
@@ -72,8 +68,7 @@ extension ListInboxesResponseSuccess {
     }
 }
 
-/// Typed representation of the `ListInboxLabelsResponseSuccess` API schema.
-public struct ListInboxLabelsResponseSuccess: Codable, SdkResource {
+public struct ListInboxLabelsResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String
@@ -100,8 +95,7 @@ extension ListInboxLabelsResponseSuccess {
     }
 }
 
-/// Typed representation of the `ListInboxThreadEmailsResponseSuccess` API schema.
-public struct ListInboxThreadEmailsResponseSuccess: Codable, SdkResource {
+public struct ListInboxThreadEmailsResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String
@@ -133,8 +127,7 @@ extension ListInboxThreadEmailsResponseSuccess {
     }
 }
 
-/// Required object value serialized in the `data[]` wire field.
-public struct ListInboxesResponseSuccessDataItem: Codable {
+public struct ListInboxesResponseSuccessDataItem: Codable, Sendable {
     /// The ID of the inbox.
     /// - Example: "b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1"
     public var id: String
@@ -201,8 +194,7 @@ extension ListInboxesResponseSuccessDataItem {
     }
 }
 
-/// Typed representation of the `ListInboxDraftsResponseSuccess` API schema.
-public struct ListInboxDraftsResponseSuccess: Codable, SdkResource {
+public struct ListInboxDraftsResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String

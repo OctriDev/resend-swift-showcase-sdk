@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Broadcasts domain models
-
-/// Typed representation of the `CancelBroadcastResponseSuccess` API schema.
-public struct CancelBroadcastResponseSuccess: Codable, SdkResource {
+public struct CancelBroadcastResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the broadcast.
     /// - Example: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
     public var id: String?

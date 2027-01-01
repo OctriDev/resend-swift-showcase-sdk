@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Contacts domain models
-
-/// Required object value serialized in the `segments[]` wire field.
-public struct CreateContactOptionsSegmentsItem: Codable {
+public struct CreateContactOptionsSegmentsItem: Codable, Sendable {
     /// The segment ID
     public var id: String?
 
@@ -26,8 +23,7 @@ extension CreateContactOptionsSegmentsItem {
     }
 }
 
-/// Typed representation of the `CreateContactResponseSuccess` API schema.
-public struct CreateContactResponseSuccess: Codable, SdkResource {
+public struct CreateContactResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "contact"
     public var object: String?
@@ -55,8 +51,7 @@ extension CreateContactResponseSuccess {
     }
 }
 
-/// Required object value serialized in the `topics[]` wire field.
-public struct CreateContactOptionsTopicsItem: Codable {
+public struct CreateContactOptionsTopicsItem: Codable, Sendable {
     /// The topic ID.
     public var id: String?
     /// The subscription status for this topic.
@@ -81,8 +76,7 @@ extension CreateContactOptionsTopicsItem {
     }
 }
 
-/// Typed representation of the `CreateContactOptions` API schema.
-public struct CreateContactOptions: Codable {
+public struct CreateContactOptions: Codable, Sendable {
     /// Email address of the contact.
     /// - Example: "steve.wozniak@gmail.com"
     public var email: String

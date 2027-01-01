@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Events domain models
-
-/// Typed representation of the `UpdateEventResponse` API schema.
-public struct UpdateEventResponse: Codable, SdkResource {
+public struct UpdateEventResponse: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "event"
     public var object: String?
@@ -39,8 +36,7 @@ extension UpdateEventResponse {
     }
 }
 
-/// Typed representation of the `ListEventsResponse` API schema.
-public struct ListEventsResponse: Codable, SdkResource {
+public struct ListEventsResponse: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?
@@ -72,8 +68,7 @@ extension ListEventsResponse {
     }
 }
 
-/// Typed representation of the `Event` API schema.
-public struct Event: Codable, SdkResource {
+public struct Event: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "event"
     public var object: String?
@@ -136,8 +131,7 @@ extension Event {
     }
 }
 
-/// Typed representation of the `CreateEventResponse` API schema.
-public struct CreateEventResponse: Codable, SdkResource {
+public struct CreateEventResponse: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "event"
     public var object: String?
@@ -170,8 +164,7 @@ extension CreateEventResponse {
     }
 }
 
-/// Typed representation of the `SendEventResponse` API schema.
-public struct SendEventResponse: Codable, SdkResource {
+public struct SendEventResponse: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "event"
     public var object: String?
@@ -198,8 +191,7 @@ extension SendEventResponse {
     }
 }
 
-/// Typed representation of the `UpdateEventRequest` API schema.
-public struct UpdateEventRequest: Codable {
+public struct UpdateEventRequest: Codable, Sendable {
     /// A flat key/type map defining the event payload schema. Set to `null` to clear the schema. Supported types
     /// are `string`, `number`, `boolean`, and `date`.
     public var schema: [String: JSONValue]?
@@ -227,8 +219,7 @@ extension UpdateEventRequest {
     }
 }
 
-/// Typed representation of the `CreateEventRequest` API schema.
-public struct CreateEventRequest: Codable {
+public struct CreateEventRequest: Codable, Sendable {
     /// The name of the event. Cannot start with the reserved `resend:` prefix.
     public var name: String
     /// An optional flat key/type map defining the event payload schema. Supported types are `string`, `number`,
@@ -243,7 +234,7 @@ public struct CreateEventRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case schema
     }
 
@@ -271,8 +262,7 @@ extension CreateEventRequest {
     }
 }
 
-/// Typed representation of the `EventSummary` API schema.
-public struct EventSummary: Codable {
+public struct EventSummary: Codable, Sendable {
     /// The event ID.
     public var id: String?
     /// The event name.
@@ -327,8 +317,7 @@ extension EventSummary {
     }
 }
 
-/// Typed representation of the `RemoveEventResponse` API schema.
-public struct RemoveEventResponse: Codable, SdkResource {
+public struct RemoveEventResponse: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "event"
     public var object: String?
@@ -367,8 +356,7 @@ extension RemoveEventResponse {
     }
 }
 
-/// Typed representation of the `SendEventRequest` API schema.
-public struct SendEventRequest: Codable {
+public struct SendEventRequest: Codable, Sendable {
     /// The name of the event to send.
     public var event: String
     /// The ID of the contact to associate with this event. Exactly one of `contact_id` or `email` must be provided.

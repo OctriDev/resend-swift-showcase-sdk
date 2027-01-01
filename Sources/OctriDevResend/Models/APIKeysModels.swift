@@ -3,10 +3,7 @@
 
 import Foundation
 
-// APIKeys domain models
-
-/// Typed representation of the `ApiKey` API schema.
-public struct ApiKey: Codable {
+public struct ApiKey: Codable, Sendable {
     /// The ID of the API key.
     public var id: String?
     /// The name of the API key.
@@ -43,8 +40,7 @@ extension ApiKey {
     }
 }
 
-/// Typed representation of the `CreateApiKeyResponse` API schema.
-public struct CreateApiKeyResponse: Codable, SdkResource {
+public struct CreateApiKeyResponse: Codable, Sendable, SdkResource {
     /// The ID of the API key.
     public var id: String?
     /// The token of the API key.
@@ -70,14 +66,12 @@ extension CreateApiKeyResponse {
     }
 }
 
-/// Typed representation of the `ListApiKeysResponse` API schema.
-public struct ListApiKeysResponse: Codable, SdkResource {
+public struct ListApiKeysResponse: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?
     /// Indicates if there are more results available.
     public var hasMore: Bool?
-    /// Optional array value serialized in the `data` wire field.
     public var data: [ApiKey]?
     public var sdkResource = SdkResourceContext()
 
@@ -103,8 +97,7 @@ extension ListApiKeysResponse {
     }
 }
 
-/// Typed representation of the `DeleteApiKeyResponse` API schema.
-public struct DeleteApiKeyResponse: Codable, SdkResource {
+public struct DeleteApiKeyResponse: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "api_key"
     public var object: String?
@@ -137,8 +130,7 @@ extension DeleteApiKeyResponse {
     }
 }
 
-/// Typed representation of the `UpdateApiKeyResponse` API schema.
-public struct UpdateApiKeyResponse: Codable, SdkResource {
+public struct UpdateApiKeyResponse: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "api_key"
     public var object: String?
@@ -165,8 +157,7 @@ extension UpdateApiKeyResponse {
     }
 }
 
-/// Typed representation of the `UpdateApiKeyRequest` API schema.
-public struct UpdateApiKeyRequest: Codable {
+public struct UpdateApiKeyRequest: Codable, Sendable {
     /// The API key name.
     public var name: String
 
@@ -186,8 +177,7 @@ extension UpdateApiKeyRequest {
     }
 }
 
-/// Typed representation of the `CreateApiKeyRequest` API schema.
-public struct CreateApiKeyRequest: Codable {
+public struct CreateApiKeyRequest: Codable, Sendable {
     /// The API key name.
     public var name: String
     /// The API key can have full access to Resend’s API or be only restricted to send emails. * full_access - Can

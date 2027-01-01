@@ -3,16 +3,12 @@
 
 import Foundation
 
-// Topic domain models
-
-/// Typed representation of the `TopicUpdatedEvent` API schema.
-public struct TopicUpdatedEvent: Codable {
+public struct TopicUpdatedEvent: Codable, Sendable {
     /// The event type.
     public var type: TopicUpdatedEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required object value serialized in the `data` wire field.
     public var data: TopicEventData
 
     enum CodingKeys: String, CodingKey {
@@ -41,14 +37,12 @@ extension TopicUpdatedEvent {
     }
 }
 
-/// Typed representation of the `TopicCreatedEvent` API schema.
-public struct TopicCreatedEvent: Codable {
+public struct TopicCreatedEvent: Codable, Sendable {
     /// The event type.
     public var type: TopicCreatedEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required object value serialized in the `data` wire field.
     public var data: TopicEventData
 
     enum CodingKeys: String, CodingKey {
@@ -77,8 +71,7 @@ extension TopicCreatedEvent {
     }
 }
 
-/// Typed representation of the `TopicEventData` API schema.
-public struct TopicEventData: Codable {
+public struct TopicEventData: Codable, Sendable {
     /// Unique identifier for the topic.
     public var id: String
     /// The name of the topic.
@@ -142,14 +135,12 @@ extension TopicEventData {
     }
 }
 
-/// Typed representation of the `TopicDeletedEvent` API schema.
-public struct TopicDeletedEvent: Codable {
+public struct TopicDeletedEvent: Codable, Sendable {
     /// The event type.
     public var type: TopicDeletedEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required object value serialized in the `data` wire field.
     public var data: TopicEventData
 
     enum CodingKeys: String, CodingKey {
@@ -179,7 +170,7 @@ extension TopicDeletedEvent {
 }
 
 /// The event type.
-public enum TopicUpdatedEventType: String, CaseIterable, Codable {
+public enum TopicUpdatedEventType: String, CaseIterable, Codable, Sendable {
     case topicUpdated = "topic.updated"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -197,7 +188,7 @@ public enum TopicUpdatedEventType: String, CaseIterable, Codable {
 }
 
 /// The event type.
-public enum TopicDeletedEventType: String, CaseIterable, Codable {
+public enum TopicDeletedEventType: String, CaseIterable, Codable, Sendable {
     case topicDeleted = "topic.deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -215,7 +206,7 @@ public enum TopicDeletedEventType: String, CaseIterable, Codable {
 }
 
 /// The event type.
-public enum TopicCreatedEventType: String, CaseIterable, Codable {
+public enum TopicCreatedEventType: String, CaseIterable, Codable, Sendable {
     case topicCreated = "topic.created"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

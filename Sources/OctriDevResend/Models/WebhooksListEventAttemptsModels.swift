@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Webhooks domain models
-
-/// Typed representation of the `ListWebhookEventAttemptsResponse` API schema.
-public struct ListWebhookEventAttemptsResponse: Codable, SdkResource {
+public struct ListWebhookEventAttemptsResponse: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?
@@ -38,8 +35,7 @@ extension ListWebhookEventAttemptsResponse {
     }
 }
 
-/// Required object value serialized in the `data[]` wire field.
-public struct ListWebhookEventAttemptsResponseDataItem: Codable {
+public struct ListWebhookEventAttemptsResponseDataItem: Codable, Sendable {
     /// The ID of the webhook event attempt.
     /// - Example: "atmpt_1srOrx2ZWZBpBUvZwXKQmoEYga2"
     public var id: String?

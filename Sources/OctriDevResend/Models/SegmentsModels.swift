@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Segments domain models
-
-/// Typed representation of the `CreateSegmentResponseSuccess` API schema.
-public struct CreateSegmentResponseSuccess: Codable, SdkResource {
+public struct CreateSegmentResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the segment.
     /// - Example: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
     public var id: String?
@@ -34,8 +31,7 @@ extension CreateSegmentResponseSuccess {
     }
 }
 
-/// Typed representation of the `ListSegmentsResponseSuccess` API schema.
-public struct ListSegmentsResponseSuccess: Codable, SdkResource {
+public struct ListSegmentsResponseSuccess: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?
@@ -67,8 +63,7 @@ extension ListSegmentsResponseSuccess {
     }
 }
 
-/// Typed representation of the `CreateSegmentOptions` API schema.
-public struct CreateSegmentOptions: Codable {
+public struct CreateSegmentOptions: Codable, Sendable {
     /// The name of the segment.
     public var name: String
     /// The ID of the audience this segment belongs to.
@@ -98,8 +93,7 @@ extension CreateSegmentOptions {
     }
 }
 
-/// Typed representation of the `UpdateSegmentResponseSuccess` API schema.
-public struct UpdateSegmentResponseSuccess: Codable, SdkResource {
+public struct UpdateSegmentResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the segment.
     /// - Example: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
     public var id: String?
@@ -127,8 +121,7 @@ extension UpdateSegmentResponseSuccess {
     }
 }
 
-/// Required object value serialized in the `data[]` wire field.
-public struct ListSegmentsResponseSuccessDataItem: Codable {
+public struct ListSegmentsResponseSuccessDataItem: Codable, Sendable {
     /// Unique identifier for the segment.
     public var id: String?
     /// Name of the segment.
@@ -164,8 +157,7 @@ extension ListSegmentsResponseSuccessDataItem {
     }
 }
 
-/// Typed representation of the `GetSegmentResponseSuccess` API schema.
-public struct GetSegmentResponseSuccess: Codable, SdkResource {
+public struct GetSegmentResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the segment.
     /// - Example: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
     public var id: String?
@@ -222,8 +214,7 @@ extension GetSegmentResponseSuccess {
     }
 }
 
-/// Typed representation of the `UpdateSegmentOptions` API schema.
-public struct UpdateSegmentOptions: Codable {
+public struct UpdateSegmentOptions: Codable, Sendable {
     /// The name of the segment.
     public var name: String
 
@@ -243,8 +234,7 @@ extension UpdateSegmentOptions {
     }
 }
 
-/// Typed representation of the `RemoveSegmentResponseSuccess` API schema.
-public struct RemoveSegmentResponseSuccess: Codable, SdkResource {
+public struct RemoveSegmentResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the segment.
     /// - Example: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
     public var id: String?

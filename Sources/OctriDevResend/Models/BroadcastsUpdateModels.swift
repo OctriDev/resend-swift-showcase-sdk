@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Broadcasts domain models
-
-/// Typed representation of the `UpdateBroadcastResponseSuccess` API schema.
-public struct UpdateBroadcastResponseSuccess: Codable, SdkResource {
+public struct UpdateBroadcastResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the broadcast.
     /// - Example: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
     public var id: String?
@@ -34,8 +31,7 @@ extension UpdateBroadcastResponseSuccess {
     }
 }
 
-/// Typed representation of the `UpdateBroadcastOptions` API schema.
-public struct UpdateBroadcastOptions: Codable {
+public struct UpdateBroadcastOptions: Codable, Sendable {
     /// Name of the broadcast.
     public var name: String?
     /// Use `segment_id` instead. Unique identifier of the audience this broadcast will be sent to.

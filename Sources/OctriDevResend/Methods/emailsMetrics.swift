@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension EmailsMethods {
-    public struct GetMetricsOptions: Codable {
+    public struct GetMetricsOptions: Codable, Sendable {
         public var startDate: String?
         public var endDate: String?
         public var timezone: String?

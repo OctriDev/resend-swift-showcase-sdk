@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Broadcasts domain models
-
-/// Typed representation of the `DuplicateBroadcastResponseSuccess` API schema.
-public struct DuplicateBroadcastResponseSuccess: Codable, SdkResource {
+public struct DuplicateBroadcastResponseSuccess: Codable, Sendable, SdkResource {
     /// The ID of the duplicated broadcast.
     /// - Example: "1f85ae38-f5b9-4c1f-8766-667a53970fea"
     public var id: String?

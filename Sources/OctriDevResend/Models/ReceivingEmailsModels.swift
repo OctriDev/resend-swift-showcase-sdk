@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ReceivingEmails domain models
-
-/// Typed representation of the `GetReceivedEmailResponse` API schema.
-public struct GetReceivedEmailResponse: Codable, SdkResource {
+public struct GetReceivedEmailResponse: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "email"
     public var object: String?
@@ -140,8 +137,7 @@ extension GetReceivedEmailResponse {
     }
 }
 
-/// Required object value serialized in the `attachments[]` wire field.
-public struct GetReceivedEmailResponseAttachmentsItem: Codable {
+public struct GetReceivedEmailResponseAttachmentsItem: Codable, Sendable {
     /// The ID of the attachment.
     public var id: String?
     /// The filename of the attachment.
@@ -199,8 +195,7 @@ extension GetReceivedEmailResponseAttachmentsItem {
     }
 }
 
-/// Required object value serialized in the `data[]` wire field.
-public struct ListReceivedEmailsResponseDataItem: Codable {
+public struct ListReceivedEmailsResponseDataItem: Codable, Sendable {
     /// The ID of the received email.
     /// - Example: "550e8400-e29b-41d4-a716-446655440000"
     public var id: String?
@@ -294,8 +289,7 @@ extension ListReceivedEmailsResponseDataItem {
     }
 }
 
-/// Required object value serialized in the `attachments[]` wire field.
-public struct ListReceivedEmailsResponseDataItemAttachmentsItem: Codable {
+public struct ListReceivedEmailsResponseDataItemAttachmentsItem: Codable, Sendable {
     /// The ID of the attachment.
     public var id: String?
     /// The filename of the attachment.
@@ -353,8 +347,7 @@ extension ListReceivedEmailsResponseDataItemAttachmentsItem {
     }
 }
 
-/// Typed representation of the `ListReceivedEmailsResponse` API schema.
-public struct ListReceivedEmailsResponse: Codable, SdkResource {
+public struct ListReceivedEmailsResponse: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "list"
     public var object: String?

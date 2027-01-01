@@ -3,16 +3,12 @@
 
 import Foundation
 
-// EmailBouncedEvent domain models
-
-/// Typed representation of the `EmailBouncedEvent` API schema.
-public struct EmailBouncedEvent: Codable {
+public struct EmailBouncedEvent: Codable, Sendable {
     /// The event type.
     public var type: EmailBouncedEventType
     /// Timestamp when the event was emitted.
     /// - Example: "2023-10-06T23:47:56.678Z"
     public var createdAt: Date
-    /// Required API value serialized in the `data` wire field.
     public var data: EmailBouncedEventData
 
     enum CodingKeys: String, CodingKey {
@@ -41,8 +37,7 @@ extension EmailBouncedEvent {
     }
 }
 
-/// Typed representation of the `EmailBouncedEventData` API schema.
-public struct EmailBouncedEventData: Codable {
+public struct EmailBouncedEventData: Codable, Sendable {
     /// Unique identifier for the email.
     public var emailId: String
     /// Timestamp when the email was created.
@@ -54,7 +49,6 @@ public struct EmailBouncedEventData: Codable {
     public var to: [String]
     /// Email subject line.
     public var subject: String
-    /// Required object value serialized in the `bounce` wire field.
     public var bounce: WebhookEventBounce
     /// Unique identifier for the broadcast campaign, if applicable.
     public var broadcastId: String?
@@ -122,7 +116,7 @@ extension EmailBouncedEventData {
 }
 
 /// The event type.
-public enum EmailBouncedEventType: String, CaseIterable, Codable {
+public enum EmailBouncedEventType: String, CaseIterable, Codable, Sendable {
     case emailBounced = "email.bounced"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

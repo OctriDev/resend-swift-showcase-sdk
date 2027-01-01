@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Emails domain models
-
-/// Typed representation of the `GetEmailsMetricsResponse` API schema.
-public struct GetEmailsMetricsResponse: Codable, SdkResource {
+public struct GetEmailsMetricsResponse: Codable, Sendable, SdkResource {
     /// Type of the response object.
     /// - Example: "metrics"
     public var object: String?
@@ -76,7 +73,7 @@ extension GetEmailsMetricsResponse {
 
 /// A single breakdown row. Which dimension fields are present depends on the requested `dimensions`; which metric
 /// fields are present depends on the requested `metrics`.
-public struct EmailMetricsDataRow: Codable {
+public struct EmailMetricsDataRow: Codable, Sendable {
     /// Present when `period` is in `dimensions`.
     public var period: String?
     /// Present when `domain` is in `dimensions`.
@@ -173,7 +170,6 @@ public struct GetMetricsDimension: SdkOpenEnum {
     public static let broadcast: Self = "broadcast"
 }
 
-/// Required enumerated value serialized in the `dimensions[]` wire field.
 public struct GetEmailsMetricsResponseDimensionsItem: SdkOpenEnum {
     public let rawValue: String
 
