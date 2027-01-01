@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsMethods {
+public extension DomainsMethods {
     /// Updates the configuration of an existing domain. Supply only the settings you want to change, such as tracking
     /// options, TLS mode, capabilities, or the tracking subdomain.
     ///
@@ -19,7 +19,7 @@ extension DomainsMethods {
     ///   - capabilities: Configure the domain capabilities for sending and receiving
     ///     emails. At least one capability must be enabled.
     ///   - trackingSubdomain: The subdomain to use for click and open tracking.
-    public static func domainsUpdate(
+    static func domainsUpdate(
         config: ClientConfig,
         domainId: String,
         openTracking: Bool? = nil,
@@ -54,7 +54,7 @@ extension DomainsMethods {
     ///
     /// - Parameters:
     ///   - domainId: The ID of the domain.
-    public static func domainsRemove(
+    static func domainsRemove(
         config: ClientConfig,
         domainId: String,
         requestOptions: RequestOptions? = nil
@@ -80,10 +80,10 @@ struct DomainsUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.openTracking, forKey: SdkCodingKey("open_tracking"))
-        try keyedContainer.encodeIfPresent(self.clickTracking, forKey: SdkCodingKey("click_tracking"))
-        try keyedContainer.encodeIfPresent(self.tls, forKey: SdkCodingKey("tls"))
-        try keyedContainer.encodeIfPresent(self.capabilities, forKey: SdkCodingKey("capabilities"))
-        try keyedContainer.encodeIfPresent(self.trackingSubdomain, forKey: SdkCodingKey("tracking_subdomain"))
+        try keyedContainer.encodeIfPresent(openTracking, forKey: SdkCodingKey("open_tracking"))
+        try keyedContainer.encodeIfPresent(clickTracking, forKey: SdkCodingKey("click_tracking"))
+        try keyedContainer.encodeIfPresent(tls, forKey: SdkCodingKey("tls"))
+        try keyedContainer.encodeIfPresent(capabilities, forKey: SdkCodingKey("capabilities"))
+        try keyedContainer.encodeIfPresent(trackingSubdomain, forKey: SdkCodingKey("tracking_subdomain"))
     }
 }

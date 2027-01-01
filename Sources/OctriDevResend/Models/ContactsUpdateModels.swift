@@ -23,11 +23,11 @@ public struct UpdateContactResponseSuccess: Codable, Sendable, SdkResource {
     }
 }
 
-extension UpdateContactResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension UpdateContactResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -70,13 +70,13 @@ public struct UpdateContactOptions: Codable, Sendable {
     }
 }
 
-extension UpdateContactOptions {
-    public init(from decoder: Decoder) throws {
+public extension UpdateContactOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.firstName = try container.sdkDecodeIfPresent(.firstName)
-        self.lastName = try container.sdkDecodeIfPresent(.lastName)
-        self.unsubscribed = try container.sdkDecodeIfPresent(.unsubscribed)
-        self.properties = try container.sdkDecodeIfPresent(.properties)
+        email = try container.sdkDecodeIfPresent(.email)
+        firstName = try container.sdkDecodeIfPresent(.firstName)
+        lastName = try container.sdkDecodeIfPresent(.lastName)
+        unsubscribed = try container.sdkDecodeIfPresent(.unsubscribed)
+        properties = try container.sdkDecodeIfPresent(.properties)
     }
 }

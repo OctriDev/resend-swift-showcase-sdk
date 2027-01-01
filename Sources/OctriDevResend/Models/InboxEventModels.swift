@@ -78,28 +78,28 @@ public struct InboxEventEmail: Codable, Sendable {
         self.attachments = attachments
         self.read = read
         self.receivedAt = receivedAt
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateDateTime("received_at", sdkWireString(self.receivedAt))
+        try sdkValidateUuid("id", self.id)
+        try sdkValidateDateTime("received_at", sdkWireString(self.receivedAt))
     }
 }
 
-extension InboxEventEmail {
-    public init(from decoder: Decoder) throws {
+public extension InboxEventEmail {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.direction = try container.sdkDecodeRequired(.direction)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.to = try container.sdkDecodeRequired(.to)
-        self.cc = try container.sdkDecodeRequired(.cc)
-        self.bcc = try container.sdkDecodeRequired(.bcc)
-        self.replyTo = try container.sdkDecodeRequired(.replyTo)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.messageId = try container.sdkDecodeIfPresent(.messageId)
-        self.attachments = try container.sdkDecodeRequired(.attachments)
-        self.read = try container.sdkDecodeRequired(.read)
-        self.receivedAt = try container.sdkDecodeRequired(.receivedAt)
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateDateTime("received_at", sdkWireString(self.receivedAt))
+        id = try container.sdkDecodeRequired(.id)
+        direction = try container.sdkDecodeRequired(.direction)
+        from = try container.sdkDecodeRequired(.from)
+        to = try container.sdkDecodeRequired(.to)
+        cc = try container.sdkDecodeRequired(.cc)
+        bcc = try container.sdkDecodeRequired(.bcc)
+        replyTo = try container.sdkDecodeRequired(.replyTo)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        messageId = try container.sdkDecodeIfPresent(.messageId)
+        attachments = try container.sdkDecodeRequired(.attachments)
+        read = try container.sdkDecodeRequired(.read)
+        receivedAt = try container.sdkDecodeRequired(.receivedAt)
+        try sdkValidateUuid("id", id)
+        try sdkValidateDateTime("received_at", sdkWireString(receivedAt))
     }
 }
 
@@ -128,12 +128,12 @@ public struct InboxEventEmailAttachment: Codable, Sendable {
     }
 }
 
-extension InboxEventEmailAttachment {
-    public init(from decoder: Decoder) throws {
+public extension InboxEventEmailAttachment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.filename = try container.sdkDecodeIfPresent(.filename)
-        self.size = try container.sdkDecodeIfPresent(.size)
+        id = try container.sdkDecodeRequired(.id)
+        filename = try container.sdkDecodeIfPresent(.filename)
+        size = try container.sdkDecodeIfPresent(.size)
     }
 }
 
@@ -219,7 +219,7 @@ public struct InboxEventDraft: Codable, Sendable {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.attachments = attachments
-            try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("id", self.id)
         if let value = self.threadId {
             try sdkValidateUuid("thread_id", value)
         }
@@ -229,39 +229,39 @@ public struct InboxEventDraft: Codable, Sendable {
         if let value = self.emailId {
             try sdkValidateUuid("email_id", value)
         }
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension InboxEventDraft {
-    public init(from decoder: Decoder) throws {
+public extension InboxEventDraft {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.to = try container.sdkDecodeIfPresent(.to)
-        self.cc = try container.sdkDecodeRequired(.cc)
-        self.bcc = try container.sdkDecodeRequired(.bcc)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.threadId = try container.sdkDecodeIfPresent(.threadId)
-        self.replyToEmailId = try container.sdkDecodeIfPresent(.replyToEmailId)
-        self.emailId = try container.sdkDecodeIfPresent(.emailId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.attachments = try container.sdkDecodeRequired(.attachments)
-            try sdkValidateUuid("id", self.id)
-        if let value = self.threadId {
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        to = try container.sdkDecodeIfPresent(.to)
+        cc = try container.sdkDecodeRequired(.cc)
+        bcc = try container.sdkDecodeRequired(.bcc)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        threadId = try container.sdkDecodeIfPresent(.threadId)
+        replyToEmailId = try container.sdkDecodeIfPresent(.replyToEmailId)
+        emailId = try container.sdkDecodeIfPresent(.emailId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        attachments = try container.sdkDecodeRequired(.attachments)
+        try sdkValidateUuid("id", id)
+        if let value = threadId {
             try sdkValidateUuid("thread_id", value)
         }
-        if let value = self.replyToEmailId {
+        if let value = replyToEmailId {
             try sdkValidateUuid("reply_to_email_id", value)
         }
-        if let value = self.emailId {
+        if let value = emailId {
             try sdkValidateUuid("email_id", value)
         }
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -286,17 +286,17 @@ public struct InboxEventData: Codable, Sendable {
         self.source = source
         self.inboxId = inboxId
         self.inbox = inbox
-            try sdkValidateUuid("inbox_id", self.inboxId)
+        try sdkValidateUuid("inbox_id", self.inboxId)
     }
 }
 
-extension InboxEventData {
-    public init(from decoder: Decoder) throws {
+public extension InboxEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.inboxId = try container.sdkDecodeRequired(.inboxId)
-        self.inbox = try container.sdkDecodeIfPresent(.inbox)
-            try sdkValidateUuid("inbox_id", self.inboxId)
+        source = try container.sdkDecodeRequired(.source)
+        inboxId = try container.sdkDecodeRequired(.inboxId)
+        inbox = try container.sdkDecodeIfPresent(.inbox)
+        try sdkValidateUuid("inbox_id", inboxId)
     }
 }
 

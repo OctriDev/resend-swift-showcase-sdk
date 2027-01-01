@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BroadcastsMethods {
+public extension BroadcastsMethods {
     /// Submits a broadcast for sending or schedules it for later delivery. Provide `scheduled_at` in ISO 8601 format
     /// when you want the broadcast sent at a specific time; omit it to send without scheduling.
     ///
@@ -15,7 +15,7 @@ extension BroadcastsMethods {
     ///   - id: The Broadcast ID.
     ///   - scheduledAt: Schedule email to be sent later. The date should be in ISO
     ///     8601 format.
-    public static func broadcastsSend(
+    static func broadcastsSend(
         config: ClientConfig,
         id: String,
         scheduledAt: String? = nil,
@@ -41,6 +41,6 @@ struct BroadcastsSendRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.scheduledAt, forKey: SdkCodingKey("scheduled_at"))
+        try keyedContainer.encodeIfPresent(scheduledAt, forKey: SdkCodingKey("scheduled_at"))
     }
 }

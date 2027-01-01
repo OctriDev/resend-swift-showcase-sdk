@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EventsMethods {
+public extension EventsMethods {
     /// Sends an event and associates it with a contact or an email address. Supply the required `event` name and
     /// exactly one of `contact_id` or `email`; include `payload` to attach additional key/value data.
     ///
@@ -18,7 +18,7 @@ extension EventsMethods {
     ///   - email: The email address to associate with this event. Exactly one of
     ///     `contact_id` or `email` must be provided.
     ///   - payload: An optional payload of key/value pairs to include with the event.
-    public static func eventsSend(
+    static func eventsSend(
         config: ClientConfig,
         event: String,
         contactId: String? = nil,
@@ -26,11 +26,11 @@ extension EventsMethods {
         payload: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SendEventResponse {
-        if let contactId = contactId {
+        if let contactId {
             try sdkValidateUuid("contact_id", contactId)
         }
 
-        if let email = email {
+        if let email {
             try sdkValidateEmail("email", email)
         }
 
@@ -57,9 +57,9 @@ struct EventsSendRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.event, forKey: SdkCodingKey("event"))
-        try keyedContainer.encodeIfPresent(self.contactId, forKey: SdkCodingKey("contact_id"))
-        try keyedContainer.encodeIfPresent(self.email, forKey: SdkCodingKey("email"))
-        try keyedContainer.encodeIfPresent(self.payload, forKey: SdkCodingKey("payload"))
+        try keyedContainer.encode(event, forKey: SdkCodingKey("event"))
+        try keyedContainer.encodeIfPresent(contactId, forKey: SdkCodingKey("contact_id"))
+        try keyedContainer.encodeIfPresent(email, forKey: SdkCodingKey("email"))
+        try keyedContainer.encodeIfPresent(payload, forKey: SdkCodingKey("payload"))
     }
 }

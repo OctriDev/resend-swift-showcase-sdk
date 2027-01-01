@@ -26,12 +26,12 @@ public struct ListBroadcastsResponseSuccess: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListBroadcastsResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension ListBroadcastsResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        object = try container.sdkDecodeIfPresent(.object)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -99,17 +99,17 @@ public struct ListBroadcastsResponseSuccessDataItem: Codable, Sendable {
     }
 }
 
-extension ListBroadcastsResponseSuccessDataItem {
-    public init(from decoder: Decoder) throws {
+public extension ListBroadcastsResponseSuccessDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.audienceId = try container.sdkDecodeIfPresent(.audienceId)
-        self.segmentId = try container.sdkDecodeIfPresent(.segmentId)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.scheduledAt = try container.sdkDecodeIfPresent(.scheduledAt)
-        self.sentAt = try container.sdkDecodeIfPresent(.sentAt)
-        self.topicId = try container.sdkDecodeIfPresent(.topicId)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        audienceId = try container.sdkDecodeIfPresent(.audienceId)
+        segmentId = try container.sdkDecodeIfPresent(.segmentId)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        scheduledAt = try container.sdkDecodeIfPresent(.scheduledAt)
+        sentAt = try container.sdkDecodeIfPresent(.sentAt)
+        topicId = try container.sdkDecodeIfPresent(.topicId)
     }
 }

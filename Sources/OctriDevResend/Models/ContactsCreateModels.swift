@@ -16,10 +16,10 @@ public struct CreateContactOptionsSegmentsItem: Codable, Sendable {
     }
 }
 
-extension CreateContactOptionsSegmentsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateContactOptionsSegmentsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -43,11 +43,11 @@ public struct CreateContactResponseSuccess: Codable, Sendable, SdkResource {
     }
 }
 
-extension CreateContactResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension CreateContactResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -68,11 +68,11 @@ public struct CreateContactOptionsTopicsItem: Codable, Sendable {
     }
 }
 
-extension CreateContactOptionsTopicsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateContactOptionsTopicsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.subscription = try container.sdkDecodeIfPresent(.subscription)
+        id = try container.sdkDecodeIfPresent(.id)
+        subscription = try container.sdkDecodeIfPresent(.subscription)
     }
 }
 
@@ -131,17 +131,17 @@ public struct CreateContactOptions: Codable, Sendable {
     }
 }
 
-extension CreateContactOptions {
-    public init(from decoder: Decoder) throws {
+public extension CreateContactOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.firstName = try container.sdkDecodeIfPresent(.firstName)
-        self.lastName = try container.sdkDecodeIfPresent(.lastName)
-        self.unsubscribed = try container.sdkDecodeIfPresent(.unsubscribed)
-        self.properties = try container.sdkDecodeIfPresent(.properties)
-        self.segments = try container.sdkDecodeIfPresent(.segments)
-        self.topics = try container.sdkDecodeIfPresent(.topics)
-        self.audienceId = try container.sdkDecodeIfPresent(.audienceId)
+        email = try container.sdkDecodeRequired(.email)
+        firstName = try container.sdkDecodeIfPresent(.firstName)
+        lastName = try container.sdkDecodeIfPresent(.lastName)
+        unsubscribed = try container.sdkDecodeIfPresent(.unsubscribed)
+        properties = try container.sdkDecodeIfPresent(.properties)
+        segments = try container.sdkDecodeIfPresent(.segments)
+        topics = try container.sdkDecodeIfPresent(.topics)
+        audienceId = try container.sdkDecodeIfPresent(.audienceId)
     }
 }
 

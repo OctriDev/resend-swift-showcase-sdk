@@ -20,7 +20,7 @@ public final class EventsNamespace: Sendable {
         schema: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateEventResponse {
-        return try await EventsMethods.eventsCreate(
+        try await EventsMethods.eventsCreate(
             config: config,
             name: name,
             schema: schema,
@@ -36,7 +36,7 @@ public final class EventsNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListEventsResponse {
-        return try await EventsMethods.eventsList(
+        try await EventsMethods.eventsList(
             config: config,
             limit: limit,
             after: after,
@@ -54,7 +54,7 @@ public final class EventsNamespace: Sendable {
         payload: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SendEventResponse {
-        return try await EventsMethods.eventsSend(
+        try await EventsMethods.eventsSend(
             config: config,
             event: event,
             contactId: contactId,
@@ -67,7 +67,7 @@ public final class EventsNamespace: Sendable {
     /// Retrieves an event by its UUID or event name. Use the `identifier` path parameter to select the event whose
     /// name, payload schema, and timestamps you need.
     public func get(identifier: String, requestOptions: RequestOptions? = nil) async throws -> Event {
-        return try await EventsMethods.eventsGet(config: config, identifier: identifier, requestOptions: requestOptions)
+        try await EventsMethods.eventsGet(config: config, identifier: identifier, requestOptions: requestOptions)
     }
 
     /// Updates the payload schema for an existing event. Supply `schema` as a flat key/type map using `string`,
@@ -77,7 +77,7 @@ public final class EventsNamespace: Sendable {
         schema: [String: JSONValue]?,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateEventResponse {
-        return try await EventsMethods.eventsUpdate(
+        try await EventsMethods.eventsUpdate(
             config: config,
             identifier: identifier,
             schema: schema,
@@ -88,7 +88,7 @@ public final class EventsNamespace: Sendable {
     /// Deletes an event identified by its UUID or name. Use the `identifier` path parameter to specify which event to
     /// remove; the response indicates whether the event was deleted.
     public func remove(identifier: String, requestOptions: RequestOptions? = nil) async throws -> RemoveEventResponse {
-        return try await EventsMethods.eventsRemove(
+        try await EventsMethods.eventsRemove(
             config: config,
             identifier: identifier,
             requestOptions: requestOptions

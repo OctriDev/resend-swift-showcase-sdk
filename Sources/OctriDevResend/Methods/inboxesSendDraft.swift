@@ -45,7 +45,7 @@ extension InboxesMethods {
 
         try sdkValidateUuid("draft_id", draftId)
 
-        if let idempotencyKey = idempotencyKey {
+        if let idempotencyKey {
             try validateLength("Idempotency-Key", idempotencyKey, min: 1, max: 256)
         }
 
@@ -58,7 +58,7 @@ extension InboxesMethods {
                 sdkPathParameter("inbox_id", inboxId),
                 "/drafts/",
                 sdkPathParameter("draft_id", draftId),
-                "/send"
+                "/send",
             ].joined(),
             config: config,
             body: requestBody,
@@ -66,7 +66,8 @@ extension InboxesMethods {
             operationId: "inboxesSendDraft",
             extraHeaders: sdkHeaders([
                 ("Idempotency-Key", sdkHeaderValue(idempotencyKey)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -79,7 +80,7 @@ extension InboxesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.headers, forKey: SdkCodingKey("headers"))
+            try keyedContainer.encodeIfPresent(headers, forKey: SdkCodingKey("headers"))
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EmailsMethods {
+public extension EmailsMethods {
     /// Lists the attachments for a sent email. Use `email_id` to select the email and `after` or `before` to paginate
     /// through its attachments; these cursor parameters cannot be used together.
     ///
@@ -18,7 +18,7 @@ extension EmailsMethods {
     ///     be used with 'before'.
     ///   - before: Pagination cursor to fetch results before this attachment ID.
     ///     Cannot be used with 'after'.
-    public static func emailsListAttachments(
+    static func emailsListAttachments(
         config: ClientConfig,
         emailId: String,
         limit: Int? = nil,
@@ -28,11 +28,11 @@ extension EmailsMethods {
     ) async throws -> ListAttachmentsResponse {
         try sdkValidateUuid("email_id", emailId)
 
-        if let after = after {
+        if let after {
             try sdkValidateUuid("after", after)
         }
 
-        if let before = before {
+        if let before {
             try sdkValidateUuid("before", before)
         }
 
@@ -44,7 +44,8 @@ extension EmailsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "emailsListAttachments", options: requestOptions)
+            ], decoder: .json, operationId: "emailsListAttachments", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -54,7 +55,7 @@ extension EmailsMethods {
     /// - Parameters:
     ///   - emailId: The ID of the email.
     ///   - attachmentId: The ID of the attachment.
-    public static func emailsGetAttachment(
+    static func emailsGetAttachment(
         config: ClientConfig,
         emailId: String,
         attachmentId: String,
@@ -70,7 +71,7 @@ extension EmailsMethods {
                 "/emails/",
                 sdkPathParameter("email_id", emailId),
                 "/attachments/",
-                sdkPathParameter("attachment_id", attachmentId)
+                sdkPathParameter("attachment_id", attachmentId),
             ].joined(),
             config: config,
             decoder: .json,

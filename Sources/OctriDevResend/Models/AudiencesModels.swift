@@ -33,13 +33,13 @@ public struct GetAudienceResponseSuccess: Codable, Sendable, SdkResource {
     }
 }
 
-extension GetAudienceResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension GetAudienceResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        name = try container.sdkDecodeIfPresent(.name)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -56,10 +56,10 @@ public struct CreateAudienceOptions: Codable, Sendable {
     }
 }
 
-extension CreateAudienceOptions {
-    public init(from decoder: Decoder) throws {
+public extension CreateAudienceOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -87,12 +87,12 @@ public struct ListAudiencesResponseSuccessDataItem: Codable, Sendable {
     }
 }
 
-extension ListAudiencesResponseSuccessDataItem {
-    public init(from decoder: Decoder) throws {
+public extension ListAudiencesResponseSuccessDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -121,12 +121,12 @@ public struct CreateAudienceResponseSuccess: Codable, Sendable, SdkResource {
     }
 }
 
-extension CreateAudienceResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension CreateAudienceResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -155,12 +155,12 @@ public struct RemoveAudienceResponseSuccess: Codable, Sendable, SdkResource {
     }
 }
 
-extension RemoveAudienceResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension RemoveAudienceResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
     }
 }
 
@@ -183,10 +183,10 @@ public struct ListAudiencesResponseSuccess: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListAudiencesResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension ListAudiencesResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        object = try container.sdkDecodeIfPresent(.object)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }

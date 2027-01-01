@@ -78,24 +78,24 @@ public struct UpdateInboxDraftOptions: Codable, Sendable {
     }
 }
 
-extension UpdateInboxDraftOptions {
-    public init(from decoder: Decoder) throws {
+public extension UpdateInboxDraftOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.to = try container.sdkDecodeIfPresent(.to)
-        self.cc = try container.sdkDecodeIfPresent(.cc)
-        self.bcc = try container.sdkDecodeIfPresent(.bcc)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.html = try container.sdkDecodeIfPresent(.html)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.attachments = try container.sdkDecodeIfPresent(.attachments)
-        if let value = self.subject {
+        to = try container.sdkDecodeIfPresent(.to)
+        cc = try container.sdkDecodeIfPresent(.cc)
+        bcc = try container.sdkDecodeIfPresent(.bcc)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        html = try container.sdkDecodeIfPresent(.html)
+        text = try container.sdkDecodeIfPresent(.text)
+        attachments = try container.sdkDecodeIfPresent(.attachments)
+        if let value = subject {
             try validateLength("subject", value, min: 1, max: 2000)
         }
     }
 }
 
-extension UpdateInboxDraftOptions {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateInboxDraftOptions {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(to, forKey: .to)
         try container.encodeIfPresent(cc, forKey: .cc)
@@ -114,7 +114,6 @@ public indirect enum UpdateInboxDraftOptionsCc: Sendable {
 }
 
 extension UpdateInboxDraftOptionsCc: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -151,7 +150,6 @@ public indirect enum UpdateInboxDraftOptionsTo: Sendable {
 }
 
 extension UpdateInboxDraftOptionsTo: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -199,16 +197,16 @@ public struct UpdateInboxAgentResponseSuccess: Codable, Sendable, SdkResource {
     public init(object: String, id: String) throws {
         self.object = object
         self.id = id
-            try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("id", self.id)
     }
 }
 
-extension UpdateInboxAgentResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension UpdateInboxAgentResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-            try sdkValidateUuid("id", self.id)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        try sdkValidateUuid("id", id)
     }
 }
 
@@ -238,15 +236,15 @@ public struct UpdateInboxLabelOptions: Codable, Sendable {
     }
 }
 
-extension UpdateInboxLabelOptions {
-    public init(from decoder: Decoder) throws {
+public extension UpdateInboxLabelOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.color = try container.sdkDecodeIfPresent(.color)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        color = try container.sdkDecodeIfPresent(.color)
+        if let value = name {
             try validateLength("name", value, min: 1, max: 64)
         }
-        if let value = self.color {
+        if let value = color {
             try sdkValidatePattern("color", value, #"^#[0-9A-Fa-f]{6}$"#)
         }
     }
@@ -269,16 +267,16 @@ public struct UpdateInboxResponseSuccess: Codable, Sendable, SdkResource {
     public init(object: String, id: String) throws {
         self.object = object
         self.id = id
-            try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("id", self.id)
     }
 }
 
-extension UpdateInboxResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension UpdateInboxResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-            try sdkValidateUuid("id", self.id)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        try sdkValidateUuid("id", id)
     }
 }
 
@@ -326,17 +324,17 @@ public struct UpdateInboxThreadOptions: Codable, Sendable {
     }
 }
 
-extension UpdateInboxThreadOptions {
-    public init(from decoder: Decoder) throws {
+public extension UpdateInboxThreadOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.read = try container.sdkDecodeIfPresent(.read)
-        self.folder = try container.sdkDecodeIfPresent(.folder)
-        self.addLabelIds = try container.sdkDecodeIfPresent(.addLabelIds)
-        self.removeLabelIds = try container.sdkDecodeIfPresent(.removeLabelIds)
-        if let value = self.addLabelIds {
+        read = try container.sdkDecodeIfPresent(.read)
+        folder = try container.sdkDecodeIfPresent(.folder)
+        addLabelIds = try container.sdkDecodeIfPresent(.addLabelIds)
+        removeLabelIds = try container.sdkDecodeIfPresent(.removeLabelIds)
+        if let value = addLabelIds {
             try validateItems("add_label_ids", value, min: 1, max: 10)
         }
-        if let value = self.removeLabelIds {
+        if let value = removeLabelIds {
             try validateItems("remove_label_ids", value, min: 1, max: 10)
         }
     }
@@ -388,20 +386,20 @@ public struct UpdateInboxAgentOptions: Codable, Sendable {
     }
 }
 
-extension UpdateInboxAgentOptions {
-    public init(from decoder: Decoder) throws {
+public extension UpdateInboxAgentOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.tone = try container.sdkDecodeIfPresent(.tone)
-        self.enabledActions = try container.sdkDecodeIfPresent(.enabledActions)
-        if let value = self.instructions {
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        tone = try container.sdkDecodeIfPresent(.tone)
+        enabledActions = try container.sdkDecodeIfPresent(.enabledActions)
+        if let value = instructions {
             try validateLength("instructions", value, min: 1, max: 4000)
         }
     }
 }
 
-extension UpdateInboxAgentOptions {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateInboxAgentOptions {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(instructions, forKey: .instructions)
         try container.encodeIfPresent(tone, forKey: .tone)
@@ -416,7 +414,6 @@ public indirect enum UpdateInboxDraftOptionsBcc: Sendable {
 }
 
 extension UpdateInboxDraftOptionsBcc: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -475,15 +472,15 @@ public struct UpdateInboxOptions: Codable, Sendable {
     }
 }
 
-extension UpdateInboxOptions {
-    public init(from decoder: Decoder) throws {
+public extension UpdateInboxOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.fromName = try container.sdkDecodeIfPresent(.fromName)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        fromName = try container.sdkDecodeIfPresent(.fromName)
+        if let value = name {
             try validateLength("name", value, min: 1, max: 64)
         }
-        if let value = self.fromName {
+        if let value = fromName {
             try validateLength("from_name", value, min: nil, max: 78)
         }
     }
@@ -506,16 +503,16 @@ public struct UpdateInboxLabelResponseSuccess: Codable, Sendable, SdkResource {
     public init(object: String, id: String) throws {
         self.object = object
         self.id = id
-            try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("id", self.id)
     }
 }
 
-extension UpdateInboxLabelResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension UpdateInboxLabelResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-            try sdkValidateUuid("id", self.id)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        try sdkValidateUuid("id", id)
     }
 }
 

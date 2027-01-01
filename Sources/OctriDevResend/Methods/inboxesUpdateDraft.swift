@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesMethods {
-    public struct InboxesUpdateDraftOptions: Codable, Sendable {
+public extension InboxesMethods {
+    struct InboxesUpdateDraftOptions: Codable, Sendable {
         public var inboxId: String
         public var draftId: String
         public var to: UpdateInboxDraftOptionsTo?
@@ -75,7 +75,7 @@ extension InboxesMethods {
     ///     files on a draft can total at most 25 MB. An empty file or a blocked file
     ///     type returns a 422. Sending the field replaces every attachment on the
     ///     draft. Send `[]` to remove them all. `null` also removes them all.
-    public static func inboxesUpdateDraft(
+    static func inboxesUpdateDraft(
         config: ClientConfig,
         options: InboxesUpdateDraftOptions,
         requestOptions: RequestOptions? = nil
@@ -96,7 +96,7 @@ extension InboxesMethods {
                 "/inboxes/",
                 sdkPathParameter("inbox_id", options.inboxId),
                 "/drafts/",
-                sdkPathParameter("draft_id", options.draftId)
+                sdkPathParameter("draft_id", options.draftId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -128,23 +128,23 @@ extension InboxesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.to, forKey: SdkCodingKey("to"))
-            try keyedContainer.encodeIfPresent(self.cc, forKey: SdkCodingKey("cc"))
-            try keyedContainer.encodeIfPresent(self.bcc, forKey: SdkCodingKey("bcc"))
-            try keyedContainer.encodeIfPresent(self.subject, forKey: SdkCodingKey("subject"))
-            try keyedContainer.encodeIfPresent(self.html, forKey: SdkCodingKey("html"))
-            try keyedContainer.encodeIfPresent(self.text, forKey: SdkCodingKey("text"))
-            try keyedContainer.encodeIfPresent(self.attachments, forKey: SdkCodingKey("attachments"))
+            try keyedContainer.encodeIfPresent(to, forKey: SdkCodingKey("to"))
+            try keyedContainer.encodeIfPresent(cc, forKey: SdkCodingKey("cc"))
+            try keyedContainer.encodeIfPresent(bcc, forKey: SdkCodingKey("bcc"))
+            try keyedContainer.encodeIfPresent(subject, forKey: SdkCodingKey("subject"))
+            try keyedContainer.encodeIfPresent(html, forKey: SdkCodingKey("html"))
+            try keyedContainer.encodeIfPresent(text, forKey: SdkCodingKey("text"))
+            try keyedContainer.encodeIfPresent(attachments, forKey: SdkCodingKey("attachments"))
         }
 
         init(options: InboxesUpdateDraftOptions) {
-            self.to = options.to
-            self.cc = options.cc
-            self.bcc = options.bcc
-            self.subject = options.subject
-            self.html = options.html
-            self.text = options.text
-            self.attachments = options.attachments
+            to = options.to
+            cc = options.cc
+            bcc = options.bcc
+            subject = options.subject
+            html = options.html
+            text = options.text
+            attachments = options.attachments
         }
     }
 }

@@ -19,16 +19,16 @@ public struct CreateWebhookRequest: Codable, Sendable {
     public init(endpoint: String, events: [String]) throws {
         self.endpoint = endpoint
         self.events = events
-            try validateItems("events", self.events, min: 1, max: nil)
+        try validateItems("events", self.events, min: 1, max: nil)
     }
 }
 
-extension CreateWebhookRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateWebhookRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
-        self.events = try container.sdkDecodeRequired(.events)
-            try validateItems("events", self.events, min: 1, max: nil)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
+        events = try container.sdkDecodeRequired(.events)
+        try validateItems("events", events, min: 1, max: nil)
     }
 }
 
@@ -60,13 +60,13 @@ public struct CreateWebhookResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension CreateWebhookResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateWebhookResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.signingSecret = try container.sdkDecodeIfPresent(.signingSecret)
-        if let value = self.id {
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        signingSecret = try container.sdkDecodeIfPresent(.signingSecret)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }

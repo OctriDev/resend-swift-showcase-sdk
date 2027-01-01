@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BroadcastsMethods {
+public extension BroadcastsMethods {
     /// Lists broadcasts and their delivery or scheduling information. Use `after` or `before` to navigate results by
     /// cursor, and `limit` to control the number of items returned.
     ///
@@ -15,14 +15,14 @@ extension BroadcastsMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func broadcastsList(
+    static func broadcastsList(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListBroadcastsResponseSuccess {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -34,7 +34,8 @@ extension BroadcastsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "broadcastsList", options: requestOptions)
+            ], decoder: .json, operationId: "broadcastsList", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -43,7 +44,7 @@ extension BroadcastsMethods {
     ///
     /// - Parameters:
     ///   - id: The Broadcast ID.
-    public static func broadcastsRemove(
+    static func broadcastsRemove(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -64,7 +65,7 @@ extension BroadcastsMethods {
     ///
     /// - Parameters:
     ///   - id: The Broadcast ID.
-    public static func broadcastsGet(
+    static func broadcastsGet(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil

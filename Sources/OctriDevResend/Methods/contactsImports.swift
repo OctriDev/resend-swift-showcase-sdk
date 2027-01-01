@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Creates a contact import from a CSV file. Include the file and optionally provide a column mapping, conflict
     /// strategy, segments, or topic subscriptions for imported contacts.
     ///
@@ -21,7 +21,7 @@ extension ContactsMethods {
     ///   - segments: JSON-encoded array of segments to add imported contacts to.
     ///   - topics: JSON-encoded array of topic subscriptions to apply to imported
     ///     contacts. Each `subscription` must be `opt_in` or `opt_out`.
-    public static func contactsCreateImport(
+    static func contactsCreateImport(
         config: ClientConfig,
         file: SdkUploadFile,
         columnMap: String? = nil,
@@ -32,16 +32,16 @@ extension ContactsMethods {
     ) async throws -> CreateContactImportResponseSuccess {
         var multipartParts: [SdkMultipartField] = []
         multipartParts.append(.file("file", file))
-        if let columnMap = columnMap {
+        if let columnMap {
             multipartParts.append(.scalar("column_map", columnMap))
         }
-        if let onConflict = onConflict {
+        if let onConflict {
             multipartParts.append(.scalar("on_conflict", onConflict))
         }
-        if let segments = segments {
+        if let segments {
             multipartParts.append(.scalar("segments", segments))
         }
-        if let topics = topics {
+        if let topics {
             multipartParts.append(.scalar("topics", topics))
         }
         let multipart = sdkEncodeMultipart(multipartParts)

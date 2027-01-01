@@ -23,7 +23,7 @@ public final class AutomationsNamespace: Sendable {
         status: CreateAutomationRequestStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateAutomationResponse {
-        return try await AutomationsMethods.automationsCreate(
+        try await AutomationsMethods.automationsCreate(
             config: config,
             name: name,
             steps: steps,
@@ -42,7 +42,7 @@ public final class AutomationsNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAutomationsResponse {
-        return try await AutomationsMethods.automationsList(
+        try await AutomationsMethods.automationsList(
             config: config,
             status: status,
             limit: limit,
@@ -55,7 +55,7 @@ public final class AutomationsNamespace: Sendable {
     /// Retrieves a single automation and its active workflow version. Use the automation details to inspect its status,
     /// timestamps, steps, and connections.
     public func get(automationId: String, requestOptions: RequestOptions? = nil) async throws -> Automation {
-        return try await AutomationsMethods.automationsGet(
+        try await AutomationsMethods.automationsGet(
             config: config,
             automationId: automationId,
             requestOptions: requestOptions
@@ -73,7 +73,7 @@ public final class AutomationsNamespace: Sendable {
         connections: [AutomationConnection]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PatchAutomationResponse {
-        return try await AutomationsMethods.automationsUpdate(
+        try await AutomationsMethods.automationsUpdate(
             config: config,
             automationId: automationId,
             name: name,
@@ -90,7 +90,7 @@ public final class AutomationsNamespace: Sendable {
         automationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteAutomationResponse {
-        return try await AutomationsMethods.automationsRemove(
+        try await AutomationsMethods.automationsRemove(
             config: config,
             automationId: automationId,
             requestOptions: requestOptions
@@ -103,7 +103,7 @@ public final class AutomationsNamespace: Sendable {
         automationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DuplicateAutomationResponse {
-        return try await AutomationsMethods.automationsDuplicate(
+        try await AutomationsMethods.automationsDuplicate(
             config: config,
             automationId: automationId,
             requestOptions: requestOptions
@@ -116,7 +116,7 @@ public final class AutomationsNamespace: Sendable {
         automationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> StopAutomationResponse {
-        return try await AutomationsMethods.automationsStop(
+        try await AutomationsMethods.automationsStop(
             config: config,
             automationId: automationId,
             requestOptions: requestOptions
@@ -133,7 +133,7 @@ public final class AutomationsNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAutomationRunsResponse {
-        return try await AutomationsMethods.automationsListRuns(
+        try await AutomationsMethods.automationsListRuns(
             config: config,
             automationId: automationId,
             status: status,
@@ -145,15 +145,15 @@ public final class AutomationsNamespace: Sendable {
     }
 }
 
-extension AutomationsNamespace {
+public extension AutomationsNamespace {
     /// Retrieves a single run for a specific automation. Use the run details to inspect its status, timestamps, and
     /// step executions, which are returned in workflow graph order.
-    public func getRun(
+    func getRun(
         automationId: String,
         runId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AutomationRun {
-        return try await AutomationsMethods.automationsGetRun(
+        try await AutomationsMethods.automationsGetRun(
             config: config,
             automationId: automationId,
             runId: runId,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsMethods {
+public extension DomainsMethods {
     /// Triggers verification of a domain's DNS records, including DKIM, SPF, and the tracking CNAME when a tracking
     /// subdomain is configured. Use this operation after adding the required DNS records to check the domain's
     /// verification status.
@@ -17,7 +17,7 @@ extension DomainsMethods {
     ///
     /// - Parameters:
     ///   - domainId: The ID of the domain.
-    public static func domainsVerify(
+    static func domainsVerify(
         config: ClientConfig,
         domainId: String,
         requestOptions: RequestOptions? = nil

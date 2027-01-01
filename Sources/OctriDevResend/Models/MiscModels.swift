@@ -18,11 +18,11 @@ public struct OutboundEmailEventDataHeadersItem: Codable, Sendable {
     }
 }
 
-extension OutboundEmailEventDataHeadersItem {
-    public init(from decoder: Decoder) throws {
+public extension OutboundEmailEventDataHeadersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.value = try container.sdkDecodeRequired(.value)
+        name = try container.sdkDecodeRequired(.name)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -79,22 +79,22 @@ public struct OutboundEmailEventData: Codable, Sendable {
         self.templateId = templateId
         self.tags = tags
         self.headers = headers
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension OutboundEmailEventData {
-    public init(from decoder: Decoder) throws {
+public extension OutboundEmailEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.emailId = try container.sdkDecodeRequired(.emailId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.to = try container.sdkDecodeRequired(.to)
-        self.subject = try container.sdkDecodeRequired(.subject)
-        self.broadcastId = try container.sdkDecodeIfPresent(.broadcastId)
-        self.templateId = try container.sdkDecodeIfPresent(.templateId)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        emailId = try container.sdkDecodeRequired(.emailId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        from = try container.sdkDecodeRequired(.from)
+        to = try container.sdkDecodeRequired(.to)
+        subject = try container.sdkDecodeRequired(.subject)
+        broadcastId = try container.sdkDecodeIfPresent(.broadcastId)
+        templateId = try container.sdkDecodeIfPresent(.templateId)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }

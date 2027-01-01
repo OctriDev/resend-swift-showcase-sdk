@@ -21,7 +21,7 @@ public final class ReceivingEmailsNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListReceivedEmailsResponse {
-        return try await ReceivingEmailsMethods.list(
+        try await ReceivingEmailsMethods.list(
             config: config,
             limit: limit,
             after: after,
@@ -33,7 +33,7 @@ public final class ReceivingEmailsNamespace: Sendable {
     /// Retrieves a received email by its identifier. Use `email_id` to select the email; the response includes its
     /// message content, headers, recipients, receipt time, and attachments.
     public func get(emailId: String, requestOptions: RequestOptions? = nil) async throws -> GetReceivedEmailResponse {
-        return try await ReceivingEmailsMethods.get(config: config, emailId: emailId, requestOptions: requestOptions)
+        try await ReceivingEmailsMethods.get(config: config, emailId: emailId, requestOptions: requestOptions)
     }
 
     /// Lists attachments for a received email. Use `email_id` to select the email and `after` or `before` to navigate
@@ -45,7 +45,7 @@ public final class ReceivingEmailsNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAttachmentsResponse {
-        return try await ReceivingEmailsMethods.listAttachments(
+        try await ReceivingEmailsMethods.listAttachments(
             config: config,
             emailId: emailId,
             limit: limit,
@@ -62,7 +62,7 @@ public final class ReceivingEmailsNamespace: Sendable {
         attachmentId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RetrievedAttachment {
-        return try await ReceivingEmailsMethods.getAttachment(
+        try await ReceivingEmailsMethods.getAttachment(
             config: config,
             emailId: emailId,
             attachmentId: attachmentId,

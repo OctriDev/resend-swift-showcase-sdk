@@ -19,7 +19,7 @@ public final class ContactsNamespace: Sendable {
         options: ContactsMethods.ContactsCreateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateContactResponseSuccess {
-        return try await ContactsMethods.contactsCreate(
+        try await ContactsMethods.contactsCreate(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -34,7 +34,7 @@ public final class ContactsNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListContactsResponseSuccess {
-        return try await ContactsMethods.contactsList(
+        try await ContactsMethods.contactsList(
             config: config,
             limit: limit,
             after: after,
@@ -53,7 +53,7 @@ public final class ContactsNamespace: Sendable {
         topics: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateContactImportResponseSuccess {
-        return try await ContactsMethods.contactsCreateImport(
+        try await ContactsMethods.contactsCreateImport(
             config: config,
             file: file,
             columnMap: columnMap,
@@ -73,7 +73,7 @@ public final class ContactsNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListContactImportsResponseSuccess {
-        return try await ContactsMethods.contactsListImports(
+        try await ContactsMethods.contactsListImports(
             config: config,
             status: status,
             limit: limit,
@@ -89,13 +89,13 @@ public final class ContactsNamespace: Sendable {
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetContactImportResponseSuccess {
-        return try await ContactsMethods.contactsGetImport(config: config, id: id, requestOptions: requestOptions)
+        try await ContactsMethods.contactsGetImport(config: config, id: id, requestOptions: requestOptions)
     }
 
     /// Retrieves a contact by its ID or email address. Use this operation to inspect the contact's profile,
     /// subscription status, and custom properties.
     public func get(id: String, requestOptions: RequestOptions? = nil) async throws -> GetContactResponseSuccess {
-        return try await ContactsMethods.contactsGet(config: config, id: id, requestOptions: requestOptions)
+        try await ContactsMethods.contactsGet(config: config, id: id, requestOptions: requestOptions)
     }
 
     /// Updates a contact identified by its ID or email address. Include only the profile, subscription, or custom
@@ -109,7 +109,7 @@ public final class ContactsNamespace: Sendable {
         properties: [String: JSONValue?]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateContactResponseSuccess {
-        return try await ContactsMethods.contactsUpdate(
+        try await ContactsMethods.contactsUpdate(
             config: config,
             id: id,
             email: email,
@@ -124,21 +124,21 @@ public final class ContactsNamespace: Sendable {
     /// Deletes a contact identified by its ID or email address. Use this operation to remove the contact from the
     /// contacts resource.
     public func remove(id: String, requestOptions: RequestOptions? = nil) async throws -> RemoveContactResponseSuccess {
-        return try await ContactsMethods.contactsRemove(config: config, id: id, requestOptions: requestOptions)
+        try await ContactsMethods.contactsRemove(config: config, id: id, requestOptions: requestOptions)
     }
 }
 
-extension ContactsNamespace {
+public extension ContactsNamespace {
     /// Lists the segments associated with a contact. Use `contact_id` to select the contact and `after` or `before` to
     /// position results relative to a cursor.
-    public func listSegments(
+    func listSegments(
         contactId: String,
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListContactSegmentsResponseSuccess {
-        return try await ContactsMethods.contactsListSegments(
+        try await ContactsMethods.contactsListSegments(
             config: config,
             contactId: contactId,
             limit: limit,
@@ -150,12 +150,12 @@ extension ContactsNamespace {
 
     /// Adds a contact to a segment. Supply the contact’s ID or email address and the segment ID to select the
     /// membership to create.
-    public func addSegment(
+    func addSegment(
         contactId: String,
         segmentId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AddContactToSegmentResponseSuccess {
-        return try await ContactsMethods.contactsAddSegment(
+        try await ContactsMethods.contactsAddSegment(
             config: config,
             contactId: contactId,
             segmentId: segmentId,
@@ -165,12 +165,12 @@ extension ContactsNamespace {
 
     /// Removes a contact from a segment. Supply the contact’s ID or email address and the segment ID to select the
     /// membership to remove.
-    public func removeSegment(
+    func removeSegment(
         contactId: String,
         segmentId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RemoveContactFromSegmentResponseSuccess {
-        return try await ContactsMethods.contactsRemoveSegment(
+        try await ContactsMethods.contactsRemoveSegment(
             config: config,
             contactId: contactId,
             segmentId: segmentId,
@@ -180,14 +180,14 @@ extension ContactsNamespace {
 
     /// Lists the topics and subscription statuses associated with a contact. Use `contact_id` to select the contact and
     /// `after` or `before` to position results relative to a cursor.
-    public func listTopics(
+    func listTopics(
         contactId: String,
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetContactTopicsResponseSuccess {
-        return try await ContactsMethods.contactsListTopics(
+        try await ContactsMethods.contactsListTopics(
             config: config,
             contactId: contactId,
             limit: limit,
@@ -199,12 +199,12 @@ extension ContactsNamespace {
 
     /// Updates a contact’s subscriptions to topics. Supply the required `topics` array with each topic ID and its
     /// subscription status.
-    public func updateTopics(
+    func updateTopics(
         contactId: String,
         topics: [UpdateContactTopicsOptionsTopicsItem],
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateContactTopicsResponseSuccess {
-        return try await ContactsMethods.contactsUpdateTopics(
+        try await ContactsMethods.contactsUpdateTopics(
             config: config,
             contactId: contactId,
             topics: topics,

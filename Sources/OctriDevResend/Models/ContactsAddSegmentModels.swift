@@ -26,11 +26,11 @@ public struct AddContactToSegmentResponseSuccess: Codable, Sendable, SdkResource
     }
 }
 
-extension AddContactToSegmentResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension AddContactToSegmentResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.contactId = try container.sdkDecodeIfPresent(.contactId)
-        self.segmentId = try container.sdkDecodeIfPresent(.segmentId)
+        object = try container.sdkDecodeIfPresent(.object)
+        contactId = try container.sdkDecodeIfPresent(.contactId)
+        segmentId = try container.sdkDecodeIfPresent(.segmentId)
     }
 }

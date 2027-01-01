@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesMethods {
+public extension InboxesMethods {
     /// Lists the messages in a thread, ordered from oldest to newest. Use `after` with the last message ID to retrieve
     /// a newer page, or `before` with the first message ID to retrieve an older page; pass only one cursor at a time.
     ///
@@ -22,7 +22,7 @@ extension InboxesMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func inboxesListThreadEmails(
+    static func inboxesListThreadEmails(
         config: ClientConfig,
         inboxId: String,
         threadId: String,
@@ -35,7 +35,7 @@ extension InboxesMethods {
 
         try sdkValidateUuid("thread_id", threadId)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -46,14 +46,15 @@ extension InboxesMethods {
                 sdkPathParameter("inbox_id", inboxId),
                 "/threads/",
                 sdkPathParameter("thread_id", threadId),
-                "/emails"
+                "/emails",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "inboxesListThreadEmails", options: requestOptions)
+            ], decoder: .json, operationId: "inboxesListThreadEmails", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

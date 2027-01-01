@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesNamespace {
+public extension InboxesNamespace {
     /// Lists the labels attached to an inbox, ordered from oldest to newest. Use this endpoint to retrieve the inbox’s
     /// labels; the complete list is returned without pagination.
     ///
     /// Returns every label on the inbox, oldest first. The list is not paginated.
-    public func listLabels(
+    func listLabels(
         inboxId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListInboxLabelsResponseSuccess {
-        return try await InboxesMethods.inboxesListLabels(
+        try await InboxesMethods.inboxesListLabels(
             config: config,
             inboxId: inboxId,
             requestOptions: requestOptions
@@ -28,13 +28,13 @@ extension InboxesNamespace {
     ///
     /// A label is a named, colored tag that belongs to one inbox. An inbox can have at most 100 labels. Label names are
     /// unique per inbox, compared without case. A duplicate name or a full inbox returns a 422 validation_error.
-    public func createLabel(
+    func createLabel(
         inboxId: String,
         name: String,
         color: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateInboxLabelResponseSuccess {
-        return try await InboxesMethods.inboxesCreateLabel(
+        try await InboxesMethods.inboxesCreateLabel(
             config: config,
             inboxId: inboxId,
             name: name,
@@ -48,14 +48,14 @@ extension InboxesNamespace {
     ///
     /// Renames or recolors a label. Omitted fields keep their current value. A new name must not match another label on
     /// the inbox, compared without case, or the request returns a 422 validation_error.
-    public func updateLabel(
+    func updateLabel(
         inboxId: String,
         labelId: String,
         name: String? = nil,
         color: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateInboxLabelResponseSuccess {
-        return try await InboxesMethods.inboxesUpdateLabel(
+        try await InboxesMethods.inboxesUpdateLabel(
             config: config,
             inboxId: inboxId,
             labelId: labelId,
@@ -69,12 +69,12 @@ extension InboxesNamespace {
     /// to remove the label itself as well as its associations with threads.
     ///
     /// Deletes the label and removes it from every thread that carries it.
-    public func removeLabel(
+    func removeLabel(
         inboxId: String,
         labelId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RemoveInboxLabelResponseSuccess {
-        return try await InboxesMethods.inboxesRemoveLabel(
+        try await InboxesMethods.inboxesRemoveLabel(
             config: config,
             inboxId: inboxId,
             labelId: labelId,

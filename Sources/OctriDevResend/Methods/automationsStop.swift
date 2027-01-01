@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AutomationsMethods {
+public extension AutomationsMethods {
     /// Stops an automation by its identifier. Use this operation when you want the automation to stop running; the
     /// response includes its status after stopping.
     ///
     /// - Parameters:
     ///   - automationId: The ID of the automation.
-    public static func automationsStop(
+    static func automationsStop(
         config: ClientConfig,
         automationId: String,
         requestOptions: RequestOptions? = nil

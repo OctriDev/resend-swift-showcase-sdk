@@ -21,19 +21,19 @@ public struct SuppressionAddedEvent: Codable, Sendable {
         self.type = type
         self.createdAt = createdAt
         self.data = data
-            try sdkValidateRawEnum("type", self.type, SuppressionAddedEventType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, SuppressionAddedEventType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension SuppressionAddedEvent {
-    public init(from decoder: Decoder) throws {
+public extension SuppressionAddedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum("type", self.type, SuppressionAddedEventType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum("type", type, SuppressionAddedEventType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -71,19 +71,19 @@ public struct SuppressionEventData: Codable, Sendable {
         self.origin = origin
         self.sourceId = sourceId
         self.createdAt = createdAt
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension SuppressionEventData {
-    public init(from decoder: Decoder) throws {
+public extension SuppressionEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.origin = try container.sdkDecodeRequired(.origin)
-        self.sourceId = try container.sdkDecodeIfPresent(.sourceId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        id = try container.sdkDecodeRequired(.id)
+        email = try container.sdkDecodeRequired(.email)
+        origin = try container.sdkDecodeRequired(.origin)
+        sourceId = try container.sdkDecodeIfPresent(.sourceId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -105,19 +105,19 @@ public struct SuppressionRemovedEvent: Codable, Sendable {
         self.type = type
         self.createdAt = createdAt
         self.data = data
-            try sdkValidateRawEnum("type", self.type, SuppressionRemovedEventType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, SuppressionRemovedEventType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension SuppressionRemovedEvent {
-    public init(from decoder: Decoder) throws {
+public extension SuppressionRemovedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum("type", self.type, SuppressionRemovedEventType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum("type", type, SuppressionRemovedEventType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 

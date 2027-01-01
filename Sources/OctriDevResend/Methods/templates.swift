@@ -9,8 +9,8 @@ import Foundation
 
 public enum TemplatesMethods {}
 
-extension TemplatesMethods {
-    public struct TemplatesCreateOptions: Codable, Sendable {
+public extension TemplatesMethods {
+    struct TemplatesCreateOptions: Codable, Sendable {
         public var name: String
         public var html: String
         public var alias: String?
@@ -53,7 +53,7 @@ extension TemplatesMethods {
     ///   - subject: Email subject.
     ///   - replyTo: Reply-to email addresses.
     ///   - text: The plain text version of the template.
-    public static func templatesCreate(
+    static func templatesCreate(
         config: ClientConfig,
         options: TemplatesCreateOptions,
         requestOptions: RequestOptions? = nil
@@ -79,14 +79,14 @@ extension TemplatesMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func templatesList(
+    static func templatesList(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListTemplatesResponseSuccess {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -98,7 +98,8 @@ extension TemplatesMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "templatesList", options: requestOptions)
+            ], decoder: .json, operationId: "templatesList", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -115,24 +116,24 @@ struct TemplatesCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.html, forKey: SdkCodingKey("html"))
-        try keyedContainer.encodeIfPresent(self.alias, forKey: SdkCodingKey("alias"))
-        try keyedContainer.encodeIfPresent(self.from, forKey: SdkCodingKey("from"))
-        try keyedContainer.encodeIfPresent(self.subject, forKey: SdkCodingKey("subject"))
-        try keyedContainer.encodeIfPresent(self.replyTo, forKey: SdkCodingKey("reply_to"))
-        try keyedContainer.encodeIfPresent(self.text, forKey: SdkCodingKey("text"))
-        try keyedContainer.encodeIfPresent(self.variables, forKey: SdkCodingKey("variables"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(html, forKey: SdkCodingKey("html"))
+        try keyedContainer.encodeIfPresent(alias, forKey: SdkCodingKey("alias"))
+        try keyedContainer.encodeIfPresent(from, forKey: SdkCodingKey("from"))
+        try keyedContainer.encodeIfPresent(subject, forKey: SdkCodingKey("subject"))
+        try keyedContainer.encodeIfPresent(replyTo, forKey: SdkCodingKey("reply_to"))
+        try keyedContainer.encodeIfPresent(text, forKey: SdkCodingKey("text"))
+        try keyedContainer.encodeIfPresent(variables, forKey: SdkCodingKey("variables"))
     }
 
     init(options: TemplatesMethods.TemplatesCreateOptions) {
-        self.name = options.name
-        self.html = options.html
-        self.alias = options.alias
-        self.from = options.from
-        self.subject = options.subject
-        self.replyTo = options.replyTo
-        self.text = options.text
-        self.variables = options.variables
+        name = options.name
+        html = options.html
+        alias = options.alias
+        from = options.from
+        subject = options.subject
+        replyTo = options.replyTo
+        text = options.text
+        variables = options.variables
     }
 }

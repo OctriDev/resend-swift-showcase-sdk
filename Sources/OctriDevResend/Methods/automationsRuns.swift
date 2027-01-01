@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AutomationsMethods {
+public extension AutomationsMethods {
     /// Lists runs for a specific automation, with optional filtering by run status and cursor-based pagination. Use
     /// `status` to filter by run state, and use `after` or `before` to navigate the results.
     ///
@@ -18,7 +18,7 @@ extension AutomationsMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func automationsListRuns(
+    static func automationsListRuns(
         config: ClientConfig,
         automationId: String,
         status: String? = nil,
@@ -29,7 +29,7 @@ extension AutomationsMethods {
     ) async throws -> ListAutomationRunsResponse {
         try sdkValidateUuid("automation_id", automationId)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -42,7 +42,8 @@ extension AutomationsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "automationsListRuns", options: requestOptions)
+            ], decoder: .json, operationId: "automationsListRuns", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -52,7 +53,7 @@ extension AutomationsMethods {
     /// - Parameters:
     ///   - automationId: The ID of the automation.
     ///   - runId: The ID of the automation run.
-    public static func automationsGetRun(
+    static func automationsGetRun(
         config: ClientConfig,
         automationId: String,
         runId: String,
@@ -68,7 +69,7 @@ extension AutomationsMethods {
                 "/automations/",
                 sdkPathParameter("automation_id", automationId),
                 "/runs/",
-                sdkPathParameter("run_id", runId)
+                sdkPathParameter("run_id", runId),
             ].joined(),
             config: config,
             decoder: .json,

@@ -102,7 +102,7 @@ public func validateLength(_ field: String, _ value: String, min: Int? = nil, ma
 }
 
 /// Validates array length bounds.
-public func validateItems<T>(_ field: String, _ value: [T], min: Int? = nil, max: Int? = nil) throws {
+public func validateItems(_ field: String, _ value: [some Any], min: Int? = nil, max: Int? = nil) throws {
     if let min, value.count < min {
         throw SdkValidationError(
             field: field,
@@ -120,7 +120,7 @@ public func validateItems<T>(_ field: String, _ value: [T], min: Int? = nil, max
 }
 
 /// Validates that a value is one of the allowed values.
-public func sdkValidateEnum<V>(_ field: String, _ value: V, _ allowed: [String]) throws {
+public func sdkValidateEnum(_ field: String, _ value: some Any, _ allowed: [String]) throws {
     let s = "\(value)"
     if !allowed.contains(s) {
         throw SdkValidationError(
@@ -188,4 +188,4 @@ public func sdkValidateDateTime(_ field: String, _ value: String) throws {
 }
 
 /// Date-typed SDK values have already been parsed successfully.
-public func sdkValidateDateTime(_ field: String, _ value: Date) throws {}
+public func sdkValidateDateTime(_: String, _: Date) throws {}

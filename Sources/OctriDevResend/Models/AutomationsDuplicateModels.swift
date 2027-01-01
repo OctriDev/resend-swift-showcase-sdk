@@ -22,10 +22,10 @@ public struct DuplicateAutomationResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension DuplicateAutomationResponse {
-    public init(from decoder: Decoder) throws {
+public extension DuplicateAutomationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BroadcastsMethods {
+public extension BroadcastsMethods {
     /// Lists recipients of a broadcast filtered by recipient event type, such as opened, clicked, or bounced. Use
     /// `type` to select the event and optionally use `email`, `bounce_type`, or cursor parameters to narrow the
     /// results.
@@ -23,7 +23,7 @@ extension BroadcastsMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func listRecipients(
+    static func listRecipients(
         config: ClientConfig,
         id: String,
         type: ListRecipientsType,
@@ -36,7 +36,7 @@ extension BroadcastsMethods {
     ) async throws -> ListBroadcastRecipientsResponseSuccess {
         try sdkValidateUuid("id", id)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -51,7 +51,8 @@ extension BroadcastsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "listRecipients", options: requestOptions)
+            ], decoder: .json, operationId: "listRecipients", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -19,7 +19,7 @@ public final class TemplatesNamespace: Sendable {
         options: TemplatesMethods.TemplatesCreateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateTemplateResponseSuccess {
-        return try await TemplatesMethods.templatesCreate(
+        try await TemplatesMethods.templatesCreate(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -34,7 +34,7 @@ public final class TemplatesNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListTemplatesResponseSuccess {
-        return try await TemplatesMethods.templatesList(
+        try await TemplatesMethods.templatesList(
             config: config,
             limit: limit,
             after: after,
@@ -46,7 +46,7 @@ public final class TemplatesNamespace: Sendable {
     /// Retrieves a template by its ID or alias. Use the returned details to inspect the template content, variables,
     /// and publication status.
     public func get(id: String, requestOptions: RequestOptions? = nil) async throws -> Template {
-        return try await TemplatesMethods.templatesGet(config: config, id: id, requestOptions: requestOptions)
+        try await TemplatesMethods.templatesGet(config: config, id: id, requestOptions: requestOptions)
     }
 
     /// Updates an existing template with the fields you provide. Use the `id` path parameter to select the template and
@@ -55,7 +55,7 @@ public final class TemplatesNamespace: Sendable {
         options: TemplatesMethods.TemplatesUpdateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateTemplateResponseSuccess {
-        return try await TemplatesMethods.templatesUpdate(
+        try await TemplatesMethods.templatesUpdate(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -68,7 +68,7 @@ public final class TemplatesNamespace: Sendable {
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RemoveTemplateResponseSuccess {
-        return try await TemplatesMethods.templatesRemove(config: config, id: id, requestOptions: requestOptions)
+        try await TemplatesMethods.templatesRemove(config: config, id: id, requestOptions: requestOptions)
     }
 
     /// Publishes a template selected by its ID or alias. Use this operation to make the template's current version
@@ -77,7 +77,7 @@ public final class TemplatesNamespace: Sendable {
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> PublishTemplateResponseSuccess {
-        return try await TemplatesMethods.templatesPublish(config: config, id: id, requestOptions: requestOptions)
+        try await TemplatesMethods.templatesPublish(config: config, id: id, requestOptions: requestOptions)
     }
 
     /// Creates a duplicate of a template selected by its ID or alias. Use this operation when you want a separate
@@ -86,6 +86,6 @@ public final class TemplatesNamespace: Sendable {
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DuplicateTemplateResponseSuccess {
-        return try await TemplatesMethods.templatesDuplicate(config: config, id: id, requestOptions: requestOptions)
+        try await TemplatesMethods.templatesDuplicate(config: config, id: id, requestOptions: requestOptions)
     }
 }

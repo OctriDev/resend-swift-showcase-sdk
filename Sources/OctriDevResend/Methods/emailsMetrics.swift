@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EmailsMethods {
-    public struct GetMetricsOptions: Codable, Sendable {
+public extension EmailsMethods {
+    struct GetMetricsOptions: Codable, Sendable {
         public var startDate: String?
         public var endDate: String?
         public var timezone: String?
@@ -70,7 +70,7 @@ extension EmailsMethods {
     ///   - broadcastId: List of broadcast IDs to restrict the response to, up to 100.
     ///     Cannot be combined with the `email` dimension or `email_id`. Accepts a
     ///     comma-separated value, the parameter repeated, or a mix of both.
-    public static func getMetrics(
+    static func getMetrics(
         config: ClientConfig,
         options: GetMetricsOptions,
         requestOptions: RequestOptions? = nil
@@ -89,7 +89,8 @@ extension EmailsMethods {
                 SdkQueryParameter("domain_id", values: options.domainId, style: "form", explode: false),
                 SdkQueryParameter("email_id", values: options.emailId, style: "form", explode: false),
                 SdkQueryParameter("broadcast_id", values: options.broadcastId, style: "form", explode: false),
-            ], decoder: .json, operationId: "getMetrics", options: requestOptions)
+            ], decoder: .json, operationId: "getMetrics", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

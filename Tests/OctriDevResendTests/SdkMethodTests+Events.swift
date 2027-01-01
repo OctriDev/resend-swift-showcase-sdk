@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("eventsCreate")
         let actual = try await client.events.create(
-                    name: "Example Name",
-                    schema: example.argument("schema")
-                )
+            name: "Example Name",
+            schema: example.argument("schema")
+        )
         try example.expect(actual)
     }
 
@@ -20,8 +20,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("eventsGet")
         let actual = try await client.events.get(
-                    identifier: "identifier"
-                )
+            identifier: "identifier"
+        )
         try example.expect(actual)
     }
 
@@ -29,10 +29,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("eventsList")
         let actual = try await client.events.list(
-                    limit: 1,
-                    after: "after",
-                    before: "before"
-                )
+            limit: 1,
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -40,8 +40,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("eventsRemove")
         let actual = try await client.events.remove(
-                    identifier: "identifier"
-                )
+            identifier: "identifier"
+        )
         try example.expect(actual)
     }
 
@@ -49,11 +49,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("eventsSend")
         let actual = try await client.events.send(
-                    event: "event",
-                    contactId: "00000000-0000-4000-8000-000000000000",
-                    email: "user@example.com",
-                    payload: example.argument("payload")
-                )
+            event: "event",
+            contactId: "00000000-0000-4000-8000-000000000000",
+            email: "user@example.com",
+            payload: example.argument("payload")
+        )
         try example.expect(actual)
     }
 
@@ -61,9 +61,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("eventsUpdate")
         let actual = try await client.events.update(
-                    identifier: "identifier",
-                    schema: example.argument("schema")
-                )
+            identifier: "identifier",
+            schema: example.argument("schema")
+        )
         try example.expect(actual)
     }
 }

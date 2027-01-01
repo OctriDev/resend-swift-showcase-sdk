@@ -22,10 +22,10 @@ public struct DuplicateTemplateResponseSuccess: Codable, Sendable, SdkResource {
     }
 }
 
-extension DuplicateTemplateResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension DuplicateTemplateResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
     }
 }

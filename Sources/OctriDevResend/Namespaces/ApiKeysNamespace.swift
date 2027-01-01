@@ -22,7 +22,7 @@ public final class ApiKeysNamespace: Sendable {
         domainId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateApiKeyResponse {
-        return try await ApiKeysMethods.apiKeysCreate(
+        try await ApiKeysMethods.apiKeysCreate(
             config: config,
             name: name,
             permission: permission,
@@ -39,7 +39,7 @@ public final class ApiKeysNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListApiKeysResponse {
-        return try await ApiKeysMethods.apiKeysList(
+        try await ApiKeysMethods.apiKeysList(
             config: config,
             limit: limit,
             after: after,
@@ -55,7 +55,7 @@ public final class ApiKeysNamespace: Sendable {
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateApiKeyResponse {
-        return try await ApiKeysMethods.apiKeysUpdate(
+        try await ApiKeysMethods.apiKeysUpdate(
             config: config,
             apiKeyId: apiKeyId,
             name: name,
@@ -66,7 +66,7 @@ public final class ApiKeysNamespace: Sendable {
     /// Deletes an existing API key. Supply the key's ID to identify the API key to remove. The response indicates
     /// whether the key was deleted.
     public func remove(apiKeyId: String, requestOptions: RequestOptions? = nil) async throws -> DeleteApiKeyResponse {
-        return try await ApiKeysMethods.apiKeysRemove(
+        try await ApiKeysMethods.apiKeysRemove(
             config: config,
             apiKeyId: apiKeyId,
             requestOptions: requestOptions

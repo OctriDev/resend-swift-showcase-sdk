@@ -19,7 +19,7 @@ public final class DomainsNamespace: Sendable {
         options: DomainsMethods.DomainsCreateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateDomainResponse {
-        return try await DomainsMethods.domainsCreate(config: config, options: options, requestOptions: requestOptions)
+        try await DomainsMethods.domainsCreate(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists domains in the account. Use `limit` to control the number of results and `after` or `before` to navigate
@@ -30,7 +30,7 @@ public final class DomainsNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListDomainsResponse {
-        return try await DomainsMethods.domainsList(
+        try await DomainsMethods.domainsList(
             config: config,
             limit: limit,
             after: after,
@@ -42,7 +42,7 @@ public final class DomainsNamespace: Sendable {
     /// Retrieves a domain by its identifier. Use `domain_id` to select the domain and view its status, configuration,
     /// capabilities, and DNS records.
     public func get(domainId: String, requestOptions: RequestOptions? = nil) async throws -> Domain {
-        return try await DomainsMethods.domainsGet(config: config, domainId: domainId, requestOptions: requestOptions)
+        try await DomainsMethods.domainsGet(config: config, domainId: domainId, requestOptions: requestOptions)
     }
 
     /// Updates the configuration of an existing domain. Supply only the settings you want to change, such as tracking
@@ -56,7 +56,7 @@ public final class DomainsNamespace: Sendable {
         trackingSubdomain: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateDomainResponseSuccess {
-        return try await DomainsMethods.domainsUpdate(
+        try await DomainsMethods.domainsUpdate(
             config: config,
             domainId: domainId,
             openTracking: openTracking,
@@ -71,7 +71,7 @@ public final class DomainsNamespace: Sendable {
     /// Deletes an existing domain. Use `domain_id` to select the domain to remove; the response indicates whether
     /// deletion succeeded.
     public func remove(domainId: String, requestOptions: RequestOptions? = nil) async throws -> DeleteDomainResponse {
-        return try await DomainsMethods.domainsRemove(
+        try await DomainsMethods.domainsRemove(
             config: config,
             domainId: domainId,
             requestOptions: requestOptions
@@ -85,7 +85,7 @@ public final class DomainsNamespace: Sendable {
     /// Triggers verification of the domain's DNS records including DKIM, SPF, and the tracking CNAME (if a tracking
     /// subdomain is configured).
     public func verify(domainId: String, requestOptions: RequestOptions? = nil) async throws -> VerifyDomainResponse {
-        return try await DomainsMethods.domainsVerify(
+        try await DomainsMethods.domainsVerify(
             config: config,
             domainId: domainId,
             requestOptions: requestOptions
@@ -104,7 +104,7 @@ public final class DomainsNamespace: Sendable {
         trackingSubdomain: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DomainClaim {
-        return try await DomainsMethods.domainsCreateClaim(
+        try await DomainsMethods.domainsCreateClaim(
             config: config,
             name: name,
             region: region,
@@ -121,7 +121,7 @@ public final class DomainsNamespace: Sendable {
     ///
     /// Retrieve the latest claim for the placeholder domain created by the claim.
     public func getClaim(domainId: String, requestOptions: RequestOptions? = nil) async throws -> DomainClaim {
-        return try await DomainsMethods.domainsGetClaim(
+        try await DomainsMethods.domainsGetClaim(
             config: config,
             domainId: domainId,
             requestOptions: requestOptions
@@ -129,7 +129,7 @@ public final class DomainsNamespace: Sendable {
     }
 }
 
-extension DomainsNamespace {
+public extension DomainsNamespace {
     /// Triggers asynchronous DNS verification and ownership transfer for a domain claim. The claim remains `pending`
     /// while verification runs, so retrieve the claim to check its status. Once the claim is `completed`, add the
     /// transferred domain's new DKIM records to DNS and verify them with the standard domain verification endpoint.
@@ -137,8 +137,8 @@ extension DomainsNamespace {
     /// Trigger asynchronous DNS verification and ownership transfer for a domain claim. The claim stays `pending` while
     /// verification runs; poll the retrieve endpoint for status. Once `completed`, the transferred domain has new DKIM
     /// records that must be added to DNS and verified via the standard domain verify endpoint.
-    public func verifyClaim(domainId: String, requestOptions: RequestOptions? = nil) async throws -> DomainClaim {
-        return try await DomainsMethods.domainsVerifyClaim(
+    func verifyClaim(domainId: String, requestOptions: RequestOptions? = nil) async throws -> DomainClaim {
+        try await DomainsMethods.domainsVerifyClaim(
             config: config,
             domainId: domainId,
             requestOptions: requestOptions

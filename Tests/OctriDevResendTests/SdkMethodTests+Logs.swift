@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("logsGet")
         let actual = try await client.logs.get(
-                    logId: "00000000-0000-4000-8000-000000000000"
-                )
+            logId: "00000000-0000-4000-8000-000000000000"
+        )
         try example.expect(actual)
     }
 
@@ -19,10 +19,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("logsList")
         let actual = try await client.logs.list(
-                    limit: 1,
-                    after: "after",
-                    before: "before"
-                )
+            limit: 1,
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 }

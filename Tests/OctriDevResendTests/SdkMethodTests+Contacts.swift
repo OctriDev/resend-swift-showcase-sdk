@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("contactsAddSegment")
         let actual = try await client.contacts.addSegment(
-                    contactId: "contact-1",
-                    segmentId: "segment-1"
-                )
+            contactId: "contact-1",
+            segmentId: "segment-1"
+        )
         try example.expect(actual)
     }
 
@@ -20,17 +20,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("contactsCreate")
         let actual = try await client.contacts.create(
-                    options: ContactsMethods.ContactsCreateOptions(
-                        email: "steve.wozniak@gmail.com",
-                        firstName: "Steve",
-                        lastName: "Wozniak",
-                        unsubscribed: false,
-                        properties: example.argument("properties"),
-                        segments: example.argument("segments"),
-                        topics: example.argument("topics"),
-                        audienceId: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
-                    )
-                )
+            options: ContactsMethods.ContactsCreateOptions(
+                email: "steve.wozniak@gmail.com",
+                firstName: "Steve",
+                lastName: "Wozniak",
+                unsubscribed: false,
+                properties: example.argument("properties"),
+                segments: example.argument("segments"),
+                topics: example.argument("topics"),
+                audienceId: "78261eea-8f8b-4381-83c6-79fa7120f1cf"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -38,12 +38,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("contactsCreateImport")
         let actual = try await client.contacts.createImport(
-                    file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                    columnMap: example.argument("columnMap"),
-                    onConflict: example.argument("onConflict"),
-                    segments: "[{\"id\":\"78261eea-8f8b-4381-83c6-79fa7120f1cf\"}]",
-                    topics: example.argument("topics")
-                )
+            file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+            columnMap: example.argument("columnMap"),
+            onConflict: example.argument("onConflict"),
+            segments: "[{\"id\":\"78261eea-8f8b-4381-83c6-79fa7120f1cf\"}]",
+            topics: example.argument("topics")
+        )
         try example.expect(actual)
     }
 
@@ -51,8 +51,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("contactsGet")
         let actual = try await client.contacts.get(
-                    id: "id-1"
-                )
+            id: "id-1"
+        )
         try example.expect(actual)
     }
 
@@ -60,8 +60,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("contactsGetImport")
         let actual = try await client.contacts.getImport(
-                    id: "00000000-0000-4000-8000-000000000000"
-                )
+            id: "00000000-0000-4000-8000-000000000000"
+        )
         try example.expect(actual)
     }
 
@@ -69,10 +69,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("contactsList")
         let actual = try await client.contacts.list(
-                    limit: 1,
-                    after: "after",
-                    before: "before"
-                )
+            limit: 1,
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -80,11 +80,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("contactsListImports")
         let actual = try await client.contacts.listImports(
-                    status: example.argument("status"),
-                    limit: 1,
-                    after: "after",
-                    before: "before"
-                )
+            status: example.argument("status"),
+            limit: 1,
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -92,11 +92,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("contactsListSegments")
         let actual = try await client.contacts.listSegments(
-                    contactId: "contact-1",
-                    limit: 1,
-                    after: "after",
-                    before: "before"
-                )
+            contactId: "contact-1",
+            limit: 1,
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -104,11 +104,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("contactsListTopics")
         let actual = try await client.contacts.listTopics(
-                    contactId: "contact-1",
-                    limit: 1,
-                    after: "after",
-                    before: "before"
-                )
+            contactId: "contact-1",
+            limit: 1,
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -116,8 +116,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("contactsRemove")
         let actual = try await client.contacts.remove(
-                    id: "id-1"
-                )
+            id: "id-1"
+        )
         try example.expect(actual)
     }
 
@@ -125,9 +125,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("contactsRemoveSegment")
         let actual = try await client.contacts.removeSegment(
-                    contactId: "contact-1",
-                    segmentId: "segment-1"
-                )
+            contactId: "contact-1",
+            segmentId: "segment-1"
+        )
         try example.expect(actual)
     }
 
@@ -135,13 +135,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("contactsUpdate")
         let actual = try await client.contacts.update(
-                    id: "id-1",
-                    email: "steve.wozniak@gmail.com",
-                    firstName: "Steve",
-                    lastName: "Wozniak",
-                    unsubscribed: false,
-                    properties: example.argument("properties")
-                )
+            id: "id-1",
+            email: "steve.wozniak@gmail.com",
+            firstName: "Steve",
+            lastName: "Wozniak",
+            unsubscribed: false,
+            properties: example.argument("properties")
+        )
         try example.expect(actual)
     }
 
@@ -149,9 +149,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("contactsUpdateTopics")
         let actual = try await client.contacts.updateTopics(
-                    contactId: "contact-1",
-                    topics: example.argument("topics")
-                )
+            contactId: "contact-1",
+            topics: example.argument("topics")
+        )
         try example.expect(actual)
     }
 }

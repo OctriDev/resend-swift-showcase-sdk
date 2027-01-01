@@ -9,7 +9,7 @@ import Foundation
 
 public enum InboxesMethods {}
 
-extension InboxesMethods {
+public extension InboxesMethods {
     /// Creates an inbox that sends and receives email at an address on one of the team's domains. Supply
     /// `email_address` and choose whether to enable `forwarding`; the domain's verification requirements depend on that
     /// setting.
@@ -37,7 +37,7 @@ extension InboxesMethods {
     ///   - forwarding: When `true`, Resend provisions a receiving address so you can
     ///     receive mail without adding an MX record. The address is returned in
     ///     `receiving_address`.
-    public static func inboxesCreate(
+    static func inboxesCreate(
         config: ClientConfig,
         emailAddress: String,
         name: String? = nil,
@@ -45,11 +45,11 @@ extension InboxesMethods {
         forwarding: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateInboxResponseSuccess {
-        if let name = name {
+        if let name {
             try validateLength("name", name, max: 64)
         }
 
-        if let fromName = fromName {
+        if let fromName {
             try validateLength("from_name", fromName, max: 78)
         }
 
@@ -81,9 +81,9 @@ struct InboxesCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.emailAddress, forKey: SdkCodingKey("email_address"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.fromName, forKey: SdkCodingKey("from_name"))
-        try keyedContainer.encodeIfPresent(self.forwarding, forKey: SdkCodingKey("forwarding"))
+        try keyedContainer.encode(emailAddress, forKey: SdkCodingKey("email_address"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(fromName, forKey: SdkCodingKey("from_name"))
+        try keyedContainer.encodeIfPresent(forwarding, forKey: SdkCodingKey("forwarding"))
     }
 }

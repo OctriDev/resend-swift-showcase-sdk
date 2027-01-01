@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesMethods {
+public extension InboxesMethods {
     /// Lists unsent drafts in an inbox, ordered by most recently updated. Use `after` or `before` with a Draft ID from
     /// the current page to navigate results; do not supply both cursors together.
     ///
@@ -20,7 +20,7 @@ extension InboxesMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func inboxesListDrafts(
+    static func inboxesListDrafts(
         config: ClientConfig,
         inboxId: String,
         limit: Int? = nil,
@@ -30,7 +30,7 @@ extension InboxesMethods {
     ) async throws -> ListInboxDraftsResponseSuccess {
         try sdkValidateUuid("inbox_id", inboxId)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -42,7 +42,8 @@ extension InboxesMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "inboxesListDrafts", options: requestOptions)
+            ], decoder: .json, operationId: "inboxesListDrafts", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

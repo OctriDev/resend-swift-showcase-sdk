@@ -18,10 +18,10 @@ public struct SendBroadcastResponseSuccess: Codable, Sendable, SdkResource {
     }
 }
 
-extension SendBroadcastResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension SendBroadcastResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -38,9 +38,9 @@ public struct SendBroadcastOptions: Codable, Sendable {
     }
 }
 
-extension SendBroadcastOptions {
-    public init(from decoder: Decoder) throws {
+public extension SendBroadcastOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scheduledAt = try container.sdkDecodeIfPresent(.scheduledAt)
+        scheduledAt = try container.sdkDecodeIfPresent(.scheduledAt)
     }
 }

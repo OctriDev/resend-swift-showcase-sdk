@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesMethods {
+public extension InboxesMethods {
     /// Retrieves the agent settings for an inbox. An inbox without a configured agent has null `instructions` and
     /// `tone` values and an empty `enabled_actions` array.
     ///
@@ -16,7 +16,7 @@ extension InboxesMethods {
     ///
     /// - Parameters:
     ///   - inboxId: The Inbox ID. An email address is not accepted.
-    public static func inboxesGetAgent(
+    static func inboxesGetAgent(
         config: ClientConfig,
         inboxId: String,
         requestOptions: RequestOptions? = nil

@@ -49,16 +49,16 @@ public struct WebhookDomainRecord: Codable, Sendable {
     }
 }
 
-extension WebhookDomainRecord {
-    public init(from decoder: Decoder) throws {
+public extension WebhookDomainRecord {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.record = try container.sdkDecodeRequired(.record)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.ttl = try container.sdkDecodeRequired(.ttl)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.priority = try container.sdkDecodeIfPresent(.priority)
+        record = try container.sdkDecodeRequired(.record)
+        name = try container.sdkDecodeRequired(.name)
+        value = try container.sdkDecodeRequired(.value)
+        type = try container.sdkDecodeRequired(.type)
+        ttl = try container.sdkDecodeRequired(.ttl)
+        status = try container.sdkDecodeRequired(.status)
+        priority = try container.sdkDecodeIfPresent(.priority)
     }
 }
 

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesMethods {
+public extension InboxesMethods {
     /// Lists the labels attached to an inbox, ordered from oldest to newest. Use this endpoint to retrieve the inbox’s
     /// labels; the complete list is returned without pagination.
     ///
@@ -15,7 +15,7 @@ extension InboxesMethods {
     ///
     /// - Parameters:
     ///   - inboxId: The Inbox ID. An email address is not accepted.
-    public static func inboxesListLabels(
+    static func inboxesListLabels(
         config: ClientConfig,
         inboxId: String,
         requestOptions: RequestOptions? = nil
@@ -46,7 +46,7 @@ extension InboxesMethods {
     ///     without case.
     ///   - color: The color of the label, as a `#RRGGBB` hex color. It is stored in
     ///     uppercase. When omitted, a random color from the dashboard palette is used.
-    public static func inboxesCreateLabel(
+    static func inboxesCreateLabel(
         config: ClientConfig,
         inboxId: String,
         name: String,
@@ -57,7 +57,7 @@ extension InboxesMethods {
 
         try validateLength("name", name, min: 1, max: 64)
 
-        if let color = color {
+        if let color {
             try sdkValidatePattern("color", color, #"^#[0-9A-Fa-f]{6}$"#)
         }
 
@@ -82,7 +82,7 @@ struct InboxesCreateLabelRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.color, forKey: SdkCodingKey("color"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(color, forKey: SdkCodingKey("color"))
     }
 }

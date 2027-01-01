@@ -9,7 +9,7 @@ import Foundation
 
 public enum ContactPropertiesMethods {}
 
-extension ContactPropertiesMethods {
+public extension ContactPropertiesMethods {
     /// Creates a custom property that you can use to store contact data. Supply `key` and `type`; use `fallback_value`
     /// to provide a default that matches the selected type.
     ///
@@ -19,7 +19,7 @@ extension ContactPropertiesMethods {
     ///   - type: The property type.
     ///   - fallbackValue: The default value to use when the property is not set for a
     ///     contact. Must match the type specified in the type field.
-    public static func contactPropertiesCreate(
+    static func contactPropertiesCreate(
         config: ClientConfig,
         key: String,
         type: CreateContactPropertyOptionsType,
@@ -47,14 +47,14 @@ extension ContactPropertiesMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func contactPropertiesList(
+    static func contactPropertiesList(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListContactPropertiesResponseSuccess {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -66,7 +66,8 @@ extension ContactPropertiesMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "contactPropertiesList", options: requestOptions)
+            ], decoder: .json, operationId: "contactPropertiesList", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -75,7 +76,7 @@ extension ContactPropertiesMethods {
     ///
     /// - Parameters:
     ///   - id: The Contact Property ID.
-    public static func contactPropertiesGet(
+    static func contactPropertiesGet(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -99,8 +100,8 @@ struct ContactPropertiesCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.key, forKey: SdkCodingKey("key"))
-        try keyedContainer.encode(self.type, forKey: SdkCodingKey("type"))
-        try keyedContainer.encodeIfPresent(self.fallbackValue, forKey: SdkCodingKey("fallback_value"))
+        try keyedContainer.encode(key, forKey: SdkCodingKey("key"))
+        try keyedContainer.encode(type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encodeIfPresent(fallbackValue, forKey: SdkCodingKey("fallback_value"))
     }
 }

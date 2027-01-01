@@ -19,7 +19,7 @@ public final class EmailsNamespace: Sendable {
         options: EmailsMethods.EmailsSendOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> SendEmailResponse {
-        return try await EmailsMethods.emailsSend(config: config, options: options, requestOptions: requestOptions)
+        try await EmailsMethods.emailsSend(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists emails with cursor-based pagination. Use `limit` to control the number of results and `after` or `before`
@@ -30,7 +30,7 @@ public final class EmailsNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListEmailsResponse {
-        return try await EmailsMethods.emailsList(
+        try await EmailsMethods.emailsList(
             config: config,
             limit: limit,
             after: after,
@@ -42,19 +42,19 @@ public final class EmailsNamespace: Sendable {
     /// Retrieves a single email by its identifier. Use `email_id` to select the email whose message details and latest
     /// delivery event you want to inspect.
     public func get(emailId: String, requestOptions: RequestOptions? = nil) async throws -> Email {
-        return try await EmailsMethods.emailsGet(config: config, emailId: emailId, requestOptions: requestOptions)
+        try await EmailsMethods.emailsGet(config: config, emailId: emailId, requestOptions: requestOptions)
     }
 
     /// Updates the scheduled send time for a single email. Use `email_id` to identify the email whose schedule you want
     /// to change; the response contains its scheduled time.
     public func update(emailId: String, requestOptions: RequestOptions? = nil) async throws -> UpdateEmailOptions {
-        return try await EmailsMethods.emailsUpdate(config: config, emailId: emailId, requestOptions: requestOptions)
+        try await EmailsMethods.emailsUpdate(config: config, emailId: emailId, requestOptions: requestOptions)
     }
 
     /// Cancels the scheduled send of an email. Use `email_id` to identify the email whose scheduled delivery you want
     /// to cancel; the response includes the email's current details and latest event.
     public func cancel(emailId: String, requestOptions: RequestOptions? = nil) async throws -> Email {
-        return try await EmailsMethods.emailsCancel(config: config, emailId: emailId, requestOptions: requestOptions)
+        try await EmailsMethods.emailsCancel(config: config, emailId: emailId, requestOptions: requestOptions)
     }
 
     /// Creates a shareable link for a sent or received email. Use `email_id` to select the email and optionally set
@@ -64,7 +64,7 @@ public final class EmailsNamespace: Sendable {
         expiresIn: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ShareEmailResponse {
-        return try await EmailsMethods.emailsShare(
+        try await EmailsMethods.emailsShare(
             config: config,
             emailId: emailId,
             expiresIn: expiresIn,
@@ -79,7 +79,7 @@ public final class EmailsNamespace: Sendable {
         body: [SendEmailRequest]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateBatchEmailsResponse {
-        return try await EmailsMethods.emailsSendBatch(
+        try await EmailsMethods.emailsSendBatch(
             config: config,
             idempotencyKey: idempotencyKey,
             body: body,
@@ -96,7 +96,7 @@ public final class EmailsNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAttachmentsResponse {
-        return try await EmailsMethods.emailsListAttachments(
+        try await EmailsMethods.emailsListAttachments(
             config: config,
             emailId: emailId,
             limit: limit,
@@ -107,15 +107,15 @@ public final class EmailsNamespace: Sendable {
     }
 }
 
-extension EmailsNamespace {
+public extension EmailsNamespace {
     /// Retrieves a single attachment for a sent email. Use `email_id` and `attachment_id` to identify the email and
     /// attachment; the response includes a signed download URL and its expiration time.
-    public func getAttachment(
+    func getAttachment(
         emailId: String,
         attachmentId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RetrievedAttachment {
-        return try await EmailsMethods.emailsGetAttachment(
+        try await EmailsMethods.emailsGetAttachment(
             config: config,
             emailId: emailId,
             attachmentId: attachmentId,
@@ -125,10 +125,10 @@ extension EmailsNamespace {
 
     /// Retrieves account-level email metrics for a date range, optionally broken down by dimensions. Use `metrics` and
     /// `dimensions` to choose the returned measures and breakdowns, and use the ID filters to restrict the data.
-    public func getMetrics(
+    func getMetrics(
         options: EmailsMethods.GetMetricsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetEmailsMetricsResponse {
-        return try await EmailsMethods.getMetrics(config: config, options: options, requestOptions: requestOptions)
+        try await EmailsMethods.getMetrics(config: config, options: options, requestOptions: requestOptions)
     }
 }

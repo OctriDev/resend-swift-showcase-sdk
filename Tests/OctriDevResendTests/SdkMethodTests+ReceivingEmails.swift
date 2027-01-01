@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("get")
         let actual = try await client.receivingEmails.get(
-                    emailId: "00000000-0000-4000-8000-000000000000"
-                )
+            emailId: "00000000-0000-4000-8000-000000000000"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getAttachment")
         let actual = try await client.receivingEmails.getAttachment(
-                    emailId: "00000000-0000-4000-8000-000000000000",
-                    attachmentId: "00000000-0000-4000-8000-000000000000"
-                )
+            emailId: "00000000-0000-4000-8000-000000000000",
+            attachmentId: "00000000-0000-4000-8000-000000000000"
+        )
         try example.expect(actual)
     }
 
@@ -29,10 +29,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("list")
         let actual = try await client.receivingEmails.list(
-                    limit: 1,
-                    after: "00000000-0000-4000-8000-000000000000",
-                    before: "00000000-0000-4000-8000-000000000000"
-                )
+            limit: 1,
+            after: "00000000-0000-4000-8000-000000000000",
+            before: "00000000-0000-4000-8000-000000000000"
+        )
         try example.expect(actual)
     }
 
@@ -40,11 +40,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAttachments")
         let actual = try await client.receivingEmails.listAttachments(
-                    emailId: "00000000-0000-4000-8000-000000000000",
-                    limit: 1,
-                    after: "00000000-0000-4000-8000-000000000000",
-                    before: "00000000-0000-4000-8000-000000000000"
-                )
+            emailId: "00000000-0000-4000-8000-000000000000",
+            limit: 1,
+            after: "00000000-0000-4000-8000-000000000000",
+            before: "00000000-0000-4000-8000-000000000000"
+        )
         try example.expect(actual)
     }
 }

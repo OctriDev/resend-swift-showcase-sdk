@@ -31,13 +31,13 @@ public struct DeleteWebhookResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension DeleteWebhookResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteWebhookResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
-        if let value = self.id {
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }

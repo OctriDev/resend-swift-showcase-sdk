@@ -89,25 +89,25 @@ public struct ForwardInboxThreadEmailOptions: Codable, Sendable {
     }
 }
 
-extension ForwardInboxThreadEmailOptions {
-    public init(from decoder: Decoder) throws {
+public extension ForwardInboxThreadEmailOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.to = try container.sdkDecodeRequired(.to)
-        self.cc = try container.sdkDecodeIfPresent(.cc)
-        self.bcc = try container.sdkDecodeIfPresent(.bcc)
-        self.html = try container.sdkDecodeIfPresent(.html)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.attachments = try container.sdkDecodeIfPresent(.attachments)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-        if let value = self.subject {
+        to = try container.sdkDecodeRequired(.to)
+        cc = try container.sdkDecodeIfPresent(.cc)
+        bcc = try container.sdkDecodeIfPresent(.bcc)
+        html = try container.sdkDecodeIfPresent(.html)
+        text = try container.sdkDecodeIfPresent(.text)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        attachments = try container.sdkDecodeIfPresent(.attachments)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        if let value = subject {
             try validateLength("subject", value, min: 1, max: 2000)
         }
     }
 }
 
-extension ForwardInboxThreadEmailOptions {
-    public func encode(to encoder: Encoder) throws {
+public extension ForwardInboxThreadEmailOptions {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(to, forKey: .to)
         try container.encodeIfPresent(cc, forKey: .cc)
@@ -133,15 +133,15 @@ public struct ForwardInboxThreadEmailResponseSuccess: Codable, Sendable, SdkReso
 
     public init(id: String) throws {
         self.id = id
-            try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("id", self.id)
     }
 }
 
-extension ForwardInboxThreadEmailResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension ForwardInboxThreadEmailResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-            try sdkValidateUuid("id", self.id)
+        id = try container.sdkDecodeRequired(.id)
+        try sdkValidateUuid("id", id)
     }
 }
 
@@ -151,7 +151,6 @@ public indirect enum ForwardInboxThreadEmailOptionsBcc: Sendable {
 }
 
 extension ForwardInboxThreadEmailOptionsBcc: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -188,7 +187,6 @@ public indirect enum ForwardInboxThreadEmailOptionsCc: Sendable {
 }
 
 extension ForwardInboxThreadEmailOptionsCc: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -225,7 +223,6 @@ public indirect enum ForwardInboxThreadEmailOptionsTo: Sendable {
 }
 
 extension ForwardInboxThreadEmailOptionsTo: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

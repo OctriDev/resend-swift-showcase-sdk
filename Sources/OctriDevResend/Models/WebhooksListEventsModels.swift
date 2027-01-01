@@ -40,14 +40,14 @@ public struct ListWebhookEventsResponseDataItem: Codable, Sendable {
     }
 }
 
-extension ListWebhookEventsResponseDataItem {
-    public init(from decoder: Decoder) throws {
+public extension ListWebhookEventsResponseDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        type = try container.sdkDecodeIfPresent(.type)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        status = try container.sdkDecodeIfPresent(.status)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -76,12 +76,12 @@ public struct ListWebhookEventsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListWebhookEventsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListWebhookEventsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        object = try container.sdkDecodeIfPresent(.object)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 

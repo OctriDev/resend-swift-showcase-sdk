@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsMethods {
+public extension DomainsMethods {
     /// Triggers asynchronous DNS verification and ownership transfer for a domain claim. The claim remains `pending`
     /// while verification runs, so retrieve the claim to check its status. Once the claim is `completed`, add the
     /// transferred domain's new DKIM records to DNS and verify them with the standard domain verification endpoint.
@@ -18,7 +18,7 @@ extension DomainsMethods {
     ///
     /// - Parameters:
     ///   - domainId: The ID of the placeholder domain created by the claim.
-    public static func domainsVerifyClaim(
+    static func domainsVerifyClaim(
         config: ClientConfig,
         domainId: String,
         requestOptions: RequestOptions? = nil

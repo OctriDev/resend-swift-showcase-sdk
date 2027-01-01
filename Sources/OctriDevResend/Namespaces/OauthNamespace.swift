@@ -21,7 +21,7 @@ public final class OauthNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListOAuthGrantsResponse {
-        return try await OauthMethods.listGrants(
+        try await OauthMethods.listGrants(
             config: config,
             limit: limit,
             after: after,
@@ -36,7 +36,7 @@ public final class OauthNamespace: Sendable {
         oauthGrantId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RevokeOAuthGrantResponse {
-        return try await OauthMethods.revokeOauthGrant(
+        try await OauthMethods.revokeOauthGrant(
             config: config,
             oauthGrantId: oauthGrantId,
             requestOptions: requestOptions

@@ -77,34 +77,34 @@ public struct Inbox: Codable, Sendable, SdkResource {
         self.drafts = drafts
         self.lastReceived = lastReceived
         self.createdAt = createdAt
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateUuid("domain_id", self.domainId)
+        try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("domain_id", self.domainId)
         if let value = self.lastReceived {
             try sdkValidateDateTime("last_received", sdkWireString(value))
         }
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension Inbox {
-    public init(from decoder: Decoder) throws {
+public extension Inbox {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.emailAddress = try container.sdkDecodeRequired(.emailAddress)
-        self.domainId = try container.sdkDecodeRequired(.domainId)
-        self.receivingAddress = try container.sdkDecodeIfPresent(.receivingAddress)
-        self.fromName = try container.sdkDecodeIfPresent(.fromName)
-        self.unread = try container.sdkDecodeRequired(.unread)
-        self.drafts = try container.sdkDecodeRequired(.drafts)
-        self.lastReceived = try container.sdkDecodeIfPresent(.lastReceived)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateUuid("domain_id", self.domainId)
-        if let value = self.lastReceived {
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        emailAddress = try container.sdkDecodeRequired(.emailAddress)
+        domainId = try container.sdkDecodeRequired(.domainId)
+        receivingAddress = try container.sdkDecodeIfPresent(.receivingAddress)
+        fromName = try container.sdkDecodeIfPresent(.fromName)
+        unread = try container.sdkDecodeRequired(.unread)
+        drafts = try container.sdkDecodeRequired(.drafts)
+        lastReceived = try container.sdkDecodeIfPresent(.lastReceived)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        try sdkValidateUuid("id", id)
+        try sdkValidateUuid("domain_id", domainId)
+        if let value = lastReceived {
             try sdkValidateDateTime("last_received", sdkWireString(value))
         }
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }

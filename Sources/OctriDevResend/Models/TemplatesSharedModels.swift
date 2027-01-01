@@ -28,12 +28,12 @@ public struct TemplateVariableInput: Codable, Sendable {
     }
 }
 
-extension TemplateVariableInput {
-    public init(from decoder: Decoder) throws {
+public extension TemplateVariableInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.fallbackValue = try container.sdkDecodeIfPresent(.fallbackValue)
+        key = try container.sdkDecodeRequired(.key)
+        type = try container.sdkDecodeRequired(.type)
+        fallbackValue = try container.sdkDecodeIfPresent(.fallbackValue)
     }
 }
 
@@ -46,7 +46,6 @@ public indirect enum TemplateVariableInputFallbackValue: Sendable {
 }
 
 extension TemplateVariableInputFallbackValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

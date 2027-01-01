@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SegmentsMethods {
+public extension SegmentsMethods {
     /// Lists the contacts in a segment. Use `after` or `before` to navigate results with cursors, and `limit` to
     /// control the number of contacts returned.
     ///
@@ -16,7 +16,7 @@ extension SegmentsMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func segmentsListContacts(
+    static func segmentsListContacts(
         config: ClientConfig,
         id: String,
         limit: Int? = nil,
@@ -26,7 +26,7 @@ extension SegmentsMethods {
     ) async throws -> ListContactsResponseSuccess {
         try sdkValidateUuid("id", id)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -38,7 +38,8 @@ extension SegmentsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "segmentsListContacts", options: requestOptions)
+            ], decoder: .json, operationId: "segmentsListContacts", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

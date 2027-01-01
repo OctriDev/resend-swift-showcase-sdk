@@ -23,11 +23,11 @@ public struct CreateSegmentResponseSuccess: Codable, Sendable, SdkResource {
     }
 }
 
-extension CreateSegmentResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension CreateSegmentResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
     }
 }
 
@@ -54,12 +54,12 @@ public struct ListSegmentsResponseSuccess: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListSegmentsResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension ListSegmentsResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        object = try container.sdkDecodeIfPresent(.object)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -84,12 +84,12 @@ public struct CreateSegmentOptions: Codable, Sendable {
     }
 }
 
-extension CreateSegmentOptions {
-    public init(from decoder: Decoder) throws {
+public extension CreateSegmentOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.audienceId = try container.sdkDecodeIfPresent(.audienceId)
-        self.filter = try container.sdkDecodeIfPresent(.filter)
+        name = try container.sdkDecodeRequired(.name)
+        audienceId = try container.sdkDecodeIfPresent(.audienceId)
+        filter = try container.sdkDecodeIfPresent(.filter)
     }
 }
 
@@ -113,11 +113,11 @@ public struct UpdateSegmentResponseSuccess: Codable, Sendable, SdkResource {
     }
 }
 
-extension UpdateSegmentResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSegmentResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
     }
 }
 
@@ -147,13 +147,13 @@ public struct ListSegmentsResponseSuccessDataItem: Codable, Sendable {
     }
 }
 
-extension ListSegmentsResponseSuccessDataItem {
-    public init(from decoder: Decoder) throws {
+public extension ListSegmentsResponseSuccessDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.audienceId = try container.sdkDecodeIfPresent(.audienceId)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        audienceId = try container.sdkDecodeIfPresent(.audienceId)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -202,15 +202,15 @@ public struct GetSegmentResponseSuccess: Codable, Sendable, SdkResource {
     }
 }
 
-extension GetSegmentResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension GetSegmentResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.audienceId = try container.sdkDecodeIfPresent(.audienceId)
-        self.filter = try container.sdkDecodeIfPresent(.filter)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        name = try container.sdkDecodeIfPresent(.name)
+        audienceId = try container.sdkDecodeIfPresent(.audienceId)
+        filter = try container.sdkDecodeIfPresent(.filter)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -227,10 +227,10 @@ public struct UpdateSegmentOptions: Codable, Sendable {
     }
 }
 
-extension UpdateSegmentOptions {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSegmentOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -259,11 +259,11 @@ public struct RemoveSegmentResponseSuccess: Codable, Sendable, SdkResource {
     }
 }
 
-extension RemoveSegmentResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension RemoveSegmentResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
     }
 }

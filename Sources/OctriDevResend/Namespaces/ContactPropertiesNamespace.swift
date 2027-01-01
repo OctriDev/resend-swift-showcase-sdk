@@ -21,7 +21,7 @@ public final class ContactPropertiesNamespace: Sendable {
         fallbackValue: CreateContactPropertyOptionsFallbackValue? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateContactPropertyResponseSuccess {
-        return try await ContactPropertiesMethods.contactPropertiesCreate(
+        try await ContactPropertiesMethods.contactPropertiesCreate(
             config: config,
             key: key,
             type: type,
@@ -38,7 +38,7 @@ public final class ContactPropertiesNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListContactPropertiesResponseSuccess {
-        return try await ContactPropertiesMethods.contactPropertiesList(
+        try await ContactPropertiesMethods.contactPropertiesList(
             config: config,
             limit: limit,
             after: after,
@@ -53,7 +53,7 @@ public final class ContactPropertiesNamespace: Sendable {
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetContactPropertyResponseSuccess {
-        return try await ContactPropertiesMethods.contactPropertiesGet(
+        try await ContactPropertiesMethods.contactPropertiesGet(
             config: config,
             id: id,
             requestOptions: requestOptions
@@ -67,7 +67,7 @@ public final class ContactPropertiesNamespace: Sendable {
         fallbackValue: UpdateContactPropertyOptionsFallbackValue? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateContactPropertyResponseSuccess {
-        return try await ContactPropertiesMethods.contactPropertiesUpdate(
+        try await ContactPropertiesMethods.contactPropertiesUpdate(
             config: config,
             id: id,
             fallbackValue: fallbackValue,
@@ -80,7 +80,7 @@ public final class ContactPropertiesNamespace: Sendable {
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RemoveContactPropertyResponseSuccess {
-        return try await ContactPropertiesMethods.contactPropertiesRemove(
+        try await ContactPropertiesMethods.contactPropertiesRemove(
             config: config,
             id: id,
             requestOptions: requestOptions

@@ -7,21 +7,21 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesNamespace {
+public extension InboxesNamespace {
     /// Lists unsent drafts in an inbox, ordered by most recently updated. Use `after` or `before` with a Draft ID from
     /// the current page to navigate results; do not supply both cursors together.
     ///
     /// Returns the unsent drafts on the inbox, most recently updated first. The `after` and `before` cursors take a
     /// Draft ID from the current page, and only one of them can be passed. A cursor that is not a UUID, or both cursors
     /// together, return a 422. A cursor that is not an unsent draft on this inbox returns a 404.
-    public func listDrafts(
+    func listDrafts(
         inboxId: String,
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListInboxDraftsResponseSuccess {
-        return try await InboxesMethods.inboxesListDrafts(
+        try await InboxesMethods.inboxesListDrafts(
             config: config,
             inboxId: inboxId,
             limit: limit,
@@ -40,18 +40,19 @@ extension InboxesNamespace {
     /// thread. Pass both together for a reply draft in an existing thread. A reply draft without `to` is addressed to
     /// the sender of the email it replies to, or to its Reply-To when set. For an email the inbox sent, it defaults to
     /// that email's `to` recipients. Send `to: []` to leave it empty. At least one of `to`, `cc`, `bcc`, `subject`,
-    /// `text`, `html` or `attachments` must be non-empty. The combined recipients of `to`, `cc` and `bcc` cannot exceed 50.
+    /// `text`, `html` or `attachments` must be non-empty. The combined recipients of `to`, `cc` and `bcc` cannot exceed
+    /// 50.
     /// Attachments are stored on the draft, so each one needs `content`, `filename` and `content_type`. Returns 201 for
     /// a new draft. Only one unsent reply draft can target an email, so a reply draft request for an email that already
     /// has one returns 200 with the ID of the existing draft. An unknown `thread_id`, or a `reply_to_email_id` that is
     /// not in that thread, returns a 404. That request ignores every other field, except `attachments`, which replaces
     /// the attachments of the existing draft when sent. A reply draft created without `subject` stores an empty subject
     /// and gets no `Re:` prefix, so set one before you send it.
-    public func createDraft(
+    func createDraft(
         options: InboxesMethods.InboxesCreateDraftOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateInboxDraftResponseSuccess {
-        return try await InboxesMethods.inboxesCreateDraft(
+        try await InboxesMethods.inboxesCreateDraft(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -60,12 +61,12 @@ extension InboxesNamespace {
 
     /// Retrieves a specific draft from an inbox. Use the inbox and draft identifiers to inspect its recipients,
     /// content, thread association, timestamps, and stored attachments.
-    public func getDraft(
+    func getDraft(
         inboxId: String,
         draftId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> InboxDraft {
-        return try await InboxesMethods.inboxesGetDraft(
+        try await InboxesMethods.inboxesGetDraft(
             config: config,
             inboxId: inboxId,
             draftId: draftId,
@@ -82,11 +83,11 @@ extension InboxesNamespace {
     /// A request that sets `text` or `html` replaces the whole body. The body part you omit from that request becomes
     /// `null`. The merged draft must still contain at least one non-empty field, and its combined recipients cannot
     /// exceed 50. A draft that was already sent, or that changed during the request, returns a 409.
-    public func updateDraft(
+    func updateDraft(
         options: InboxesMethods.InboxesUpdateDraftOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> InboxDraft {
-        return try await InboxesMethods.inboxesUpdateDraft(
+        try await InboxesMethods.inboxesUpdateDraft(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -97,12 +98,12 @@ extension InboxesNamespace {
     /// drafts that have already been sent are not eligible for removal.
     ///
     /// Discards an unsent draft. A draft that was already sent, or that changed during the request, returns a 409.
-    public func removeDraft(
+    func removeDraft(
         inboxId: String,
         draftId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RemoveInboxDraftResponseSuccess {
-        return try await InboxesMethods.inboxesRemoveDraft(
+        try await InboxesMethods.inboxesRemoveDraft(
             config: config,
             inboxId: inboxId,
             draftId: draftId,
@@ -118,14 +119,14 @@ extension InboxesNamespace {
     /// new thread. The draft must have at least one `to` recipient, a non-empty `subject`, and `html` or `text`, or the
     /// request returns a 422. A draft that was already sent returns a 409. The request body is optional and takes only
     /// `headers`. The whole email, encoded, can be at most 40 MB, or the request returns a 422.
-    public func sendDraft(
+    func sendDraft(
         inboxId: String,
         draftId: String,
         idempotencyKey: String? = nil,
         headers: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SendInboxDraftResponseSuccess {
-        return try await InboxesMethods.inboxesSendDraft(
+        try await InboxesMethods.inboxesSendDraft(
             config: config,
             inboxId: inboxId,
             draftId: draftId,

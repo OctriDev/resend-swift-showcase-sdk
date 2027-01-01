@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesMethods {
+public extension InboxesMethods {
     /// Retrieves the summary of a single inbox thread. Use the list thread emails endpoint to retrieve the messages
     /// that make up the thread.
     ///
@@ -16,7 +16,7 @@ extension InboxesMethods {
     /// - Parameters:
     ///   - inboxId: The Inbox ID. An email address is not accepted.
     ///   - threadId: The Thread ID.
-    public static func inboxesGetThread(
+    static func inboxesGetThread(
         config: ClientConfig,
         inboxId: String,
         threadId: String,
@@ -32,7 +32,7 @@ extension InboxesMethods {
                 "/inboxes/",
                 sdkPathParameter("inbox_id", inboxId),
                 "/threads/",
-                sdkPathParameter("thread_id", threadId)
+                sdkPathParameter("thread_id", threadId),
             ].joined(),
             config: config,
             decoder: .json,

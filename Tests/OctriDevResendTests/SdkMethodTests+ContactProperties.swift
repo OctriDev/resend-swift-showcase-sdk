@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("contactPropertiesCreate")
         let actual = try await client.contactProperties.create(
-                    key: "key",
-                    type: example.argument("type"),
-                    fallbackValue: example.argument("fallbackValue")
-                )
+            key: "key",
+            type: example.argument("type"),
+            fallbackValue: example.argument("fallbackValue")
+        )
         try example.expect(actual)
     }
 
@@ -21,8 +21,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("contactPropertiesGet")
         let actual = try await client.contactProperties.get(
-                    id: "id-1"
-                )
+            id: "id-1"
+        )
         try example.expect(actual)
     }
 
@@ -30,10 +30,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("contactPropertiesList")
         let actual = try await client.contactProperties.list(
-                    limit: 1,
-                    after: "after",
-                    before: "before"
-                )
+            limit: 1,
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -41,8 +41,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("contactPropertiesRemove")
         let actual = try await client.contactProperties.remove(
-                    id: "id-1"
-                )
+            id: "id-1"
+        )
         try example.expect(actual)
     }
 
@@ -50,9 +50,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("contactPropertiesUpdate")
         let actual = try await client.contactProperties.update(
-                    id: "id-1",
-                    fallbackValue: example.argument("fallbackValue")
-                )
+            id: "id-1",
+            fallbackValue: example.argument("fallbackValue")
+        )
         try example.expect(actual)
     }
 }

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TemplatesMethods {
+public extension TemplatesMethods {
     /// Publishes a template selected by its ID or alias. Use this operation to make the template's current version
     /// published.
     ///
     /// - Parameters:
     ///   - id: The Template ID or alias.
-    public static func templatesPublish(
+    static func templatesPublish(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil

@@ -28,12 +28,12 @@ public struct ShareEmailResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ShareEmailResponse {
-    public init(from decoder: Decoder) throws {
+public extension ShareEmailResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.url = try container.sdkDecodeIfPresent(.url)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        url = try container.sdkDecodeIfPresent(.url)
     }
 }
 
@@ -51,9 +51,9 @@ public struct ShareEmailOptions: Codable, Sendable {
     }
 }
 
-extension ShareEmailOptions {
-    public init(from decoder: Decoder) throws {
+public extension ShareEmailOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.expiresIn = try container.sdkDecodeIfPresent(.expiresIn)
+        expiresIn = try container.sdkDecodeIfPresent(.expiresIn)
     }
 }

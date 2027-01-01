@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesNamespace {
+public extension InboxesNamespace {
     /// Lists threads in an inbox, ordered by most recent activity first. Use `folders`, `labels`, or `read` to filter
     /// the results, and use `after` or `before` to navigate by thread ID; you can pass only one cursor at a time.
     ///
@@ -15,7 +15,7 @@ extension InboxesNamespace {
     /// emails. The `after` and `before` cursors take a thread ID, and only one of them can be passed. A cursor that is
     /// not a UUID, such as a date, returns a 422 validation_error. A cursor thread that is not in the selected folders
     /// returns a 404. To find threads by text, sender, recipient, attachment, or date, use the search threads endpoint.
-    public func listThreads(
+    func listThreads(
         inboxId: String,
         folders: [InboxesListThreadsFolder]? = nil,
         labels: [String]? = nil,
@@ -25,7 +25,7 @@ extension InboxesNamespace {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListInboxThreadsResponseSuccess {
-        return try await InboxesMethods.inboxesListThreads(
+        try await InboxesMethods.inboxesListThreads(
             config: config,
             inboxId: inboxId,
             folders: folders,
@@ -51,11 +51,11 @@ extension InboxesNamespace {
     /// in the thread. When any of these email filters is set, the matching email must itself be in one of `folders`.
     /// For `sent`, that means an email the inbox sent. When more than 10,000 threads match, search covers the 10,000
     /// with the newest matching email.
-    public func searchThreads(
+    func searchThreads(
         options: InboxesMethods.InboxesSearchThreadsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> SearchInboxThreadsResponseSuccess {
-        return try await InboxesMethods.inboxesSearchThreads(
+        try await InboxesMethods.inboxesSearchThreads(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -66,12 +66,12 @@ extension InboxesNamespace {
     /// that make up the thread.
     ///
     /// Returns the thread summary. The emails in the thread are listed with the list thread emails endpoint.
-    public func getThread(
+    func getThread(
         inboxId: String,
         threadId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> InboxThreadSummary {
-        return try await InboxesMethods.inboxesGetThread(
+        try await InboxesMethods.inboxesGetThread(
             config: config,
             inboxId: inboxId,
             threadId: threadId,
@@ -88,7 +88,7 @@ extension InboxesNamespace {
     /// same request. Removing a label from a thread keeps the label itself. Moving a thread out of `trash` restores it
     /// and clears its deletion deadline. The changes apply in this order: `read`, `folder`, added labels, removed
     /// labels. They are not atomic, so a 404 for a label leaves the earlier changes applied.
-    public func updateThread(
+    func updateThread(
         inboxId: String,
         threadId: String,
         read: Bool? = nil,
@@ -97,7 +97,7 @@ extension InboxesNamespace {
         removeLabelIds: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InboxThreadSummary {
-        return try await InboxesMethods.inboxesUpdateThread(
+        try await InboxesMethods.inboxesUpdateThread(
             config: config,
             inboxId: inboxId,
             threadId: threadId,
@@ -114,12 +114,12 @@ extension InboxesNamespace {
     ///
     /// Moves the thread to `trash` and schedules it for deletion in 30 days. This is reversible. To restore the thread,
     /// update its `folder` to `inbox`, `archive`, or `spam`, which also clears the deletion deadline.
-    public func removeThread(
+    func removeThread(
         inboxId: String,
         threadId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RemoveInboxThreadResponseSuccess {
-        return try await InboxesMethods.inboxesRemoveThread(
+        try await InboxesMethods.inboxesRemoveThread(
             config: config,
             inboxId: inboxId,
             threadId: threadId,
@@ -134,7 +134,7 @@ extension InboxesNamespace {
     /// newer page. Pass the `id` of the first message as `before` to get the previous, older page. Passing both `after`
     /// and `before`, or a cursor that is not a UUID, returns a 422. A cursor that is not a message of the thread
     /// returns a 404.
-    public func listThreadEmails(
+    func listThreadEmails(
         inboxId: String,
         threadId: String,
         limit: Int? = nil,
@@ -142,7 +142,7 @@ extension InboxesNamespace {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListInboxThreadEmailsResponseSuccess {
-        return try await InboxesMethods.inboxesListThreadEmails(
+        try await InboxesMethods.inboxesListThreadEmails(
             config: config,
             inboxId: inboxId,
             threadId: threadId,
@@ -155,13 +155,13 @@ extension InboxesNamespace {
 
     /// Retrieves a specific email from an inbox thread. Use the inbox, thread, and email identifiers to select the
     /// message whose details you need.
-    public func getThreadEmail(
+    func getThreadEmail(
         inboxId: String,
         threadId: String,
         emailId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> InboxThreadEmail {
-        return try await InboxesMethods.inboxesGetThreadEmail(
+        try await InboxesMethods.inboxesGetThreadEmail(
             config: config,
             inboxId: inboxId,
             threadId: threadId,
@@ -180,11 +180,11 @@ extension InboxesNamespace {
     /// `reply_all` to also copy the other recipients of the message. The reply threads under the message through the
     /// `In-Reply-To` and `References` headers. When no recipient can be found for the reply, the request returns a 422.
     /// The whole email, encoded, can be at most 40 MB, or the request returns a 422.
-    public func replyThreadEmail(
+    func replyThreadEmail(
         options: InboxesMethods.InboxesReplyThreadEmailOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReplyInboxThreadEmailResponseSuccess {
-        return try await InboxesMethods.inboxesReplyThreadEmail(
+        try await InboxesMethods.inboxesReplyThreadEmail(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -192,7 +192,7 @@ extension InboxesNamespace {
     }
 }
 
-extension InboxesNamespace {
+public extension InboxesNamespace {
     /// Submits a forward of a message from the inbox address directly, without storing a draft. Supply `to` recipients
     /// and optionally add a note with `html` or `text`; the original message is quoted and its attachments are
     /// included. Added attachments share the original message's limit of 10 files and 25 MB of content.
@@ -202,11 +202,11 @@ extension InboxesNamespace {
     /// are sent with the forward, together with any `attachments` you add. The request fails when they exceed 10 files
     /// or 25 MB of `content` in total. An original attachment that was sent from a URL (`path`) cannot be forwarded,
     /// and the request returns a 422. The whole email, encoded, can be at most 40 MB, or the request returns a 422.
-    public func forwardThreadEmail(
+    func forwardThreadEmail(
         options: InboxesMethods.InboxesForwardThreadEmailOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ForwardInboxThreadEmailResponseSuccess {
-        return try await InboxesMethods.inboxesForwardThreadEmail(
+        try await InboxesMethods.inboxesForwardThreadEmail(
             config: config,
             options: options,
             requestOptions: requestOptions

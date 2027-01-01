@@ -64,19 +64,19 @@ public struct CreateDomainResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension CreateDomainResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateDomainResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.capabilities = try container.sdkDecodeIfPresent(.capabilities)
-        self.records = try container.sdkDecodeIfPresent(.records)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.openTracking = try container.sdkDecodeIfPresent(.openTracking)
-        self.clickTracking = try container.sdkDecodeIfPresent(.clickTracking)
-        self.trackingSubdomain = try container.sdkDecodeIfPresent(.trackingSubdomain)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        status = try container.sdkDecodeIfPresent(.status)
+        capabilities = try container.sdkDecodeIfPresent(.capabilities)
+        records = try container.sdkDecodeIfPresent(.records)
+        region = try container.sdkDecodeIfPresent(.region)
+        openTracking = try container.sdkDecodeIfPresent(.openTracking)
+        clickTracking = try container.sdkDecodeIfPresent(.clickTracking)
+        trackingSubdomain = try container.sdkDecodeIfPresent(.trackingSubdomain)
     }
 }
 
@@ -133,17 +133,17 @@ public struct CreateDomainRequest: Codable, Sendable {
     }
 }
 
-extension CreateDomainRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateDomainRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.customReturnPath = try container.sdkDecodeIfPresent(.customReturnPath)
-        self.openTracking = try container.sdkDecodeIfPresent(.openTracking)
-        self.clickTracking = try container.sdkDecodeIfPresent(.clickTracking)
-        self.tls = try container.sdkDecodeIfPresent(.tls)
-        self.capabilities = try container.sdkDecodeIfPresent(.capabilities)
-        self.trackingSubdomain = try container.sdkDecodeIfPresent(.trackingSubdomain)
+        name = try container.sdkDecodeRequired(.name)
+        region = try container.sdkDecodeIfPresent(.region)
+        customReturnPath = try container.sdkDecodeIfPresent(.customReturnPath)
+        openTracking = try container.sdkDecodeIfPresent(.openTracking)
+        clickTracking = try container.sdkDecodeIfPresent(.clickTracking)
+        tls = try container.sdkDecodeIfPresent(.tls)
+        capabilities = try container.sdkDecodeIfPresent(.capabilities)
+        trackingSubdomain = try container.sdkDecodeIfPresent(.trackingSubdomain)
     }
 }
 

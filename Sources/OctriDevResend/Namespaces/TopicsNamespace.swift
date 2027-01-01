@@ -22,7 +22,7 @@ public final class TopicsNamespace: Sendable {
         visibility: CreateTopicOptionsVisibility? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateTopicResponseSuccess {
-        return try await TopicsMethods.topicsCreate(
+        try await TopicsMethods.topicsCreate(
             config: config,
             name: name,
             defaultSubscription: defaultSubscription,
@@ -40,7 +40,7 @@ public final class TopicsNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListTopicsResponseSuccess {
-        return try await TopicsMethods.topicsList(
+        try await TopicsMethods.topicsList(
             config: config,
             limit: limit,
             after: after,
@@ -52,7 +52,7 @@ public final class TopicsNamespace: Sendable {
     /// Retrieves a topic by its identifier. Use the topic ID to look up its name, subscription default, visibility, and
     /// other details.
     public func get(id: String, requestOptions: RequestOptions? = nil) async throws -> GetTopicResponseSuccess {
-        return try await TopicsMethods.topicsGet(config: config, id: id, requestOptions: requestOptions)
+        try await TopicsMethods.topicsGet(config: config, id: id, requestOptions: requestOptions)
     }
 
     /// Updates the name, description, or visibility of an existing topic. Supply only the fields you want to change;
@@ -64,7 +64,7 @@ public final class TopicsNamespace: Sendable {
         visibility: UpdateTopicOptionsVisibility? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateTopicResponseSuccess {
-        return try await TopicsMethods.topicsUpdate(
+        try await TopicsMethods.topicsUpdate(
             config: config,
             id: id,
             name: name,
@@ -76,6 +76,6 @@ public final class TopicsNamespace: Sendable {
 
     /// Deletes an existing topic. Use the topic ID to select the topic to remove.
     public func remove(id: String, requestOptions: RequestOptions? = nil) async throws -> RemoveTopicResponseSuccess {
-        return try await TopicsMethods.topicsRemove(config: config, id: id, requestOptions: requestOptions)
+        try await TopicsMethods.topicsRemove(config: config, id: id, requestOptions: requestOptions)
     }
 }

@@ -30,12 +30,12 @@ public struct ListContactSegmentsResponseSuccess: Codable, Sendable, SdkResource
     }
 }
 
-extension ListContactSegmentsResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension ListContactSegmentsResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        object = try container.sdkDecodeIfPresent(.object)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -61,11 +61,11 @@ public struct ListContactSegmentsResponseSuccessDataItem: Codable, Sendable {
     }
 }
 
-extension ListContactSegmentsResponseSuccessDataItem {
-    public init(from decoder: Decoder) throws {
+public extension ListContactSegmentsResponseSuccessDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }

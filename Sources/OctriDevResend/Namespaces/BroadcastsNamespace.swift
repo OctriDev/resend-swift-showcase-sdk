@@ -19,7 +19,7 @@ public final class BroadcastsNamespace: Sendable {
         options: BroadcastsMethods.BroadcastsCreateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateBroadcastResponseSuccess {
-        return try await BroadcastsMethods.broadcastsCreate(
+        try await BroadcastsMethods.broadcastsCreate(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -34,7 +34,7 @@ public final class BroadcastsNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListBroadcastsResponseSuccess {
-        return try await BroadcastsMethods.broadcastsList(
+        try await BroadcastsMethods.broadcastsList(
             config: config,
             limit: limit,
             after: after,
@@ -49,13 +49,13 @@ public final class BroadcastsNamespace: Sendable {
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RemoveBroadcastResponseSuccess {
-        return try await BroadcastsMethods.broadcastsRemove(config: config, id: id, requestOptions: requestOptions)
+        try await BroadcastsMethods.broadcastsRemove(config: config, id: id, requestOptions: requestOptions)
     }
 
     /// Retrieves a single broadcast by its identifier. Use this endpoint to inspect the broadcast's audience, sender,
     /// content, and delivery status.
     public func get(id: String, requestOptions: RequestOptions? = nil) async throws -> GetBroadcastResponseSuccess {
-        return try await BroadcastsMethods.broadcastsGet(config: config, id: id, requestOptions: requestOptions)
+        try await BroadcastsMethods.broadcastsGet(config: config, id: id, requestOptions: requestOptions)
     }
 
     /// Updates the name, audience, sender, content, or topic of an existing broadcast. Supply only the fields you want
@@ -64,7 +64,7 @@ public final class BroadcastsNamespace: Sendable {
         options: BroadcastsMethods.BroadcastsUpdateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateBroadcastResponseSuccess {
-        return try await BroadcastsMethods.broadcastsUpdate(
+        try await BroadcastsMethods.broadcastsUpdate(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -78,7 +78,7 @@ public final class BroadcastsNamespace: Sendable {
         scheduledAt: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SendBroadcastResponseSuccess {
-        return try await BroadcastsMethods.broadcastsSend(
+        try await BroadcastsMethods.broadcastsSend(
             config: config,
             id: id,
             scheduledAt: scheduledAt,
@@ -95,7 +95,7 @@ public final class BroadcastsNamespace: Sendable {
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CancelBroadcastResponseSuccess {
-        return try await BroadcastsMethods.broadcastsCancel(config: config, id: id, requestOptions: requestOptions)
+        try await BroadcastsMethods.broadcastsCancel(config: config, id: id, requestOptions: requestOptions)
     }
 
     /// Creates a new draft broadcast with the same segment, topic, sender, subject, reply-to, preview text, and content
@@ -104,17 +104,17 @@ public final class BroadcastsNamespace: Sendable {
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DuplicateBroadcastResponseSuccess {
-        return try await BroadcastsMethods.broadcastsDuplicate(config: config, id: id, requestOptions: requestOptions)
+        try await BroadcastsMethods.broadcastsDuplicate(config: config, id: id, requestOptions: requestOptions)
     }
 }
 
-extension BroadcastsNamespace {
+public extension BroadcastsNamespace {
     /// Lists recipients of a broadcast filtered by recipient event type, such as opened, clicked, or bounced. Use
     /// `type` to select the event and optionally use `email`, `bounce_type`, or cursor parameters to narrow the
     /// results.
     ///
     /// Retrieve the recipients of a broadcast for a given event type, such as who opened, clicked, or bounced.
-    public func listRecipients(
+    func listRecipients(
         id: String,
         type: ListRecipientsType,
         email: String? = nil,
@@ -124,7 +124,7 @@ extension BroadcastsNamespace {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListBroadcastRecipientsResponseSuccess {
-        return try await BroadcastsMethods.listRecipients(
+        try await BroadcastsMethods.listRecipients(
             config: config,
             id: id,
             type: type,
@@ -139,14 +139,14 @@ extension BroadcastsNamespace {
 
     /// Lists the links clicked in a broadcast and their click counts. Use the cursor parameters to retrieve results
     /// before or after a position in the list.
-    public func listClickedLinks(
+    func listClickedLinks(
         id: String,
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListBroadcastClickedLinksResponseSuccess {
-        return try await BroadcastsMethods.broadcastsListClickedLinks(
+        try await BroadcastsMethods.broadcastsListClickedLinks(
             config: config,
             id: id,
             limit: limit,

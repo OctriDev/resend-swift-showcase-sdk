@@ -9,7 +9,6 @@ public indirect enum SendEmailRequestReplyTo: Sendable {
 }
 
 extension SendEmailRequestReplyTo: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -122,23 +121,23 @@ public struct SendEmailRequest: Codable, Sendable {
     }
 }
 
-extension SendEmailRequest {
-    public init(from decoder: Decoder) throws {
+public extension SendEmailRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.to = try container.sdkDecodeRequired(.to)
-        self.subject = try container.sdkDecodeRequired(.subject)
-        self.bcc = try container.sdkDecodeIfPresent(.bcc)
-        self.cc = try container.sdkDecodeIfPresent(.cc)
-        self.replyTo = try container.sdkDecodeIfPresent(.replyTo)
-        self.html = try container.sdkDecodeIfPresent(.html)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.template = try container.sdkDecodeIfPresent(.template)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-        self.scheduledAt = try container.sdkDecodeIfPresent(.scheduledAt)
-        self.attachments = try container.sdkDecodeIfPresent(.attachments)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.topicId = try container.sdkDecodeIfPresent(.topicId)
+        from = try container.sdkDecodeRequired(.from)
+        to = try container.sdkDecodeRequired(.to)
+        subject = try container.sdkDecodeRequired(.subject)
+        bcc = try container.sdkDecodeIfPresent(.bcc)
+        cc = try container.sdkDecodeIfPresent(.cc)
+        replyTo = try container.sdkDecodeIfPresent(.replyTo)
+        html = try container.sdkDecodeIfPresent(.html)
+        text = try container.sdkDecodeIfPresent(.text)
+        template = try container.sdkDecodeIfPresent(.template)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        scheduledAt = try container.sdkDecodeIfPresent(.scheduledAt)
+        attachments = try container.sdkDecodeIfPresent(.attachments)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        topicId = try container.sdkDecodeIfPresent(.topicId)
     }
 }
 
@@ -148,7 +147,6 @@ public indirect enum SendEmailRequestBcc: Sendable {
 }
 
 extension SendEmailRequestBcc: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -198,11 +196,11 @@ public struct Tag: Codable, Sendable {
     }
 }
 
-extension Tag {
-    public init(from decoder: Decoder) throws {
+public extension Tag {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        name = try container.sdkDecodeIfPresent(.name)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -212,7 +210,6 @@ public indirect enum SendEmailRequestTo: Sendable {
 }
 
 extension SendEmailRequestTo: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -249,7 +246,6 @@ public indirect enum EmailTemplateInputVariablesValue: Sendable {
 }
 
 extension EmailTemplateInputVariablesValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -291,7 +287,6 @@ public indirect enum SendEmailRequestCc: Sendable {
 }
 
 extension SendEmailRequestCc: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -340,11 +335,11 @@ public struct EmailTemplateInput: Codable, Sendable {
     }
 }
 
-extension EmailTemplateInput {
-    public init(from decoder: Decoder) throws {
+public extension EmailTemplateInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.variables = try container.sdkDecodeIfPresent(.variables)
+        id = try container.sdkDecodeRequired(.id)
+        variables = try container.sdkDecodeIfPresent(.variables)
     }
 }
 
@@ -432,22 +427,22 @@ public struct Email: Codable, Sendable, SdkResource {
     }
 }
 
-extension Email {
-    public init(from decoder: Decoder) throws {
+public extension Email {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.messageId = try container.sdkDecodeIfPresent(.messageId)
-        self.to = try container.sdkDecodeIfPresent(.to)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.html = try container.sdkDecodeIfPresent(.html)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.bcc = try container.sdkDecodeIfPresent(.bcc)
-        self.cc = try container.sdkDecodeIfPresent(.cc)
-        self.replyTo = try container.sdkDecodeIfPresent(.replyTo)
-        self.lastEvent = try container.sdkDecodeIfPresent(.lastEvent)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        messageId = try container.sdkDecodeIfPresent(.messageId)
+        to = try container.sdkDecodeIfPresent(.to)
+        from = try container.sdkDecodeIfPresent(.from)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        html = try container.sdkDecodeIfPresent(.html)
+        text = try container.sdkDecodeIfPresent(.text)
+        bcc = try container.sdkDecodeIfPresent(.bcc)
+        cc = try container.sdkDecodeIfPresent(.cc)
+        replyTo = try container.sdkDecodeIfPresent(.replyTo)
+        lastEvent = try container.sdkDecodeIfPresent(.lastEvent)
     }
 }
 

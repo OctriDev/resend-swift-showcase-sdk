@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsMethods {
+public extension DomainsMethods {
     /// Start a claim for a domain that another Resend account has already verified. The domain is recreated under your
     /// account with fresh DKIM keys, so the previous account's DNS records cannot be reused. Returns a TXT record to
     /// add to your DNS to prove ownership. Uses the same request body as creating a domain.
@@ -21,7 +21,7 @@ extension DomainsMethods {
     ///   - openTracking: Track the open rate of each email.
     ///   - clickTracking: Track clicks within the body of each HTML email.
     ///   - trackingSubdomain: The subdomain to use for click and open tracking.
-    public static func domainsCreateClaim(
+    static func domainsCreateClaim(
         config: ClientConfig,
         name: String,
         region: CreateDomainClaimRequestRegion? = nil,
@@ -59,7 +59,7 @@ extension DomainsMethods {
     ///
     /// - Parameters:
     ///   - domainId: The ID of the placeholder domain created by the claim.
-    public static func domainsGetClaim(
+    static func domainsGetClaim(
         config: ClientConfig,
         domainId: String,
         requestOptions: RequestOptions? = nil
@@ -86,11 +86,11 @@ struct DomainsCreateClaimRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.region, forKey: SdkCodingKey("region"))
-        try keyedContainer.encodeIfPresent(self.customReturnPath, forKey: SdkCodingKey("custom_return_path"))
-        try keyedContainer.encodeIfPresent(self.openTracking, forKey: SdkCodingKey("open_tracking"))
-        try keyedContainer.encodeIfPresent(self.clickTracking, forKey: SdkCodingKey("click_tracking"))
-        try keyedContainer.encodeIfPresent(self.trackingSubdomain, forKey: SdkCodingKey("tracking_subdomain"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(region, forKey: SdkCodingKey("region"))
+        try keyedContainer.encodeIfPresent(customReturnPath, forKey: SdkCodingKey("custom_return_path"))
+        try keyedContainer.encodeIfPresent(openTracking, forKey: SdkCodingKey("open_tracking"))
+        try keyedContainer.encodeIfPresent(clickTracking, forKey: SdkCodingKey("click_tracking"))
+        try keyedContainer.encodeIfPresent(trackingSubdomain, forKey: SdkCodingKey("tracking_subdomain"))
     }
 }

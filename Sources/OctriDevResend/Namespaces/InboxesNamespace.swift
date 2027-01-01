@@ -31,7 +31,7 @@ public final class InboxesNamespace: Sendable {
         forwarding: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateInboxResponseSuccess {
-        return try await InboxesMethods.inboxesCreate(
+        try await InboxesMethods.inboxesCreate(
             config: config,
             emailAddress: emailAddress,
             name: name,
@@ -53,7 +53,7 @@ public final class InboxesNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListInboxesResponseSuccess {
-        return try await InboxesMethods.inboxesList(
+        try await InboxesMethods.inboxesList(
             config: config,
             limit: limit,
             after: after,
@@ -65,7 +65,7 @@ public final class InboxesNamespace: Sendable {
     /// Retrieves a single inbox by its ID or email address. Use an email address for a case-insensitive address lookup,
     /// or a UUID to look up the inbox by ID.
     public func get(inboxId: String, requestOptions: RequestOptions? = nil) async throws -> Inbox {
-        return try await InboxesMethods.inboxesGet(config: config, inboxId: inboxId, requestOptions: requestOptions)
+        try await InboxesMethods.inboxesGet(config: config, inboxId: inboxId, requestOptions: requestOptions)
     }
 
     /// Updates an inbox's internal name or the sender name recipients see. Provide at least one of `name` or
@@ -79,7 +79,7 @@ public final class InboxesNamespace: Sendable {
         fromName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateInboxResponseSuccess {
-        return try await InboxesMethods.inboxesUpdate(
+        try await InboxesMethods.inboxesUpdate(
             config: config,
             inboxId: inboxId,
             name: name,
@@ -95,6 +95,6 @@ public final class InboxesNamespace: Sendable {
         inboxId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RemoveInboxResponseSuccess {
-        return try await InboxesMethods.inboxesRemove(config: config, inboxId: inboxId, requestOptions: requestOptions)
+        try await InboxesMethods.inboxesRemove(config: config, inboxId: inboxId, requestOptions: requestOptions)
     }
 }

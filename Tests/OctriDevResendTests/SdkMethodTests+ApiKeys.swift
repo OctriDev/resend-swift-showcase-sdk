@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("apiKeysCreate")
         let actual = try await client.apiKeys.create(
-                    name: "Example Name",
-                    permission: example.argument("permission"),
-                    domainId: "domain-1"
-                )
+            name: "Example Name",
+            permission: example.argument("permission"),
+            domainId: "domain-1"
+        )
         try example.expect(actual)
     }
 
@@ -21,10 +21,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("apiKeysList")
         let actual = try await client.apiKeys.list(
-                    limit: 1,
-                    after: "after",
-                    before: "before"
-                )
+            limit: 1,
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -32,8 +32,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("apiKeysRemove")
         let actual = try await client.apiKeys.remove(
-                    apiKeyId: "api_key-1"
-                )
+            apiKeyId: "api_key-1"
+        )
         try example.expect(actual)
     }
 
@@ -41,9 +41,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("apiKeysUpdate")
         let actual = try await client.apiKeys.update(
-                    apiKeyId: "api_key-1",
-                    name: "Example Name"
-                )
+            apiKeyId: "api_key-1",
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 }

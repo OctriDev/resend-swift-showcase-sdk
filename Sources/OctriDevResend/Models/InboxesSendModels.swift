@@ -28,15 +28,15 @@ public struct SendInboxDraftOptions: Codable, Sendable {
     }
 }
 
-extension SendInboxDraftOptions {
-    public init(from decoder: Decoder) throws {
+public extension SendInboxDraftOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
+        headers = try container.sdkDecodeIfPresent(.headers)
     }
 }
 
-extension SendInboxDraftOptions {
-    public func encode(to encoder: Encoder) throws {
+public extension SendInboxDraftOptions {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(headers, forKey: .headers)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))
@@ -55,14 +55,14 @@ public struct SendInboxDraftResponseSuccess: Codable, Sendable, SdkResource {
 
     public init(id: String) throws {
         self.id = id
-            try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("id", self.id)
     }
 }
 
-extension SendInboxDraftResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension SendInboxDraftResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-            try sdkValidateUuid("id", self.id)
+        id = try container.sdkDecodeRequired(.id)
+        try sdkValidateUuid("id", id)
     }
 }

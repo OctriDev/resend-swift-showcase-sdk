@@ -21,19 +21,19 @@ public struct EmailBouncedEvent: Codable, Sendable {
         self.type = type
         self.createdAt = createdAt
         self.data = data
-            try sdkValidateRawEnum("type", self.type, EmailBouncedEventType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, EmailBouncedEventType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension EmailBouncedEvent {
-    public init(from decoder: Decoder) throws {
+public extension EmailBouncedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum("type", self.type, EmailBouncedEventType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum("type", type, EmailBouncedEventType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -94,24 +94,24 @@ public struct EmailBouncedEventData: Codable, Sendable {
         self.templateId = templateId
         self.tags = tags
         self.headers = headers
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension EmailBouncedEventData {
-    public init(from decoder: Decoder) throws {
+public extension EmailBouncedEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.emailId = try container.sdkDecodeRequired(.emailId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.to = try container.sdkDecodeRequired(.to)
-        self.subject = try container.sdkDecodeRequired(.subject)
-        self.bounce = try container.sdkDecodeRequired(.bounce)
-        self.broadcastId = try container.sdkDecodeIfPresent(.broadcastId)
-        self.templateId = try container.sdkDecodeIfPresent(.templateId)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        emailId = try container.sdkDecodeRequired(.emailId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        from = try container.sdkDecodeRequired(.from)
+        to = try container.sdkDecodeRequired(.to)
+        subject = try container.sdkDecodeRequired(.subject)
+        bounce = try container.sdkDecodeRequired(.bounce)
+        broadcastId = try container.sdkDecodeIfPresent(.broadcastId)
+        templateId = try container.sdkDecodeIfPresent(.templateId)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 

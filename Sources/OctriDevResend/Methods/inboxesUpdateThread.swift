@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesMethods {
+public extension InboxesMethods {
     /// Updates a thread’s read state, folder, or labels. Supply at least one of `read`, `folder`, `add_label_ids`, or
     /// `remove_label_ids`; changes apply in that order and are not atomic, so earlier changes may remain applied if a
     /// later label operation fails.
@@ -29,7 +29,7 @@ extension InboxesMethods {
     ///   - removeLabelIds: Label IDs to remove from the thread. Between 1 and 10 IDs.
     ///     The labels themselves are kept. A label ID that does not exist in the inbox
     ///     returns a 404.
-    public static func inboxesUpdateThread(
+    static func inboxesUpdateThread(
         config: ClientConfig,
         inboxId: String,
         threadId: String,
@@ -43,11 +43,11 @@ extension InboxesMethods {
 
         try sdkValidateUuid("thread_id", threadId)
 
-        if let addLabelIds = addLabelIds {
+        if let addLabelIds {
             try validateItems("add_label_ids", addLabelIds, min: 1, max: 10)
         }
 
-        if let removeLabelIds = removeLabelIds {
+        if let removeLabelIds {
             try validateItems("remove_label_ids", removeLabelIds, min: 1, max: 10)
         }
 
@@ -64,7 +64,7 @@ extension InboxesMethods {
                 "/inboxes/",
                 sdkPathParameter("inbox_id", inboxId),
                 "/threads/",
-                sdkPathParameter("thread_id", threadId)
+                sdkPathParameter("thread_id", threadId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -84,9 +84,9 @@ struct InboxesUpdateThreadRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.read, forKey: SdkCodingKey("read"))
-        try keyedContainer.encodeIfPresent(self.folder, forKey: SdkCodingKey("folder"))
-        try keyedContainer.encodeIfPresent(self.addLabelIds, forKey: SdkCodingKey("add_label_ids"))
-        try keyedContainer.encodeIfPresent(self.removeLabelIds, forKey: SdkCodingKey("remove_label_ids"))
+        try keyedContainer.encodeIfPresent(read, forKey: SdkCodingKey("read"))
+        try keyedContainer.encodeIfPresent(folder, forKey: SdkCodingKey("folder"))
+        try keyedContainer.encodeIfPresent(addLabelIds, forKey: SdkCodingKey("add_label_ids"))
+        try keyedContainer.encodeIfPresent(removeLabelIds, forKey: SdkCodingKey("remove_label_ids"))
     }
 }

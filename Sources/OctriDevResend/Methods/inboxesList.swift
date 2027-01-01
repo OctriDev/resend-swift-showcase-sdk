@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesMethods {
+public extension InboxesMethods {
     /// Lists the team's inboxes, ordered from newest to oldest. Use `after` or `before` with an inbox ID to navigate
     /// the results; list items include fewer fields than an individual inbox record.
     ///
@@ -19,14 +19,14 @@ extension InboxesMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func inboxesList(
+    static func inboxesList(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListInboxesResponseSuccess {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -38,7 +38,8 @@ extension InboxesMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "inboxesList", options: requestOptions)
+            ], decoder: .json, operationId: "inboxesList", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -49,7 +50,7 @@ extension InboxesMethods {
     ///   - inboxId: The Inbox ID or the inbox email address, such as
     ///     `support@acme.com`. A value that contains `@` must be a valid email address,
     ///     and the match is case-insensitive. Any other value must be a UUID.
-    public static func inboxesGet(
+    static func inboxesGet(
         config: ClientConfig,
         inboxId: String,
         requestOptions: RequestOptions? = nil

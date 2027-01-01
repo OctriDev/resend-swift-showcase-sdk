@@ -9,13 +9,13 @@ import Foundation
 
 public enum SuppressionsMethods {}
 
-extension SuppressionsMethods {
+public extension SuppressionsMethods {
     /// Creates a suppression for an email address. Supply the required `email` value to add that address to the
     /// suppression list.
     ///
     /// - Parameters:
     ///   - email: Email address to suppress.
-    public static func suppressionsAdd(
+    static func suppressionsAdd(
         config: ClientConfig,
         email: String,
         requestOptions: RequestOptions? = nil
@@ -42,7 +42,7 @@ extension SuppressionsMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func suppressionsList(
+    static func suppressionsList(
         config: ClientConfig,
         origin: SuppressionsListOrigin? = nil,
         limit: Int? = nil,
@@ -50,7 +50,7 @@ extension SuppressionsMethods {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSuppressionsResponseSuccess {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -63,7 +63,8 @@ extension SuppressionsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "suppressionsList", options: requestOptions)
+            ], decoder: .json, operationId: "suppressionsList", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -72,7 +73,7 @@ extension SuppressionsMethods {
     ///
     /// - Parameters:
     ///   - suppression: The Suppression ID or email address.
-    public static func suppressionsGet(
+    static func suppressionsGet(
         config: ClientConfig,
         suppression: String,
         requestOptions: RequestOptions? = nil
@@ -94,6 +95,6 @@ struct SuppressionsAddRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.email, forKey: SdkCodingKey("email"))
+        try keyedContainer.encode(email, forKey: SdkCodingKey("email"))
     }
 }

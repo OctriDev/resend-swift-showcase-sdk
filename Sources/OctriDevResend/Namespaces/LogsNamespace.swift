@@ -21,7 +21,7 @@ public final class LogsNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListLogsResponse {
-        return try await LogsMethods.logsList(
+        try await LogsMethods.logsList(
             config: config,
             limit: limit,
             after: after,
@@ -33,6 +33,6 @@ public final class LogsNamespace: Sendable {
     /// Retrieves a single log record by its identifier. Use the log details to inspect the API endpoint, method,
     /// response status, and request or response bodies recorded for the request.
     public func get(logId: String, requestOptions: RequestOptions? = nil) async throws -> Log {
-        return try await LogsMethods.logsGet(config: config, logId: logId, requestOptions: requestOptions)
+        try await LogsMethods.logsGet(config: config, logId: logId, requestOptions: requestOptions)
     }
 }

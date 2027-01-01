@@ -25,12 +25,12 @@ public struct UpdateEventResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension UpdateEventResponse {
-    public init(from decoder: Decoder) throws {
+public extension UpdateEventResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        if let value = self.id {
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }
@@ -59,12 +59,12 @@ public struct ListEventsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListEventsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListEventsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        object = try container.sdkDecodeIfPresent(.object)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -116,16 +116,16 @@ public struct Event: Codable, Sendable, SdkResource {
     }
 }
 
-extension Event {
-    public init(from decoder: Decoder) throws {
+public extension Event {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.schema = try container.sdkDecodeIfPresent(.schema)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.id {
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        schema = try container.sdkDecodeIfPresent(.schema)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }
@@ -153,12 +153,12 @@ public struct CreateEventResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension CreateEventResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateEventResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        if let value = self.id {
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }
@@ -183,11 +183,11 @@ public struct SendEventResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension SendEventResponse {
-    public init(from decoder: Decoder) throws {
+public extension SendEventResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.event = try container.sdkDecodeIfPresent(.event)
+        object = try container.sdkDecodeIfPresent(.object)
+        event = try container.sdkDecodeIfPresent(.event)
     }
 }
 
@@ -205,15 +205,15 @@ public struct UpdateEventRequest: Codable, Sendable {
     }
 }
 
-extension UpdateEventRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateEventRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.schema = try container.sdkDecodeIfPresent(.schema)
+        schema = try container.sdkDecodeIfPresent(.schema)
     }
 }
 
-extension UpdateEventRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateEventRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(schema, forKey: .schema)
     }
@@ -245,16 +245,16 @@ public struct CreateEventRequest: Codable, Sendable {
     }
 }
 
-extension CreateEventRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateEventRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.schema = try container.sdkDecodeIfPresent(.schema)
+        name = try container.sdkDecodeRequired(.name)
+        schema = try container.sdkDecodeIfPresent(.schema)
     }
 }
 
-extension CreateEventRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateEventRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encodeIfPresent(schema, forKey: .schema)
@@ -303,15 +303,15 @@ public struct EventSummary: Codable, Sendable {
     }
 }
 
-extension EventSummary {
-    public init(from decoder: Decoder) throws {
+public extension EventSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.schema = try container.sdkDecodeIfPresent(.schema)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        schema = try container.sdkDecodeIfPresent(.schema)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }
@@ -344,13 +344,13 @@ public struct RemoveEventResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension RemoveEventResponse {
-    public init(from decoder: Decoder) throws {
+public extension RemoveEventResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
-        if let value = self.id {
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }
@@ -392,17 +392,17 @@ public struct SendEventRequest: Codable, Sendable {
     }
 }
 
-extension SendEventRequest {
-    public init(from decoder: Decoder) throws {
+public extension SendEventRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.contactId = try container.sdkDecodeIfPresent(.contactId)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.payload = try container.sdkDecodeIfPresent(.payload)
-        if let value = self.contactId {
+        event = try container.sdkDecodeRequired(.event)
+        contactId = try container.sdkDecodeIfPresent(.contactId)
+        email = try container.sdkDecodeIfPresent(.email)
+        payload = try container.sdkDecodeIfPresent(.payload)
+        if let value = contactId {
             try sdkValidateUuid("contact_id", value)
         }
-        if let value = self.email {
+        if let value = email {
             try sdkValidateEmail("email", value)
         }
     }

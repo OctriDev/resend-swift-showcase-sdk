@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TemplatesMethods {
+public extension TemplatesMethods {
     /// Deletes a template selected by its ID or alias. Use this operation when you want to remove the template; the
     /// response indicates whether it was deleted.
     ///
     /// - Parameters:
     ///   - id: The Template ID or alias.
-    public static func templatesRemove(
+    static func templatesRemove(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil

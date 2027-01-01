@@ -5,28 +5,26 @@ import Foundation
 @testable import OctriDevResend
 import XCTest
 
+@available(*, deprecated)
 extension SdkMethodTests {
-    @available(*, deprecated)
     func testAudiencesCreate() async throws {
         let client = try mockClient()
         let example = try MethodExample("audiencesCreate")
         let actual = try await client.audiences.create(
-                    name: "Example Name"
-                )
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testAudiencesGet() async throws {
         let client = try mockClient()
         let example = try MethodExample("audiencesGet")
         let actual = try await client.audiences.get(
-                    id: "id-1"
-                )
+            id: "id-1"
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testAudiencesList() async throws {
         let client = try mockClient()
         let example = try MethodExample("audiencesList")
@@ -34,13 +32,12 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testAudiencesRemove() async throws {
         let client = try mockClient()
         let example = try MethodExample("audiencesRemove")
         let actual = try await client.audiences.remove(
-                    id: "id-1"
-                )
+            id: "id-1"
+        )
         try example.expect(actual)
     }
 }

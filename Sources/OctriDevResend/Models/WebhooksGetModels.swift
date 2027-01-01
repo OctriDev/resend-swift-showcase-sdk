@@ -59,17 +59,17 @@ public struct GetWebhookResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension GetWebhookResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetWebhookResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.endpoint = try container.sdkDecodeIfPresent(.endpoint)
-        self.events = try container.sdkDecodeIfPresent(.events)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.signingSecret = try container.sdkDecodeIfPresent(.signingSecret)
-        if let value = self.id {
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        endpoint = try container.sdkDecodeIfPresent(.endpoint)
+        events = try container.sdkDecodeIfPresent(.events)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        signingSecret = try container.sdkDecodeIfPresent(.signingSecret)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }

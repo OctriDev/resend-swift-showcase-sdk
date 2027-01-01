@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesMethods {
-    public struct InboxesCreateDraftOptions: Codable, Sendable {
+public extension InboxesMethods {
+    struct InboxesCreateDraftOptions: Codable, Sendable {
         public var inboxId: String
         public var idempotencyKey: String?
         public var to: CreateInboxDraftOptionsTo?
@@ -57,7 +57,8 @@ extension InboxesMethods {
     /// thread. Pass both together for a reply draft in an existing thread. A reply draft without `to` is addressed to
     /// the sender of the email it replies to, or to its Reply-To when set. For an email the inbox sent, it defaults to
     /// that email's `to` recipients. Send `to: []` to leave it empty. At least one of `to`, `cc`, `bcc`, `subject`,
-    /// `text`, `html` or `attachments` must be non-empty. The combined recipients of `to`, `cc` and `bcc` cannot exceed 50.
+    /// `text`, `html` or `attachments` must be non-empty. The combined recipients of `to`, `cc` and `bcc` cannot exceed
+    /// 50.
     /// Attachments are stored on the draft, so each one needs `content`, `filename` and `content_type`. Returns 201 for
     /// a new draft. Only one unsent reply draft can target an email, so a reply draft request for an email that already
     /// has one returns 200 with the ID of the existing draft. An unknown `thread_id`, or a `reply_to_email_id` that is
@@ -98,7 +99,7 @@ extension InboxesMethods {
     ///     `reply_to_email_id`.
     ///   - replyToEmailId: The Email ID to reply to, as returned in `data[].id` by
     ///     the list thread emails endpoint. Must be sent with `thread_id`.
-    public static func inboxesCreateDraft(
+    static func inboxesCreateDraft(
         config: ClientConfig,
         options: InboxesCreateDraftOptions,
         requestOptions: RequestOptions? = nil
@@ -132,7 +133,8 @@ extension InboxesMethods {
             operationId: "inboxesCreateDraft",
             extraHeaders: sdkHeaders([
                 ("Idempotency-Key", sdkHeaderValue(options.idempotencyKey)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -159,27 +161,27 @@ extension InboxesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.to, forKey: SdkCodingKey("to"))
-            try keyedContainer.encodeIfPresent(self.cc, forKey: SdkCodingKey("cc"))
-            try keyedContainer.encodeIfPresent(self.bcc, forKey: SdkCodingKey("bcc"))
-            try keyedContainer.encodeIfPresent(self.subject, forKey: SdkCodingKey("subject"))
-            try keyedContainer.encodeIfPresent(self.html, forKey: SdkCodingKey("html"))
-            try keyedContainer.encodeIfPresent(self.text, forKey: SdkCodingKey("text"))
-            try keyedContainer.encodeIfPresent(self.attachments, forKey: SdkCodingKey("attachments"))
-            try keyedContainer.encodeIfPresent(self.threadId, forKey: SdkCodingKey("thread_id"))
-            try keyedContainer.encodeIfPresent(self.replyToEmailId, forKey: SdkCodingKey("reply_to_email_id"))
+            try keyedContainer.encodeIfPresent(to, forKey: SdkCodingKey("to"))
+            try keyedContainer.encodeIfPresent(cc, forKey: SdkCodingKey("cc"))
+            try keyedContainer.encodeIfPresent(bcc, forKey: SdkCodingKey("bcc"))
+            try keyedContainer.encodeIfPresent(subject, forKey: SdkCodingKey("subject"))
+            try keyedContainer.encodeIfPresent(html, forKey: SdkCodingKey("html"))
+            try keyedContainer.encodeIfPresent(text, forKey: SdkCodingKey("text"))
+            try keyedContainer.encodeIfPresent(attachments, forKey: SdkCodingKey("attachments"))
+            try keyedContainer.encodeIfPresent(threadId, forKey: SdkCodingKey("thread_id"))
+            try keyedContainer.encodeIfPresent(replyToEmailId, forKey: SdkCodingKey("reply_to_email_id"))
         }
 
         init(options: InboxesCreateDraftOptions) {
-            self.to = options.to
-            self.cc = options.cc
-            self.bcc = options.bcc
-            self.subject = options.subject
-            self.html = options.html
-            self.text = options.text
-            self.attachments = options.attachments
-            self.threadId = options.threadId
-            self.replyToEmailId = options.replyToEmailId
+            to = options.to
+            cc = options.cc
+            bcc = options.bcc
+            subject = options.subject
+            html = options.html
+            text = options.text
+            attachments = options.attachments
+            threadId = options.threadId
+            replyToEmailId = options.replyToEmailId
         }
     }
 }

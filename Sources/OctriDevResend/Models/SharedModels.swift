@@ -67,21 +67,21 @@ public struct ListAttachmentsResponseDataItem: Codable, Sendable {
     }
 }
 
-extension ListAttachmentsResponseDataItem {
-    public init(from decoder: Decoder) throws {
+public extension ListAttachmentsResponseDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.filename = try container.sdkDecodeIfPresent(.filename)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
-        self.contentId = try container.sdkDecodeIfPresent(.contentId)
-        self.contentDisposition = try container.sdkDecodeIfPresent(.contentDisposition)
-        self.downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        filename = try container.sdkDecodeIfPresent(.filename)
+        contentType = try container.sdkDecodeIfPresent(.contentType)
+        contentId = try container.sdkDecodeIfPresent(.contentId)
+        contentDisposition = try container.sdkDecodeIfPresent(.contentDisposition)
+        downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        size = try container.sdkDecodeIfPresent(.size)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.expiresAt {
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }
@@ -132,15 +132,15 @@ public struct ListContactsResponseSuccessDataItem: Codable, Sendable {
     }
 }
 
-extension ListContactsResponseSuccessDataItem {
-    public init(from decoder: Decoder) throws {
+public extension ListContactsResponseSuccessDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.firstName = try container.sdkDecodeIfPresent(.firstName)
-        self.lastName = try container.sdkDecodeIfPresent(.lastName)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.unsubscribed = try container.sdkDecodeIfPresent(.unsubscribed)
+        id = try container.sdkDecodeIfPresent(.id)
+        email = try container.sdkDecodeIfPresent(.email)
+        firstName = try container.sdkDecodeIfPresent(.firstName)
+        lastName = try container.sdkDecodeIfPresent(.lastName)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        unsubscribed = try container.sdkDecodeIfPresent(.unsubscribed)
     }
 }
 
@@ -179,14 +179,14 @@ public struct Attachment: Codable, Sendable {
     }
 }
 
-extension Attachment {
-    public init(from decoder: Decoder) throws {
+public extension Attachment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.filename = try container.sdkDecodeIfPresent(.filename)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
-        self.contentId = try container.sdkDecodeIfPresent(.contentId)
+        content = try container.sdkDecodeIfPresent(.content)
+        filename = try container.sdkDecodeIfPresent(.filename)
+        path = try container.sdkDecodeIfPresent(.path)
+        contentType = try container.sdkDecodeIfPresent(.contentType)
+        contentId = try container.sdkDecodeIfPresent(.contentId)
     }
 }
 
@@ -213,12 +213,12 @@ public struct ListAttachmentsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListAttachmentsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListAttachmentsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        object = try container.sdkDecodeIfPresent(.object)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -245,12 +245,12 @@ public struct ListContactsResponseSuccess: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListContactsResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension ListContactsResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        object = try container.sdkDecodeIfPresent(.object)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -325,22 +325,22 @@ public struct RetrievedAttachment: Codable, Sendable, SdkResource {
     }
 }
 
-extension RetrievedAttachment {
-    public init(from decoder: Decoder) throws {
+public extension RetrievedAttachment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.filename = try container.sdkDecodeIfPresent(.filename)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
-        self.contentId = try container.sdkDecodeIfPresent(.contentId)
-        self.contentDisposition = try container.sdkDecodeIfPresent(.contentDisposition)
-        self.downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        if let value = self.id {
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        filename = try container.sdkDecodeIfPresent(.filename)
+        contentType = try container.sdkDecodeIfPresent(.contentType)
+        contentId = try container.sdkDecodeIfPresent(.contentId)
+        contentDisposition = try container.sdkDecodeIfPresent(.contentDisposition)
+        downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        size = try container.sdkDecodeIfPresent(.size)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.expiresAt {
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }

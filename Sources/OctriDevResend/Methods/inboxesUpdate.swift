@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesMethods {
+public extension InboxesMethods {
     /// Updates an inbox's internal name or the sender name recipients see. Provide at least one of `name` or
     /// `from_name`; omitted values remain unchanged.
     ///
@@ -23,7 +23,7 @@ extension InboxesMethods {
     ///     contain a colon, `<`, `>`, line breaks, or other control characters. An
     ///     email address inside the name must be on a domain the team has verified for
     ///     sending. An empty string removes it.
-    public static func inboxesUpdate(
+    static func inboxesUpdate(
         config: ClientConfig,
         inboxId: String,
         name: String? = nil,
@@ -32,11 +32,11 @@ extension InboxesMethods {
     ) async throws -> UpdateInboxResponseSuccess {
         try sdkValidateUuid("inbox_id", inboxId)
 
-        if let name = name {
+        if let name {
             try validateLength("name", name, min: 1, max: 64)
         }
 
-        if let fromName = fromName {
+        if let fromName {
             try validateLength("from_name", fromName, max: 78)
         }
 
@@ -60,7 +60,7 @@ extension InboxesMethods {
     ///
     /// - Parameters:
     ///   - inboxId: The Inbox ID. An email address is not accepted.
-    public static func inboxesRemove(
+    static func inboxesRemove(
         config: ClientConfig,
         inboxId: String,
         requestOptions: RequestOptions? = nil
@@ -85,7 +85,7 @@ struct InboxesUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.fromName, forKey: SdkCodingKey("from_name"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(fromName, forKey: SdkCodingKey("from_name"))
     }
 }

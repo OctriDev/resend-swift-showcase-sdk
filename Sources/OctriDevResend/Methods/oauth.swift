@@ -22,7 +22,7 @@ public enum OauthMethods {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListOAuthGrantsResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -34,9 +34,11 @@ public enum OauthMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "listGrants", options: requestOptions)
+            ], decoder: .json, operationId: "listGrants", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
+
     /// Revokes an OAuth grant, removing the authorization associated with it. Supply the grant's ID to identify which
     /// authorization to revoke. The response includes the revocation time and reason.
     ///

@@ -20,7 +20,7 @@ public final class SegmentsNamespace: Sendable {
         filter: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSegmentResponseSuccess {
-        return try await SegmentsMethods.segmentsCreate(
+        try await SegmentsMethods.segmentsCreate(
             config: config,
             name: name,
             audienceId: audienceId,
@@ -37,7 +37,7 @@ public final class SegmentsNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSegmentsResponseSuccess {
-        return try await SegmentsMethods.segmentsList(
+        try await SegmentsMethods.segmentsList(
             config: config,
             limit: limit,
             after: after,
@@ -49,7 +49,7 @@ public final class SegmentsNamespace: Sendable {
     /// Retrieves a segment by its identifier. Use the segment ID to look up a specific segment and its filter
     /// conditions.
     public func get(id: String, requestOptions: RequestOptions? = nil) async throws -> GetSegmentResponseSuccess {
-        return try await SegmentsMethods.segmentsGet(config: config, id: id, requestOptions: requestOptions)
+        try await SegmentsMethods.segmentsGet(config: config, id: id, requestOptions: requestOptions)
     }
 
     /// Updates the name of an existing segment. Supply `name` in the request body to set the segment's name.
@@ -58,7 +58,7 @@ public final class SegmentsNamespace: Sendable {
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateSegmentResponseSuccess {
-        return try await SegmentsMethods.segmentsUpdate(
+        try await SegmentsMethods.segmentsUpdate(
             config: config,
             id: id,
             name: name,
@@ -68,7 +68,7 @@ public final class SegmentsNamespace: Sendable {
 
     /// Deletes an existing segment. Use the segment ID to select the segment to remove.
     public func remove(id: String, requestOptions: RequestOptions? = nil) async throws -> RemoveSegmentResponseSuccess {
-        return try await SegmentsMethods.segmentsRemove(config: config, id: id, requestOptions: requestOptions)
+        try await SegmentsMethods.segmentsRemove(config: config, id: id, requestOptions: requestOptions)
     }
 
     /// Lists the contacts in a segment. Use `after` or `before` to navigate results with cursors, and `limit` to
@@ -80,7 +80,7 @@ public final class SegmentsNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListContactsResponseSuccess {
-        return try await SegmentsMethods.segmentsListContacts(
+        try await SegmentsMethods.segmentsListContacts(
             config: config,
             id: id,
             limit: limit,

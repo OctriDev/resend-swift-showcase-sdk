@@ -30,13 +30,13 @@ public struct ApiKey: Codable, Sendable {
     }
 }
 
-extension ApiKey {
-    public init(from decoder: Decoder) throws {
+public extension ApiKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
     }
 }
 
@@ -58,11 +58,11 @@ public struct CreateApiKeyResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension CreateApiKeyResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateApiKeyResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.token = try container.sdkDecodeIfPresent(.token)
+        id = try container.sdkDecodeIfPresent(.id)
+        token = try container.sdkDecodeIfPresent(.token)
     }
 }
 
@@ -88,12 +88,12 @@ public struct ListApiKeysResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListApiKeysResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListApiKeysResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        object = try container.sdkDecodeIfPresent(.object)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -121,12 +121,12 @@ public struct DeleteApiKeyResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension DeleteApiKeyResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteApiKeyResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
     }
 }
 
@@ -149,11 +149,11 @@ public struct UpdateApiKeyResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension UpdateApiKeyResponse {
-    public init(from decoder: Decoder) throws {
+public extension UpdateApiKeyResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -170,10 +170,10 @@ public struct UpdateApiKeyRequest: Codable, Sendable {
     }
 }
 
-extension UpdateApiKeyRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateApiKeyRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -200,12 +200,12 @@ public struct CreateApiKeyRequest: Codable, Sendable {
     }
 }
 
-extension CreateApiKeyRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateApiKeyRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.permission = try container.sdkDecodeIfPresent(.permission)
-        self.domainId = try container.sdkDecodeIfPresent(.domainId)
+        name = try container.sdkDecodeRequired(.name)
+        permission = try container.sdkDecodeIfPresent(.permission)
+        domainId = try container.sdkDecodeIfPresent(.domainId)
     }
 }
 

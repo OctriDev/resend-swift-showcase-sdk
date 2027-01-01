@@ -45,15 +45,15 @@ public struct TemplateVariable: Codable, Sendable {
     }
 }
 
-extension TemplateVariable {
-    public init(from decoder: Decoder) throws {
+public extension TemplateVariable {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.fallbackValue = try container.sdkDecodeIfPresent(.fallbackValue)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        key = try container.sdkDecodeRequired(.key)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        fallbackValue = try container.sdkDecodeIfPresent(.fallbackValue)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
@@ -151,25 +151,25 @@ public struct Template: Codable, Sendable, SdkResource {
     }
 }
 
-extension Template {
-    public init(from decoder: Decoder) throws {
+public extension Template {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.currentVersionId = try container.sdkDecodeIfPresent(.currentVersionId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.alias = try container.sdkDecodeIfPresent(.alias)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.replyTo = try container.sdkDecodeIfPresent(.replyTo)
-        self.html = try container.sdkDecodeIfPresent(.html)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.variables = try container.sdkDecodeIfPresent(.variables)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.publishedAt = try container.sdkDecodeIfPresent(.publishedAt)
-        self.hasUnpublishedVersions = try container.sdkDecodeIfPresent(.hasUnpublishedVersions)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        currentVersionId = try container.sdkDecodeIfPresent(.currentVersionId)
+        name = try container.sdkDecodeIfPresent(.name)
+        alias = try container.sdkDecodeIfPresent(.alias)
+        from = try container.sdkDecodeIfPresent(.from)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        replyTo = try container.sdkDecodeIfPresent(.replyTo)
+        html = try container.sdkDecodeIfPresent(.html)
+        text = try container.sdkDecodeIfPresent(.text)
+        variables = try container.sdkDecodeIfPresent(.variables)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        status = try container.sdkDecodeIfPresent(.status)
+        publishedAt = try container.sdkDecodeIfPresent(.publishedAt)
+        hasUnpublishedVersions = try container.sdkDecodeIfPresent(.hasUnpublishedVersions)
     }
 }
 
@@ -182,7 +182,6 @@ public indirect enum TemplateVariableFallbackValue: Sendable {
 }
 
 extension TemplateVariableFallbackValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

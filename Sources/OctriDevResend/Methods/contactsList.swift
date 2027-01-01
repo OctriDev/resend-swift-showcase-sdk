@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Lists contacts, with each result including contact information. Use `after` or `before` to navigate results by
     /// cursor, and `limit` to control the number of items returned.
     ///
@@ -15,14 +15,14 @@ extension ContactsMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func contactsList(
+    static func contactsList(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListContactsResponseSuccess {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -34,7 +34,8 @@ extension ContactsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "contactsList", options: requestOptions)
+            ], decoder: .json, operationId: "contactsList", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -43,7 +44,7 @@ extension ContactsMethods {
     ///
     /// - Parameters:
     ///   - id: The Contact ID or email address.
-    public static func contactsGet(
+    static func contactsGet(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil

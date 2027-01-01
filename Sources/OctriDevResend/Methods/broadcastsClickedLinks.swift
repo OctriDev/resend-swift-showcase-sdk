@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BroadcastsMethods {
+public extension BroadcastsMethods {
     /// Lists the links clicked in a broadcast and their click counts. Use the cursor parameters to retrieve results
     /// before or after a position in the list.
     ///
@@ -16,7 +16,7 @@ extension BroadcastsMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func broadcastsListClickedLinks(
+    static func broadcastsListClickedLinks(
         config: ClientConfig,
         id: String,
         limit: Int? = nil,
@@ -26,7 +26,7 @@ extension BroadcastsMethods {
     ) async throws -> ListBroadcastClickedLinksResponseSuccess {
         try sdkValidateUuid("id", id)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -38,7 +38,8 @@ extension BroadcastsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "broadcastsListClickedLinks", options: requestOptions)
+            ], decoder: .json, operationId: "broadcastsListClickedLinks", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

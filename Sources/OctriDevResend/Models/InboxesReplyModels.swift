@@ -93,25 +93,25 @@ public struct ReplyInboxThreadEmailOptions: Codable, Sendable {
     }
 }
 
-extension ReplyInboxThreadEmailOptions {
-    public init(from decoder: Decoder) throws {
+public extension ReplyInboxThreadEmailOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cc = try container.sdkDecodeIfPresent(.cc)
-        self.bcc = try container.sdkDecodeIfPresent(.bcc)
-        self.html = try container.sdkDecodeIfPresent(.html)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.replyAll = try container.sdkDecodeIfPresent(.replyAll)
-        self.attachments = try container.sdkDecodeIfPresent(.attachments)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-        if let value = self.subject {
+        cc = try container.sdkDecodeIfPresent(.cc)
+        bcc = try container.sdkDecodeIfPresent(.bcc)
+        html = try container.sdkDecodeIfPresent(.html)
+        text = try container.sdkDecodeIfPresent(.text)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        replyAll = try container.sdkDecodeIfPresent(.replyAll)
+        attachments = try container.sdkDecodeIfPresent(.attachments)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        if let value = subject {
             try validateLength("subject", value, min: 1, max: 2000)
         }
     }
 }
 
-extension ReplyInboxThreadEmailOptions {
-    public func encode(to encoder: Encoder) throws {
+public extension ReplyInboxThreadEmailOptions {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(cc, forKey: .cc)
         try container.encodeIfPresent(bcc, forKey: .bcc)
@@ -137,15 +137,15 @@ public struct ReplyInboxThreadEmailResponseSuccess: Codable, Sendable, SdkResour
 
     public init(id: String) throws {
         self.id = id
-            try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("id", self.id)
     }
 }
 
-extension ReplyInboxThreadEmailResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension ReplyInboxThreadEmailResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-            try sdkValidateUuid("id", self.id)
+        id = try container.sdkDecodeRequired(.id)
+        try sdkValidateUuid("id", id)
     }
 }
 
@@ -155,7 +155,6 @@ public indirect enum ReplyInboxThreadEmailOptionsCc: Sendable {
 }
 
 extension ReplyInboxThreadEmailOptionsCc: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -192,7 +191,6 @@ public indirect enum ReplyInboxThreadEmailOptionsBcc: Sendable {
 }
 
 extension ReplyInboxThreadEmailOptionsBcc: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

@@ -27,11 +27,11 @@ public struct SearchInboxThreadsResponseSuccess: Codable, Sendable, SdkResource 
     }
 }
 
-extension SearchInboxThreadsResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension SearchInboxThreadsResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.data = try container.sdkDecodeRequired(.data)
+        object = try container.sdkDecodeRequired(.object)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        data = try container.sdkDecodeRequired(.data)
     }
 }

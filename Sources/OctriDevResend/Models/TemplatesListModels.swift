@@ -51,16 +51,16 @@ public struct TemplateListItem: Codable, Sendable {
     }
 }
 
-extension TemplateListItem {
-    public init(from decoder: Decoder) throws {
+public extension TemplateListItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.publishedAt = try container.sdkDecodeIfPresent(.publishedAt)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.alias = try container.sdkDecodeIfPresent(.alias)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        status = try container.sdkDecodeIfPresent(.status)
+        publishedAt = try container.sdkDecodeIfPresent(.publishedAt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        alias = try container.sdkDecodeIfPresent(.alias)
     }
 }
 
@@ -87,12 +87,12 @@ public struct ListTemplatesResponseSuccess: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListTemplatesResponseSuccess {
-    public init(from decoder: Decoder) throws {
+public extension ListTemplatesResponseSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        object = try container.sdkDecodeIfPresent(.object)
+        data = try container.sdkDecodeIfPresent(.data)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
     }
 }
 

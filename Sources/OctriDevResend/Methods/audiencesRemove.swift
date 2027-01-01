@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AudiencesMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension AudiencesMethods {
     /// Deletes an audience selected by its ID. Use the Segments endpoints instead, because this audience operation is
     /// deprecated. This operation is closing down and will be removed on a date not specified in the API definition.
     ///
@@ -17,8 +18,7 @@ extension AudiencesMethods {
     ///   - id: The Audience ID.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func audiencesRemove(
+    static func audiencesRemove(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -43,8 +43,7 @@ extension AudiencesMethods {
     ///   - id: The Audience ID.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func audiencesGet(
+    static func audiencesGet(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil

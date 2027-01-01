@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("automationsCreate")
         let actual = try await client.automations.create(
-                    name: "Example Name",
-                    steps: example.argument("steps"),
-                    connections: example.argument("connections"),
-                    status: example.argument("status")
-                )
+            name: "Example Name",
+            steps: example.argument("steps"),
+            connections: example.argument("connections"),
+            status: example.argument("status")
+        )
         try example.expect(actual)
     }
 
@@ -22,8 +22,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("automationsDuplicate")
         let actual = try await client.automations.duplicate(
-                    automationId: "00000000-0000-4000-8000-000000000000"
-                )
+            automationId: "00000000-0000-4000-8000-000000000000"
+        )
         try example.expect(actual)
     }
 
@@ -31,8 +31,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("automationsGet")
         let actual = try await client.automations.get(
-                    automationId: "00000000-0000-4000-8000-000000000000"
-                )
+            automationId: "00000000-0000-4000-8000-000000000000"
+        )
         try example.expect(actual)
     }
 
@@ -40,9 +40,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("automationsGetRun")
         let actual = try await client.automations.getRun(
-                    automationId: "00000000-0000-4000-8000-000000000000",
-                    runId: "00000000-0000-4000-8000-000000000000"
-                )
+            automationId: "00000000-0000-4000-8000-000000000000",
+            runId: "00000000-0000-4000-8000-000000000000"
+        )
         try example.expect(actual)
     }
 
@@ -50,11 +50,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("automationsList")
         let actual = try await client.automations.list(
-                    status: example.argument("status"),
-                    limit: 1,
-                    after: "after",
-                    before: "before"
-                )
+            status: example.argument("status"),
+            limit: 1,
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -62,12 +62,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("automationsListRuns")
         let actual = try await client.automations.listRuns(
-                    automationId: "00000000-0000-4000-8000-000000000000",
-                    status: "active",
-                    limit: 1,
-                    after: "after",
-                    before: "before"
-                )
+            automationId: "00000000-0000-4000-8000-000000000000",
+            status: "active",
+            limit: 1,
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -75,8 +75,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("automationsRemove")
         let actual = try await client.automations.remove(
-                    automationId: "00000000-0000-4000-8000-000000000000"
-                )
+            automationId: "00000000-0000-4000-8000-000000000000"
+        )
         try example.expect(actual)
     }
 
@@ -84,8 +84,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("automationsStop")
         let actual = try await client.automations.stop(
-                    automationId: "00000000-0000-4000-8000-000000000000"
-                )
+            automationId: "00000000-0000-4000-8000-000000000000"
+        )
         try example.expect(actual)
     }
 
@@ -93,12 +93,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("automationsUpdate")
         let actual = try await client.automations.update(
-                    automationId: "00000000-0000-4000-8000-000000000000",
-                    name: "Example Name",
-                    status: example.argument("status"),
-                    steps: example.argument("steps"),
-                    connections: example.argument("connections")
-                )
+            automationId: "00000000-0000-4000-8000-000000000000",
+            name: "Example Name",
+            status: example.argument("status"),
+            steps: example.argument("steps"),
+            connections: example.argument("connections")
+        )
         try example.expect(actual)
     }
 }

@@ -9,8 +9,8 @@ import Foundation
 
 public enum DomainsMethods {}
 
-extension DomainsMethods {
-    public struct DomainsCreateOptions: Codable, Sendable {
+public extension DomainsMethods {
+    struct DomainsCreateOptions: Codable, Sendable {
         public var name: String
         public var region: CreateDomainRequestRegion?
         public var customReturnPath: String?
@@ -57,7 +57,7 @@ extension DomainsMethods {
     ///   - capabilities: Configure the domain capabilities for sending and receiving
     ///     emails. At least one capability must be enabled.
     ///   - trackingSubdomain: The subdomain to use for click and open tracking.
-    public static func domainsCreate(
+    static func domainsCreate(
         config: ClientConfig,
         options: DomainsCreateOptions,
         requestOptions: RequestOptions? = nil
@@ -89,24 +89,24 @@ struct DomainsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.region, forKey: SdkCodingKey("region"))
-        try keyedContainer.encodeIfPresent(self.customReturnPath, forKey: SdkCodingKey("custom_return_path"))
-        try keyedContainer.encodeIfPresent(self.openTracking, forKey: SdkCodingKey("open_tracking"))
-        try keyedContainer.encodeIfPresent(self.clickTracking, forKey: SdkCodingKey("click_tracking"))
-        try keyedContainer.encodeIfPresent(self.tls, forKey: SdkCodingKey("tls"))
-        try keyedContainer.encodeIfPresent(self.capabilities, forKey: SdkCodingKey("capabilities"))
-        try keyedContainer.encodeIfPresent(self.trackingSubdomain, forKey: SdkCodingKey("tracking_subdomain"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(region, forKey: SdkCodingKey("region"))
+        try keyedContainer.encodeIfPresent(customReturnPath, forKey: SdkCodingKey("custom_return_path"))
+        try keyedContainer.encodeIfPresent(openTracking, forKey: SdkCodingKey("open_tracking"))
+        try keyedContainer.encodeIfPresent(clickTracking, forKey: SdkCodingKey("click_tracking"))
+        try keyedContainer.encodeIfPresent(tls, forKey: SdkCodingKey("tls"))
+        try keyedContainer.encodeIfPresent(capabilities, forKey: SdkCodingKey("capabilities"))
+        try keyedContainer.encodeIfPresent(trackingSubdomain, forKey: SdkCodingKey("tracking_subdomain"))
     }
 
     init(options: DomainsMethods.DomainsCreateOptions) {
-        self.name = options.name
-        self.region = options.region
-        self.customReturnPath = options.customReturnPath
-        self.openTracking = options.openTracking
-        self.clickTracking = options.clickTracking
-        self.tls = options.tls
-        self.capabilities = options.capabilities
-        self.trackingSubdomain = options.trackingSubdomain
+        name = options.name
+        region = options.region
+        customReturnPath = options.customReturnPath
+        openTracking = options.openTracking
+        clickTracking = options.clickTracking
+        tls = options.tls
+        capabilities = options.capabilities
+        trackingSubdomain = options.trackingSubdomain
     }
 }

@@ -18,6 +18,6 @@ public final class UsageNamespace: Sendable {
     ///
     /// Retrieve your account's current usage and plan limits.
     public func get(requestOptions: RequestOptions? = nil) async throws -> GetUsageResponseSuccess {
-        return try await UsageMethods.usageGet(config: config, requestOptions: requestOptions)
+        try await UsageMethods.usageGet(config: config, requestOptions: requestOptions)
     }
 }

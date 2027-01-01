@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InboxesMethods {
+public extension InboxesMethods {
     /// Moves a thread to the `trash` folder and schedules it for deletion in 30 days. The move is reversible; update
     /// the thread’s `folder` to `inbox`, `archive`, or `spam` to restore it and clear the deletion deadline.
     ///
@@ -17,7 +17,7 @@ extension InboxesMethods {
     /// - Parameters:
     ///   - inboxId: The Inbox ID. An email address is not accepted.
     ///   - threadId: The Thread ID.
-    public static func inboxesRemoveThread(
+    static func inboxesRemoveThread(
         config: ClientConfig,
         inboxId: String,
         threadId: String,
@@ -33,7 +33,7 @@ extension InboxesMethods {
                 "/inboxes/",
                 sdkPathParameter("inbox_id", inboxId),
                 "/threads/",
-                sdkPathParameter("thread_id", threadId)
+                sdkPathParameter("thread_id", threadId),
             ].joined(),
             config: config,
             decoder: .json,

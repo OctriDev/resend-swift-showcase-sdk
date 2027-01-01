@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TemplatesMethods {
+public extension TemplatesMethods {
     /// Retrieves a template by its ID or alias. Use the returned details to inspect the template content, variables,
     /// and publication status.
     ///
     /// - Parameters:
     ///   - id: The Template ID or alias.
-    public static func templatesGet(
+    static func templatesGet(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -29,7 +29,7 @@ extension TemplatesMethods {
         return responseEnvelope.sdkResource()
     }
 
-    public struct TemplatesUpdateOptions: Codable, Sendable {
+    struct TemplatesUpdateOptions: Codable, Sendable {
         public var id: String
         public var name: String?
         public var alias: String?
@@ -76,7 +76,7 @@ extension TemplatesMethods {
     ///   - replyTo: Reply-to email addresses.
     ///   - html: The HTML version of the template.
     ///   - text: The plain text version of the template.
-    public static func templatesUpdate(
+    static func templatesUpdate(
         config: ClientConfig,
         options: TemplatesUpdateOptions,
         requestOptions: RequestOptions? = nil
@@ -108,24 +108,24 @@ struct TemplatesUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.alias, forKey: SdkCodingKey("alias"))
-        try keyedContainer.encodeIfPresent(self.from, forKey: SdkCodingKey("from"))
-        try keyedContainer.encodeIfPresent(self.subject, forKey: SdkCodingKey("subject"))
-        try keyedContainer.encodeIfPresent(self.replyTo, forKey: SdkCodingKey("reply_to"))
-        try keyedContainer.encodeIfPresent(self.html, forKey: SdkCodingKey("html"))
-        try keyedContainer.encodeIfPresent(self.text, forKey: SdkCodingKey("text"))
-        try keyedContainer.encodeIfPresent(self.variables, forKey: SdkCodingKey("variables"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(alias, forKey: SdkCodingKey("alias"))
+        try keyedContainer.encodeIfPresent(from, forKey: SdkCodingKey("from"))
+        try keyedContainer.encodeIfPresent(subject, forKey: SdkCodingKey("subject"))
+        try keyedContainer.encodeIfPresent(replyTo, forKey: SdkCodingKey("reply_to"))
+        try keyedContainer.encodeIfPresent(html, forKey: SdkCodingKey("html"))
+        try keyedContainer.encodeIfPresent(text, forKey: SdkCodingKey("text"))
+        try keyedContainer.encodeIfPresent(variables, forKey: SdkCodingKey("variables"))
     }
 
     init(options: TemplatesMethods.TemplatesUpdateOptions) {
-        self.name = options.name
-        self.alias = options.alias
-        self.from = options.from
-        self.subject = options.subject
-        self.replyTo = options.replyTo
-        self.html = options.html
-        self.text = options.text
-        self.variables = options.variables
+        name = options.name
+        alias = options.alias
+        from = options.from
+        subject = options.subject
+        replyTo = options.replyTo
+        html = options.html
+        text = options.text
+        variables = options.variables
     }
 }

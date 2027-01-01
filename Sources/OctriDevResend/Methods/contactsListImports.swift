@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Lists contact imports and their processing information. Use `status` to filter by import state, and `after` or
     /// `before` to navigate results by cursor.
     ///
@@ -16,7 +16,7 @@ extension ContactsMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func contactsListImports(
+    static func contactsListImports(
         config: ClientConfig,
         status: ContactsListImportsStatus? = nil,
         limit: Int? = nil,
@@ -24,7 +24,7 @@ extension ContactsMethods {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListContactImportsResponseSuccess {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -37,7 +37,8 @@ extension ContactsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "contactsListImports", options: requestOptions)
+            ], decoder: .json, operationId: "contactsListImports", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -46,7 +47,7 @@ extension ContactsMethods {
     ///
     /// - Parameters:
     ///   - id: The Contact Import ID.
-    public static func contactsGetImport(
+    static func contactsGetImport(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil

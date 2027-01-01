@@ -25,7 +25,7 @@ public final class AudiencesNamespace: Sendable {
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateAudienceResponseSuccess {
-        return try await AudiencesMethods.audiencesCreate(config: config, name: name, requestOptions: requestOptions)
+        try await AudiencesMethods.audiencesCreate(config: config, name: name, requestOptions: requestOptions)
     }
 
     /// Lists audiences with their identifiers, names, and creation timestamps. Use the Segments endpoints instead,
@@ -37,7 +37,7 @@ public final class AudiencesNamespace: Sendable {
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func list(requestOptions: RequestOptions? = nil) async throws -> ListAudiencesResponseSuccess {
-        return try await AudiencesMethods.audiencesList(config: config, requestOptions: requestOptions)
+        try await AudiencesMethods.audiencesList(config: config, requestOptions: requestOptions)
     }
 
     /// Deletes an audience selected by its ID. Use the Segments endpoints instead, because this audience operation is
@@ -51,7 +51,7 @@ public final class AudiencesNamespace: Sendable {
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RemoveAudienceResponseSuccess {
-        return try await AudiencesMethods.audiencesRemove(config: config, id: id, requestOptions: requestOptions)
+        try await AudiencesMethods.audiencesRemove(config: config, id: id, requestOptions: requestOptions)
     }
 
     /// Retrieves an audience by its ID. Use the Segments endpoints instead, because this audience operation is
@@ -62,6 +62,6 @@ public final class AudiencesNamespace: Sendable {
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func get(id: String, requestOptions: RequestOptions? = nil) async throws -> GetAudienceResponseSuccess {
-        return try await AudiencesMethods.audiencesGet(config: config, id: id, requestOptions: requestOptions)
+        try await AudiencesMethods.audiencesGet(config: config, id: id, requestOptions: requestOptions)
     }
 }

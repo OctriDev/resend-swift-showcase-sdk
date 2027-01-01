@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsMethods {
+public extension DomainsMethods {
     /// Lists domains in the account. Use `limit` to control the number of results and `after` or `before` to navigate
     /// the cursor-based list.
     ///
@@ -15,14 +15,14 @@ extension DomainsMethods {
     ///   - limit: Number of items to return.
     ///   - after: Return items after this cursor.
     ///   - before: Return items before this cursor.
-    public static func domainsList(
+    static func domainsList(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListDomainsResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -34,7 +34,8 @@ extension DomainsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "domainsList", options: requestOptions)
+            ], decoder: .json, operationId: "domainsList", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -43,7 +44,7 @@ extension DomainsMethods {
     ///
     /// - Parameters:
     ///   - domainId: The ID of the domain.
-    public static func domainsGet(
+    static func domainsGet(
         config: ClientConfig,
         domainId: String,
         requestOptions: RequestOptions? = nil

@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("broadcastsCancel")
         let actual = try await client.broadcasts.cancel(
-                    id: "00000000-0000-4000-8000-000000000000"
-                )
+            id: "00000000-0000-4000-8000-000000000000"
+        )
         try example.expect(actual)
     }
 
@@ -19,21 +19,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("broadcastsCreate")
         let actual = try await client.broadcasts.create(
-                    options: BroadcastsMethods.BroadcastsCreateOptions(
-                        segmentId: "segment-1",
-                        from: "user@example.com",
-                        subject: "subject",
-                        name: "Example Name",
-                        audienceId: "audience-1",
-                        replyTo: ["reply_to"],
-                        previewText: "Here are our announcements",
-                        html: "html",
-                        text: "text",
-                        topicId: "topic-1",
-                        send: false,
-                        scheduledAt: "2024-01-01T00:00:00Z"
-                    )
-                )
+            options: BroadcastsMethods.BroadcastsCreateOptions(
+                segmentId: "segment-1",
+                from: "user@example.com",
+                subject: "subject",
+                name: "Example Name",
+                audienceId: "audience-1",
+                replyTo: ["reply_to"],
+                previewText: "Here are our announcements",
+                html: "html",
+                text: "text",
+                topicId: "topic-1",
+                send: false,
+                scheduledAt: "2024-01-01T00:00:00Z"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -41,8 +41,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("broadcastsDuplicate")
         let actual = try await client.broadcasts.duplicate(
-                    id: "00000000-0000-4000-8000-000000000000"
-                )
+            id: "00000000-0000-4000-8000-000000000000"
+        )
         try example.expect(actual)
     }
 
@@ -50,8 +50,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("broadcastsGet")
         let actual = try await client.broadcasts.get(
-                    id: "id-1"
-                )
+            id: "id-1"
+        )
         try example.expect(actual)
     }
 
@@ -59,10 +59,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("broadcastsList")
         let actual = try await client.broadcasts.list(
-                    limit: 1,
-                    after: "after",
-                    before: "before"
-                )
+            limit: 1,
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -70,11 +70,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("broadcastsListClickedLinks")
         let actual = try await client.broadcasts.listClickedLinks(
-                    id: "00000000-0000-4000-8000-000000000000",
-                    limit: 1,
-                    after: "after",
-                    before: "before"
-                )
+            id: "00000000-0000-4000-8000-000000000000",
+            limit: 1,
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -82,8 +82,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("broadcastsRemove")
         let actual = try await client.broadcasts.remove(
-                    id: "id-1"
-                )
+            id: "id-1"
+        )
         try example.expect(actual)
     }
 
@@ -91,9 +91,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("broadcastsSend")
         let actual = try await client.broadcasts.send(
-                    id: "id-1",
-                    scheduledAt: "2024-01-01T00:00:00Z"
-                )
+            id: "id-1",
+            scheduledAt: "2024-01-01T00:00:00Z"
+        )
         try example.expect(actual)
     }
 
@@ -101,20 +101,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("broadcastsUpdate")
         let actual = try await client.broadcasts.update(
-                    options: BroadcastsMethods.BroadcastsUpdateOptions(
-                        id: "id-1",
-                        name: "Example Name",
-                        audienceId: "audience-1",
-                        segmentId: "segment-1",
-                        from: "user@example.com",
-                        subject: "subject",
-                        replyTo: ["reply_to"],
-                        previewText: "preview_text",
-                        html: "html",
-                        text: "text",
-                        topicId: "topic-1"
-                    )
-                )
+            options: BroadcastsMethods.BroadcastsUpdateOptions(
+                id: "id-1",
+                name: "Example Name",
+                audienceId: "audience-1",
+                segmentId: "segment-1",
+                from: "user@example.com",
+                subject: "subject",
+                replyTo: ["reply_to"],
+                previewText: "preview_text",
+                html: "html",
+                text: "text",
+                topicId: "topic-1"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -122,14 +122,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listRecipients")
         let actual = try await client.broadcasts.listRecipients(
-                    id: "00000000-0000-4000-8000-000000000000",
-                    type: example.argument("type"),
-                    email: "user@example.com",
-                    bounceType: example.argument("bounceType"),
-                    limit: 1,
-                    after: "after",
-                    before: "before"
-                )
+            id: "00000000-0000-4000-8000-000000000000",
+            type: example.argument("type"),
+            email: "user@example.com",
+            bounceType: example.argument("bounceType"),
+            limit: 1,
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 }

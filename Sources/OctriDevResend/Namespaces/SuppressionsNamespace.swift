@@ -19,7 +19,7 @@ public final class SuppressionsNamespace: Sendable {
         email: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSuppressionResponseSuccess {
-        return try await SuppressionsMethods.suppressionsAdd(
+        try await SuppressionsMethods.suppressionsAdd(
             config: config,
             email: email,
             requestOptions: requestOptions
@@ -35,7 +35,7 @@ public final class SuppressionsNamespace: Sendable {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSuppressionsResponseSuccess {
-        return try await SuppressionsMethods.suppressionsList(
+        try await SuppressionsMethods.suppressionsList(
             config: config,
             origin: origin,
             limit: limit,
@@ -51,7 +51,7 @@ public final class SuppressionsNamespace: Sendable {
         emails: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> BatchAddSuppressionsResponseSuccess {
-        return try await SuppressionsMethods.suppressionsBatchAdd(
+        try await SuppressionsMethods.suppressionsBatchAdd(
             config: config,
             emails: emails,
             requestOptions: requestOptions
@@ -65,7 +65,7 @@ public final class SuppressionsNamespace: Sendable {
         ids: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BatchRemoveSuppressionsResponseSuccess {
-        return try await SuppressionsMethods.suppressionsBatchRemove(
+        try await SuppressionsMethods.suppressionsBatchRemove(
             config: config,
             emails: emails,
             ids: ids,
@@ -79,7 +79,7 @@ public final class SuppressionsNamespace: Sendable {
         suppression: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetSuppressionResponseSuccess {
-        return try await SuppressionsMethods.suppressionsGet(
+        try await SuppressionsMethods.suppressionsGet(
             config: config,
             suppression: suppression,
             requestOptions: requestOptions
@@ -92,7 +92,7 @@ public final class SuppressionsNamespace: Sendable {
         suppression: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RemoveSuppressionResponseSuccess {
-        return try await SuppressionsMethods.suppressionsRemove(
+        try await SuppressionsMethods.suppressionsRemove(
             config: config,
             suppression: suppression,
             requestOptions: requestOptions

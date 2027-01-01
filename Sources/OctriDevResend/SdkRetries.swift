@@ -7,9 +7,9 @@ import Foundation
     import FoundationNetworking
 #endif
 
-internal let idempotentMethods: Set<String> = ["GET", "HEAD", "PUT", "DELETE", "OPTIONS"]
-internal let alwaysRetryableStatuses: Set<Int> = [429, 503]
-internal let idempotencyKeyOperations: Set<String> = [
+let idempotentMethods: Set<String> = ["GET", "HEAD", "PUT", "DELETE", "OPTIONS"]
+let alwaysRetryableStatuses: Set<Int> = [429, 503]
+let idempotencyKeyOperations: Set<String> = [
     "emailsSend",
     "emailsSendBatch",
     "inboxesReplyThreadEmail",
@@ -20,33 +20,38 @@ internal let idempotencyKeyOperations: Set<String> = [
 
 /// An explicit per-call key always wins and an empty one sends none; otherwise
 /// a key is generated for the methods the idempotency config covers.
-internal func resolveIdempotencyKey(_ explicitKey: String?, idem: IdempotencyConfig, method: String) -> String? {
+func resolveIdempotencyKey(_ explicitKey: String?, idem: IdempotencyConfig, method: String) -> String? {
     if let explicitKey {
         return explicitKey.isEmpty ? nil : explicitKey
     }
     return idem.enabled && idem.methods.contains(method) ? UUID().uuidString : nil
 }
 
-internal func shouldRetry(method: String, statusCode: Int, retryOn: [Int]) -> Bool {
-    guard retryOn.contains(statusCode) else { return false }
-    if idempotentMethods.contains(method) { return true }
+func shouldRetry(method: String, statusCode: Int, retryOn: [Int]) -> Bool {
+    guard retryOn.contains(statusCode) else {
+        return false
+    }
+    if idempotentMethods.contains(method) {
+        return true
+    }
     return alwaysRetryableStatuses.contains(statusCode)
 }
 
 /// An attempt that produced no response may already have been applied, so a
 /// non-idempotent method is repeated only with a key sent to an operation
 /// that declares the server deduplicates on it.
-internal func mayRepeatRequest(_ method: String, _ operationId: String, _ idempotencyKey: String?) -> Bool {
-    if idempotentMethods.contains(method) { return true }
+func mayRepeatRequest(_ method: String, _ operationId: String, _ idempotencyKey: String?) -> Bool {
+    if idempotentMethods.contains(method) {
+        return true
+    }
     return idempotencyKey != nil && idempotencyKeyOperations.contains(operationId)
 }
 
-internal func sleepBackoff(retry: RetryConfig, attempt: Int, retryAfter: String?) async throws {
+func sleepBackoff(retry: RetryConfig, attempt: Int, retryAfter: String?) async throws {
     var delay: TimeInterval
 
     if let retryAfter, let seconds = Double(retryAfter.trimmingCharacters(in: .whitespaces)),
-        seconds > 0
-    {
+       seconds > 0 {
         delay = min(seconds, retry.maxBackoff)
     } else {
         let exp = retry.backoff * pow(2.0, Double(attempt - 1))
